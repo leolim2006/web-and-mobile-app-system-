@@ -1,0 +1,33 @@
+@model List<Booking>
+@{ ViewData["Title"] = "My Bookings"; }
+<h2>My Bookings</h2>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead><tr><th>Facility</th><th>Date</th><th>Time</th><th>Purpose</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Facility.Name</td>
+            <td>@b.BookingDate.ToString("dd MMM yyyy")</td>
+            <td>@b.StartTime.ToString(@"hh\:mm") - @b.EndTime.ToString(@"hh\:mm")</td>
+            <td>@b.Purpose</td>
+            <td><span class="badge badge-status-@b.Status">@b.Status</span></td>
+            <td class="text-end">
+                @if (b.Status is "Pending" or "Approved")
+                {
+                    <form asp-action="CancelBooking" asp-route-id="@b.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+@if (!Model.Any())
+{
+    <p class="text-muted">You haven't made any bookings yet. <a asp-action="Browse">Browse facilities</a> to get started.</p>
+}

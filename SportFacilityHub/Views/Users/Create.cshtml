@@ -1,0 +1,92 @@
+@model AppUser
+@{ ViewData["Title"] = "Add User"; }
+<h2>Add User</h2>
+
+<div class="row g-3">
+<div class="col-lg-5">
+    @* Webcam ID card scanner - web equivalent of id_scanner.py's
+       CameraScanDialog: live preview -> Capture -> auto-read -> fields
+       below fill in immediately, still fully editable. *@
+    <div class="card p-3">
+        <h5>📷 Scan Student ID Card</h5>
+        <p class="text-muted small">Line up the card inside the frame, then click Capture. Detected fields fill in automatically below.</p>
+        <video id="scanVideo" autoplay style="width:100%;display:none;"></video>
+        <canvas id="scanCanvas" style="width:100%;display:none;"></canvas>
+        <div class="d-flex gap-2 mt-2 flex-wrap">
+            <button id="scanStartBtn" type="button" class="btn btn-outline-secondary btn-sm">Start Camera</button>
+            <button id="scanCaptureBtn" type="button" class="btn btn-primary btn-sm" disabled>Capture</button>
+            <button id="scanAgainBtn" type="button" class="btn btn-outline-secondary btn-sm" style="display:none;">Scan Again</button>
+        </div>
+        <p id="scanStatus" class="small text-muted mt-2 mb-0"></p>
+    </div>
+</div>
+
+<div class="col-lg-7">
+<div class="card p-4">
+    <form asp-action="Create" method="post" id="createUserForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" id="nameField" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Role" class="form-label"></label>
+            <select asp-for="Role" class="form-select">
+                <option>Student</option><option>Faculty</option><option>Staff</option><option>Admin</option>
+            </select>
+            <span asp-validation-for="Role" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="StudentId" class="form-label"></label>
+            <input asp-for="StudentId" id="studentIdField" class="form-control" placeholder="e.g. 23WMR12345" style="text-transform:uppercase" />
+            <span asp-validation-for="StudentId" class="text-danger"></span>
+            <div class="form-text">Auto-suggests the institutional email below.</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" id="emailField" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ExpiryDate" class="form-label"></label>
+            <input asp-for="ExpiryDate" id="expiryDateField" class="form-control" type="date" />
+            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BarcodeNumber" class="form-label"></label>
+            <input asp-for="BarcodeNumber" id="barcodeField" class="form-control" placeholder="6-14 digits" />
+            <span asp-validation-for="BarcodeNumber" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>
+</div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $('#studentIdField').on('blur', function () {
+            const sid = $(this).val();
+            if (!sid) return;
+            $.get('@Url.Action("SuggestEmail", "Users")', { studentId: sid }, function (res) {
+                if (res.email && !$('#emailField').val()) $('#emailField').val(res.email);
+            });
+        });
+
+        initIdCardScanner({
+            videoId: 'scanVideo', canvasId: 'scanCanvas',
+            startBtnId: 'scanStartBtn', captureBtnId: 'scanCaptureBtn', againBtnId: 'scanAgainBtn',
+            statusId: 'scanStatus',
+            scanUrl: '@Url.Action("IdCard", "Scan")',
+            fieldMap: {
+                name: '#nameField',
+                studentId: '#studentIdField',
+                expiryDate: '#expiryDateField',
+                barcodeNumber: '#barcodeField'
+            }
+        });
+    </script>
+}

@@ -1,0 +1,64 @@
+@model BookingCreateViewModel
+@{
+    ViewData["Title"] = "New Booking";
+    var facilities = (List<Facility>)ViewBag.Facilities;
+    var users = (List<AppUser>)ViewBag.Users;
+}
+<h2>New Booking</h2>
+<div class="card p-4">
+    <form asp-action="Create" method="post" id="createBookingForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="FacilityId" class="form-label"></label>
+                <select asp-for="FacilityId" id="facilitySelect" class="form-select">
+                    @foreach (var f in facilities)
+                    {
+                        <option value="@f.Id">@f.Name (@f.Category, @f.Location)</option>
+                    }
+                </select>
+                <span asp-validation-for="FacilityId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="UserId" class="form-label"></label>
+                <select asp-for="UserId" class="form-select">
+                    @foreach (var u in users)
+                    {
+                        <option value="@u.Id">@u.Name (@u.StudentId, @u.Role)</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <input type="hidden" asp-for="BookingDate" id="bookingDateField" />
+        <input type="hidden" asp-for="StartTime" id="startTimeField" />
+        <input type="hidden" asp-for="EndTime" id="endTimeField" />
+        <div id="pickerContainer" class="mb-3"></div>
+
+        <div class="mb-3" style="max-width:500px;">
+            <label asp-for="Purpose" class="form-label"></label>
+            <input asp-for="Purpose" class="form-control" />
+            <span asp-validation-for="Purpose" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn" disabled>Create Booking</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking-picker.js" asp-append-version="true"></script>
+    <script>
+        const picker = createDateTimeRangePicker(document.getElementById('pickerContainer'), {
+            getFacilityId: () => parseInt(document.getElementById('facilitySelect').value, 10),
+            availabilityUrl: '@Url.Action("DayAvailability", "Bookings")',
+            startHour: 7, endHour: 22,
+            onChange: function (date, start, end) {
+                document.getElementById('bookingDateField').value = date || '';
+                document.getElementById('startTimeField').value = start || '';
+                document.getElementById('endTimeField').value = end || '';
+                document.getElementById('submitBookingBtn').disabled = !(date && start && end);
+            }
+        });
+        document.getElementById('facilitySelect').addEventListener('change', () => picker.refresh());
+    </script>
+}

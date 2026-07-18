@@ -1,0 +1,73 @@
+@model AppUser
+@{ ViewData["Title"] = "My Profile"; }
+<h2>My Profile</h2>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <h5>Details</h5>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd>
+                <dt class="col-sm-4">Role</dt><dd class="col-sm-8">@Model.Role</dd>
+                <dt class="col-sm-4">Student ID</dt><dd class="col-sm-8">@Model.StudentId</dd>
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Email</dd>
+                <dt class="col-sm-4">Card Expiry</dt><dd class="col-sm-8">@Model.ExpiryDate.ToString("dd MMM yyyy")</dd>
+            </dl>
+            <p class="text-muted small mt-2">To change these details, contact the Facilities Office.</p>
+        </div>
+
+        <div class="card p-3 mt-3">
+            <h5>Change Password</h5>
+            <form asp-action="ChangePassword" method="post">
+                <div class="mb-2">
+                    <label class="form-label">New Password</label>
+                    <input name="NewPassword" type="password" class="form-control" minlength="6" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Confirm New Password</label>
+                    <input name="ConfirmPassword" type="password" class="form-control" minlength="6" required />
+                </div>
+                <button class="btn btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 text-center">
+            <h5>Profile Picture</h5>
+            @if (!string.IsNullOrEmpty(Model.ProfilePicturePath))
+            {
+                <img src="@Model.ProfilePicturePath" class="profile-pic rounded-circle mb-3" style="width:160px;height:160px;margin:0 auto;" />
+            }
+            else
+            {
+                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-3"
+                     style="width:160px;height:160px;margin:0 auto;color:white;font-size:2.5rem;">
+                    @Model.Name.Substring(0, 1)
+                </div>
+            }
+
+            <video id="webcamVideo" autoplay style="display:none;width:100%;max-width:320px;margin:0 auto 10px;"></video>
+            <canvas id="webcamCanvas" style="display:none;"></canvas>
+
+            <div class="d-flex gap-2 justify-content-center mb-2">
+                <button id="startWebcamBtn" type="button" class="btn btn-outline-secondary btn-sm">📷 Use Webcam</button>
+                <button id="captureBtn" type="button" class="btn btn-primary btn-sm" disabled>Capture &amp; Save</button>
+            </div>
+
+            <form id="profilePhotoForm" asp-action="UploadProfilePicture" method="post" enctype="multipart/form-data">
+                <input type="file" name="photo" id="photoFileInput" accept="image/*" style="display:none;" />
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('photoFileInput').click()">Or Upload a Photo</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('photoFileInput').addEventListener('change', function () {
+            if (this.files.length) document.getElementById('profilePhotoForm').submit();
+        });
+        initWebcamCapture('webcamVideo', 'webcamCanvas', 'startWebcamBtn', 'captureBtn', 'photoFileInput');
+    </script>
+}

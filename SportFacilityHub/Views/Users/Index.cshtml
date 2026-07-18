@@ -1,0 +1,55 @@
+@model List<AppUser>
+@{
+    ViewData["Title"] = "Users";
+    string[] roles = { "All", "Student", "Faculty", "Staff", "Admin" };
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Users</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add User</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="role" class="form-select" onchange="this.form.submit()">
+            @foreach (var r in roles)
+            {
+                <option value="@r" selected="@(ViewBag.Role == r)">@r</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <input type="text" name="q" value="@ViewBag.Query" class="form-control" placeholder="Search name, student ID, email..." />
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-secondary">Search</button></div>
+</form>
+
+@if (!Model.Any())
+{
+    <partial name="_EmptyState" model="@("👤", "No users found", "Try a different role filter or search term.")" />
+}
+else
+{
+    <p class="results-count">@Model.Count result@(Model.Count == 1 ? "" : "s")</p>
+    <div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Name</th><th>Role</th><th>Student ID</th><th>Email</th><th>Card Expiry</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Name</td>
+                <td>@u.Role</td>
+                <td>@u.StudentId</td>
+                <td>@u.Email</td>
+                <td class="@(u.ExpiryDate.Date < DateTime.Today ? "text-danger fw-bold" : "")">@u.ExpiryDate.ToString("dd MMM yyyy")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@u.Id">View</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@u.Id">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@u.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}

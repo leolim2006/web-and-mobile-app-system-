@@ -1,0 +1,10 @@
+@model AppUser
+@{ ViewData["Title"] = "Delete User"; }
+<h2>Delete User</h2>
+<div class="card p-4" style="max-width:500px;">
+    <p>Are you sure you want to delete <strong>@Model.Name</strong> (@Model.StudentId)? This will also delete all their bookings.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>

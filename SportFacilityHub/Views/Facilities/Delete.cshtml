@@ -1,0 +1,10 @@
+@model Facility
+@{ ViewData["Title"] = "Delete Facility"; }
+<h2>Delete Facility</h2>
+<div class="card p-4" style="max-width:500px;">
+    <p>Are you sure you want to delete <strong>@Model.Name</strong>? This will also delete all its bookings, maintenance logs, and usage logs.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>

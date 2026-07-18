@@ -1,0 +1,60 @@
+@model List<Facility>
+@{
+    ViewData["Title"] = "Browse Facilities";
+    string[] categories = { "All", "Room", "Sports", "Equipment" };
+    string TypeIcon(string type) => type switch
+    {
+        "Lecture Hall" or "Classroom" => "🏫",
+        "Lab" => "🔬",
+        "Gym" => "🏋️",
+        "Court" => "🏸",
+        "Pool" => "🏊",
+        "Field" => "⚽",
+        "Projector" => "📽️",
+        "Laptop" => "💻",
+        "Lab Instrument" => "🧪",
+        _ => "🏢"
+    };
+}
+<h2>Browse Facilities</h2>
+
+<div class="btn-group mb-3">
+    @foreach (var c in categories)
+    {
+        <a class="btn btn-outline-secondary @(ViewBag.Category == c ? "active" : "")"
+           asp-action="Browse" asp-route-category="@c">@c</a>
+    }
+</div>
+
+<div class="row g-3">
+    @foreach (var f in Model)
+    {
+        <div class="col-md-4">
+            <div class="card p-3 facility-card h-100">
+                @if (!string.IsNullOrEmpty(f.ImagePath))
+                {
+                    <img src="@f.ImagePath" alt="@f.Name" class="rounded mb-2" style="height:140px;object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="facility-card-visual category-@f.Category">
+                        <div class="icon">@TypeIcon(f.Type)</div>
+                        <div class="fw-bold">@f.Name</div>
+                    </div>
+                }
+                <h5>@f.Name</h5>
+                <p class="text-muted mb-1">@f.Type &middot; @f.Location</p>
+                <p class="mb-1">Capacity: @f.Capacity</p>
+                <span class="badge badge-condition-@(f.Condition.Replace(" ", "-")) mb-2" style="width:fit-content;">@f.Condition</span>
+                @if (f.IsBookable)
+                {
+                    <a class="btn btn-primary mt-auto" asp-action="Book" asp-route-facilityId="@f.Id">Book Now</a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary mt-auto" disabled>Unavailable</button>
+                }
+            </div>
+        </div>
+    }
+</div>

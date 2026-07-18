@@ -1,0 +1,288 @@
+/* Light/dark theme via CSS custom properties, toggled instantly by
+   site.js without a page reload - the web equivalent of the desktop app's
+   ThemeToggle widget + theme.py. Preference persists in a cookie.
+
+   Colour values are copied 1:1 from theme.py's LIGHT/DARK palettes so the
+   web app reads as the same product, not just a similar one. */
+
+:root[data-theme="light"] {
+    --bg: #f2f3fa;
+    --surface: #ffffff;
+    --border: #e5e7f2;
+    --text: #191b2b;
+    --muted: #6c7089;
+
+    --primary: #5b5fef;
+    --primary-hover: #4b4fe0;
+    --primary-soft: #eef0ff;
+
+    --success: #12b76a;
+    --danger: #f04438;
+
+    --neutral: #f0f1f8;
+    --neutral-hover: #e2e4f3;
+    --row-alt: #f8f9fd;
+    --row-hover: #eef0ff;
+}
+
+:root[data-theme="dark"] {
+    --bg: #14152a;
+    --surface: #1e1f3b;
+    --border: #4c4f80;
+    --text: #eef0ff;
+    --muted: #a0a3c9;
+
+    --primary: #7b7fff;
+    --primary-hover: #9093ff;
+    --primary-soft: #2a2c56;
+
+    --success: #2fd88a;
+    --danger: #ff6259;
+
+    --neutral: #282a4e;
+    --neutral-hover: #33355e;
+    --row-alt: #1a1b36;
+    --row-hover: #282a54;
+}
+
+/* Sidebar/navbar colours are intentionally the SAME in both modes - in
+   theme.py the sidebar is a fixed dark "shell" regardless of light/dark
+   mode for the main content area. */
+:root {
+    --sidebar-bg: #15162e;
+    --sidebar-bg-active: #23244a;
+    --sidebar-bg-hover: #1c1d3c;
+    --sidebar-text: #e9eafa;
+    --sidebar-text-active: #ffffff;
+    --sidebar-text-muted: #8b8ec2;
+    --sidebar-accent: #8b7bff;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+/* Fixed dark "shell" navbar, same in both themes - mirrors theme.py's
+   sidebar being deliberately excluded from the light/dark swap. */
+.app-navbar {
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--sidebar-bg-active);
+}
+
+.app-navbar .navbar-brand, .app-navbar .navbar-text {
+    color: var(--sidebar-text) !important;
+}
+
+.app-navbar .nav-link {
+    color: var(--sidebar-text) !important;
+    border-left: 3px solid transparent;
+    padding-left: .75rem !important;
+    transition: background-color .15s ease;
+}
+.app-navbar .nav-link:hover {
+    background-color: var(--sidebar-bg-hover);
+}
+.app-navbar .nav-link.active {
+    background-color: var(--sidebar-bg-active);
+    border-left-color: var(--sidebar-accent);
+    color: var(--sidebar-text-active) !important;
+    font-weight: 600;
+}
+
+.card, .table, .modal-content {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.form-control, .form-select {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+/* Status/condition badge colours - copied 1:1 from theme.py's
+   STATUS_COLORS / CONDITION_COLORS, which are shared across light+dark. */
+.badge-status-Pending { background-color: #f79009; }
+.badge-status-Approved { background-color: #12b76a; }
+.badge-status-Cancelled { background-color: #f04438; }
+.badge-status-Completed { background-color: #98a2b3; }
+
+.badge-condition-Good { background-color: #12b76a; }
+.badge-condition-Fair { background-color: #f79009; }
+.badge-condition-Under-Maintenance { background-color: #e04f16; }
+.badge-condition-Out-of-Service { background-color: #b42318; }
+
+.facility-card img, .profile-pic {
+    object-fit: cover;
+}
+
+#webcamVideo, #webcamCanvas {
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: #000;
+}
+
+/* ---- Empty-state overlay, same idea as widgets.py's EmptyState -------- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+}
+.empty-state .empty-state-icon { font-size: 2rem; margin-bottom: .5rem; }
+.empty-state .empty-state-title { color: var(--text); font-weight: 700; margin-bottom: .25rem; }
+.empty-state .empty-state-subtitle { max-width: 320px; font-size: .85rem; }
+
+/* ---- Toasts, same idea as widgets.py's Toast/ToastManager ------------- */
+.toast-stack {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1080;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+/* ---- Stat tiles (dashboard), matching widgets.py's StatCard accents --- */
+.stat-card { border-left: 4px solid var(--primary); }
+.stat-card.accent-success { border-left-color: var(--success); }
+.stat-card.accent-warning { border-left-color: #f79009; }
+.stat-card.accent-info { border-left-color: #0891b2; }
+.stat-card.accent-pink { border-left-color: #d6409f; }
+
+/* ---- Results-count label, matching widgets.py's list headers ---------- */
+.results-count { color: var(--muted); font-size: .85rem; }
+
+/* ============================================================================
+   Booking calendar + timeslot timeline picker
+   Direct visual port of widgets.py's BigCalendar + TimeSlotTimeline +
+   DateTimeRangePicker.
+   ============================================================================ */
+.dtrp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.dtrp-col { background: var(--surface); }
+.dtrp-cal-col { flex: 0 0 260px; }
+.dtrp-time-col { flex: 1 1 280px; min-width: 260px; }
+.dtrp-step-label { font-weight: 700; font-size: .85rem; margin-bottom: .5rem; color: var(--text); }
+
+.dtrp-legend { display: flex; gap: 1rem; margin-bottom: .5rem; font-size: .78rem; color: var(--muted); align-items: center; }
+.dtrp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border); margin-right: 4px; vertical-align: -1px; }
+.dtrp-swatch.available { background: var(--surface); }
+.dtrp-swatch.selected { background: var(--primary); border-color: var(--primary); }
+.dtrp-swatch.booked { background: var(--neutral); }
+.dtrp-swatch.past { background: var(--row-alt); opacity: .6; }
+
+.dtrp-selection-label { margin-top: .75rem; font-size: .85rem; color: var(--muted); }
+.dtrp-selection-label.picked { color: var(--primary); font-weight: 600; }
+
+/* Calendar */
+.bcal { background: var(--surface); }
+.bcal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.bcal-nav {
+    border: none; background: transparent; color: var(--primary);
+    font-size: 1.2rem; font-weight: 700; line-height: 1; padding: .25rem .6rem;
+    border-radius: .35rem; cursor: pointer;
+}
+.bcal-nav:hover { background: var(--neutral-hover); }
+.bcal-title { font-weight: 700; font-size: .95rem; color: var(--text); }
+.bcal-weekdays, .bcal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+.bcal-weekdays div { text-align: center; font-size: .7rem; font-weight: 700; color: var(--muted); padding-bottom: .35rem; }
+.bcal-day {
+    text-align: center;
+    padding: .5rem 0;
+    border-radius: .35rem;
+    font-size: .85rem;
+    color: var(--text);
+    cursor: pointer;
+}
+.bcal-day.empty { cursor: default; }
+.bcal-day:not(.empty):not(.past):hover { background: var(--neutral-hover); }
+.bcal-day.today { background: var(--neutral); }
+.bcal-day.selected { background: var(--primary); color: #fff; font-weight: 700; }
+.bcal-day.past { color: var(--muted); cursor: default; }
+
+/* Timeline */
+.tstimeline {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+}
+.tstimeline-slot {
+    padding: .5rem .75rem;
+    font-size: .82rem;
+    color: var(--text);
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+}
+.tstimeline-slot:last-child { border-bottom: none; }
+.tstimeline-slot:hover:not(.booked) { background: var(--row-hover); }
+.tstimeline-slot.selected { background: var(--primary); color: #fff; font-weight: 600; }
+.tstimeline-slot.preview { background: var(--primary-soft); color: var(--primary); }
+.tstimeline-slot.booked { background: var(--neutral); color: var(--muted); cursor: not-allowed; }
+.tstimeline-slot.past { background: var(--row-alt); color: var(--muted); cursor: not-allowed; text-decoration: line-through; opacity: .6; }
+
+/* ============================================================================
+   Facility showcase carousel - direct visual port of widgets.py's
+   ImageCarousel + assets.py's generated gradient facility cards.
+   ============================================================================ */
+.fcarousel { display: flex; align-items: stretch; gap: .5rem; justify-content: center; }
+.fcarousel-nav {
+    border: none; background: var(--neutral); color: var(--primary);
+    font-size: 1.4rem; font-weight: 700; width: 2.25rem; border-radius: .5rem; cursor: pointer;
+}
+.fcarousel-nav:hover { background: var(--neutral-hover); }
+.fcarousel-stage { border-radius: .6rem; overflow: hidden; background: var(--neutral); position: relative; flex: 1 1 auto; min-width: 0; }
+.fcarousel-slide { width: 100%; height: 100%; position: relative; }
+.fcarousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fcarousel-caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: .4rem .6rem;
+    font-size: .78rem; color: #fff;
+    background: linear-gradient(to top, rgba(0,0,0,.55), transparent);
+}
+.fcarousel-generated {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #fff; position: relative;
+}
+.fcarousel-generated-icon { font-size: 2.75rem; opacity: .9; margin-bottom: .35rem; }
+.fcarousel-generated-name { font-weight: 700; font-size: 1rem; }
+.fcarousel-generated-sub { font-size: .78rem; opacity: .85; }
+.fcarousel-empty {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-weight: 600;
+}
+.fcarousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: .5rem; }
+.fcarousel-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; }
+.fcarousel-dot.active { background: var(--primary); }
+
+/* Small facility card visual used on Browse/Details when no photo exists -
+   reuses the same category gradients as the carousel's generated slides. */
+.facility-card-visual {
+    height: 140px; border-radius: .5rem; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: #fff; text-align: center;
+    margin-bottom: .75rem;
+}
+.facility-card-visual .icon { font-size: 2.25rem; margin-bottom: .25rem; }
+.facility-card-visual.category-Room { background: linear-gradient(160deg, #4263eb, #6e96ff); }
+.facility-card-visual.category-Sports { background: linear-gradient(160deg, #0f9478, #34c7a5); }
+.facility-card-visual.category-Equipment { background: linear-gradient(160deg, #eb7c20, #ffaa4c); }

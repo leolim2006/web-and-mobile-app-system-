@@ -1,0 +1,9 @@
+@model (string Icon, string Title, string Subtitle)
+<div class="empty-state">
+    <div class="empty-state-icon">@Model.Icon</div>
+    <div class="empty-state-title">@Model.Title</div>
+    @if (!string.IsNullOrEmpty(Model.Subtitle))
+    {
+        <div class="empty-state-subtitle">@Model.Subtitle</div>
+    }
+</div>

@@ -1,0 +1,44 @@
+@model Booking
+@{ ViewData["Title"] = "Booking Details"; }
+<h2>Booking #@Model.Id</h2>
+<div class="card p-4" style="max-width:600px;">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Facility</dt><dd class="col-sm-8">@Model.Facility.Name (@Model.Facility.Category)</dd>
+        <dt class="col-sm-4">Requester</dt><dd class="col-sm-8">@Model.User.Name (@Model.User.StudentId)</dd>
+        <dt class="col-sm-4">Date</dt><dd class="col-sm-8">@Model.BookingDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">Time</dt><dd class="col-sm-8">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</dd>
+        <dt class="col-sm-4">Purpose</dt><dd class="col-sm-8">@Model.Purpose</dd>
+        <dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-status-@Model.Status">@Model.Status</span></dd>
+        <dt class="col-sm-4">Created</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("dd MMM yyyy HH:mm")</dd>
+    </dl>
+</div>
+
+<div class="mt-3 d-flex gap-2 flex-wrap">
+    @if (Model.Status == "Pending")
+    {
+        <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
+            <button class="btn btn-success">Approve</button>
+        </form>
+    }
+    @if (Model.Status is "Pending" or "Approved")
+    {
+        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post">
+            <button class="btn btn-outline-danger">Cancel</button>
+        </form>
+        @if ((bool)ViewBag.CanReschedule)
+        {
+            <a class="btn btn-outline-secondary" asp-action="Reschedule" asp-route-id="@Model.Id">Reschedule</a>
+        }
+        else
+        {
+            <span class="text-muted small align-self-center">@ViewBag.RescheduleReason</span>
+        }
+    }
+    @if (Model.Status == "Approved")
+    {
+        <form asp-action="Complete" asp-route-id="@Model.Id" method="post">
+            <button class="btn btn-outline-primary">Mark Completed</button>
+        </form>
+    }
+    <a class="btn btn-outline-secondary" asp-action="Index">Back to list</a>
+</div>

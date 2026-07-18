@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "SportFacilityHub": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:62537;http://localhost:62538"
+    }
+  }
+}

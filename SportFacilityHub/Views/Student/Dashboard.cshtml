@@ -1,0 +1,43 @@
+@model List<Booking>
+@{ ViewData["Title"] = "My Dashboard"; }
+<h2>Welcome, @User.Identity.Name</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">My Bookings</div>
+            <div class="fs-2 fw-bold">@Model.Count</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <div class="text-muted small">Pending Approval</div>
+            <div class="fs-2 fw-bold text-warning">@ViewBag.PendingCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 text-center d-flex justify-content-center">
+            <a class="btn btn-primary" asp-action="Browse">Book a Facility</a>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    <h5>Upcoming Approved Bookings</h5>
+    @{ var upcoming = (List<Booking>)ViewBag.Upcoming; }
+    @if (!upcoming.Any())
+    {
+        <p class="text-muted">Nothing coming up - <a asp-action="Browse">browse facilities</a> to make a booking.</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var b in upcoming)
+            {
+                <li class="list-group-item bg-transparent">
+                    <strong>@b.Facility.Name</strong> - @b.BookingDate.ToString("dd MMM yyyy"), @b.StartTime.ToString(@"hh\:mm")-@b.EndTime.ToString(@"hh\:mm")
+                </li>
+            }
+        </ul>
+    }
+</div>

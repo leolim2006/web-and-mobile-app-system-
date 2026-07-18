@@ -1,0 +1,63 @@
+@model List<MaintenanceLog>
+@{
+    ViewData["Title"] = "Maintenance";
+    var facilities = (List<Facility>)ViewBag.Facilities;
+    string[] statuses = { "All", "Reported", "In Progress", "Resolved" };
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Maintenance Logs</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Report Issue</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="facilityId" class="form-select" onchange="this.form.submit()">
+            <option value="">All Facilities</option>
+            @foreach (var f in facilities)
+            {
+                <option value="@f.Id" selected="@(ViewBag.FacilityId == f.Id)">@f.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="status" class="form-select" onchange="this.form.submit()">
+            @foreach (var s in statuses)
+            {
+                <option value="@s" selected="@(ViewBag.Status == s)">@s</option>
+            }
+        </select>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead><tr><th>Facility</th><th>Date</th><th>Description</th><th>Reported By</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.Facility.Name</td>
+            <td>@m.LogDate.ToString("dd MMM yyyy")</td>
+            <td>@m.Description</td>
+            <td>@m.ReportedBy</td>
+            <td>@m.Status</td>
+            <td class="text-end">
+                @if (m.Status != "Resolved")
+                {
+                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <input type="hidden" name="status" value="In Progress" />
+                        <button class="btn btn-sm btn-outline-secondary" disabled="@(m.Status == "In Progress")">In Progress</button>
+                    </form>
+                    <form asp-action="UpdateStatus" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@m.Id" />
+                        <input type="hidden" name="status" value="Resolved" />
+                        <button class="btn btn-sm btn-outline-success">Resolve</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

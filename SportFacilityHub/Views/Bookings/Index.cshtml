@@ -1,0 +1,63 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "Bookings";
+    string[] categories = { "All", "Room", "Sports", "Equipment" };
+    string[] statuses = { "All", "Pending", "Approved", "Cancelled", "Completed" };
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Bookings</h2>
+    <a class="btn btn-primary" asp-action="Create">+ New Booking</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="category" class="form-select" onchange="this.form.submit()">
+            @foreach (var c in categories)
+            {
+                <option value="@c" selected="@(ViewBag.Category == c)">@c</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="status" class="form-select" onchange="this.form.submit()">
+            @foreach (var s in statuses)
+            {
+                <option value="@s" selected="@(ViewBag.Status == s)">@s</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <input type="text" name="q" value="@ViewBag.Query" class="form-control" placeholder="Search facility, requester, purpose..." />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-secondary">Search</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <partial name="_EmptyState" model="@("📅", "No bookings match these filters", "Try a different category, status, or search term.")" />
+}
+else
+{
+    <p class="results-count">@Model.Count result@(Model.Count == 1 ? "" : "s")</p>
+    <div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Facility</th><th>Requester</th><th>Date</th><th>Time</th><th>Purpose</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Facility.Name <span class="text-muted small">(@b.Facility.Category)</span></td>
+                <td>@b.User.Name</td>
+                <td>@b.BookingDate.ToString("dd MMM yyyy")</td>
+                <td>@b.StartTime.ToString(@"hh\:mm") - @b.EndTime.ToString(@"hh\:mm")</td>
+                <td>@b.Purpose</td>
+                <td><span class="badge badge-status-@b.Status">@b.Status</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@b.Id">View</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}

@@ -1,0 +1,76 @@
+@model List<Facility>
+@{
+    ViewData["Title"] = "Facilities";
+    string[] categories = { "All", "Room", "Sports", "Equipment" };
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Facilities</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add Facility</a>
+</div>
+
+<div class="card p-3 mb-3">
+    <h5 class="mb-1">Showcase</h5>
+    <p class="text-muted small mb-2">Auto-plays through every facility - click one to open it.</p>
+    <div id="facilitiesCarousel"></div>
+</div>
+
+<div class="btn-group mb-3">
+    @foreach (var c in categories)
+    {
+        <a class="btn btn-outline-secondary @(ViewBag.Category == c ? "active" : "")"
+           asp-action="Index" asp-route-category="@c">@c</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <partial name="_EmptyState" model="@("🏢", "No facilities in this category", "Add one with the button above.")" />
+}
+else
+{
+    <p class="results-count">@Model.Count result@(Model.Count == 1 ? "" : "s")</p>
+    <div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>Name</th><th>Category</th><th>Type</th><th>Capacity</th><th>Location</th><th>Condition</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>@f.Name</td>
+                <td>@f.Category</td>
+                <td>@f.Type</td>
+                <td>@f.Capacity</td>
+                <td>@f.Location</td>
+                <td><span class="badge badge-condition-@(f.Condition.Replace(" ", "-"))">@f.Condition</span></td>
+                <td>@f.Status</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@f.Id">View</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@f.Id">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@f.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/facility-carousel.js" asp-append-version="true"></script>
+    <script>
+        const allFacilitySlides = [
+            @foreach (var f in (List<Facility>)ViewBag.AllFacilities)
+            {
+                <text>{ id: @f.Id, name: @Html.Raw(Json.Serialize(f.Name)), category: @Html.Raw(Json.Serialize(f.Category)),
+                  type: @Html.Raw(Json.Serialize(f.Type)), location: @Html.Raw(Json.Serialize(f.Location)),
+                  capacity: @f.Capacity, imageUrl: @Html.Raw(string.IsNullOrEmpty(f.ImagePath) ? "null" : Json.Serialize(f.ImagePath).ToString()) },</text>
+            }
+        ];
+        createFacilityCarousel(document.getElementById('facilitiesCarousel'), {
+            slides: allFacilitySlides, width: '100%', height: 220, autoplayMs: 4500,
+            onSelect: (slide) => { window.location.href = '@Url.Action("Details", "Facilities")/' + slide.id; }
+        });
+    </script>
+}

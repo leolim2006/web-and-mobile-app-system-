@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+wwwroot/uploads/profiles/*
+!wwwroot/uploads/profiles/.gitkeep

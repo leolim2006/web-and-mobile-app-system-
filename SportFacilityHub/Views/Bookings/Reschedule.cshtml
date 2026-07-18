@@ -1,0 +1,39 @@
+@model RescheduleViewModel
+@{ ViewData["Title"] = "Reschedule Booking"; }
+<h2>Reschedule Booking #@Model.BookingId</h2>
+<div class="card p-4">
+    <form asp-action="Reschedule" method="post" id="rescheduleForm">
+        <input type="hidden" asp-for="BookingId" />
+        <input type="hidden" asp-for="FacilityId" />
+        <input type="hidden" asp-for="BookingDate" id="bookingDateField" />
+        <input type="hidden" asp-for="StartTime" id="startTimeField" />
+        <input type="hidden" asp-for="EndTime" id="endTimeField" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div id="pickerContainer" class="mb-3"></div>
+
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn">Save New Time</button>
+        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.BookingId">Cancel</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking-picker.js" asp-append-version="true"></script>
+    <script>
+        const picker = createDateTimeRangePicker(document.getElementById('pickerContainer'), {
+            getFacilityId: () => @Model.FacilityId,
+            availabilityUrl: '@Url.Action("DayAvailability", "Bookings")',
+            ignoreBookingId: @Model.BookingId, // don't grey out this booking's own current slot
+            startHour: 7, endHour: 22,
+            initialDate: '@Model.BookingDate.ToString("yyyy-MM-dd")',
+            initialStart: '@Model.StartTime.ToString(@"hh\:mm")',
+            initialEnd: '@Model.EndTime.ToString(@"hh\:mm")',
+            onChange: function (date, start, end) {
+                document.getElementById('bookingDateField').value = date || '';
+                document.getElementById('startTimeField').value = start || '';
+                document.getElementById('endTimeField').value = end || '';
+                document.getElementById('submitBookingBtn').disabled = !(date && start && end);
+            }
+        });
+    </script>
+}
