@@ -170,3 +170,22 @@ LIMITATIONS / SUGGESTED NEXT STEPS
 - Client-side validation works through jQuery Validation Unobtrusive
   (already wired via _ValidationScriptsPartial); double check it fires
   correctly for the DataAnnotations you add if you extend the models.
+
+
+
+
+
+
+
+
+
+
+
+
+
+"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=SportFacilityHubDb;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+Add-Migration InitialCreate
+Drop-Database
+y
+Update-Database
+
