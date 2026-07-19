@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="..\..\..\..\..\Downloads\eng.traineddata" Link="Data\eng.traineddata" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Data layer: EF Core code-first against SQL Server Express (file-based / LocalDB) -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
