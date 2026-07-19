@@ -60,7 +60,8 @@ namespace SportFacilityHub.Controllers
             {
                 new(ClaimTypes.Name, user.Name),
                 new(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new("StudentId", user.StudentId)
+                new("StudentId", user.StudentId),
+                new("Avatar", user.ProfilePicturePath ?? "")
             };
             var identity = new ClaimsIdentity(claims, SchemeName);
             await HttpContext.SignInAsync(SchemeName, new ClaimsPrincipal(identity),

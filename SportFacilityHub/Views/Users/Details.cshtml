@@ -1,6 +1,17 @@
 @model AppUser
 @{ ViewData["Title"] = Model.Name; }
-<h2>@Model.Name</h2>
+<div class="d-flex align-items-center gap-3 mb-3">
+    @if (!string.IsNullOrEmpty(Model.ProfilePicturePath))
+    {
+        <img src="@Model.ProfilePicturePath" alt="" class="rounded-circle" style="width:56px;height:56px;object-fit:cover;" />
+    }
+    else
+    {
+        <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold"
+             style="width:56px;height:56px;font-size:1.3rem;">@Model.Name.Substring(0, 1)</div>
+    }
+    <h2 class="mb-0">@Model.Name</h2>
+</div>
 <div class="row g-3">
     <div class="col-md-6">
         <div class="card p-3">

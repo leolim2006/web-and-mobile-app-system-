@@ -46,7 +46,8 @@ namespace SportFacilityHub.Controllers
             {
                 new(ClaimTypes.Name, admin.Username),
                 new(ClaimTypes.Role, admin.Role),
-                new("AdminId", admin.Id.ToString())
+                new("AdminId", admin.Id.ToString()),
+                new("Avatar", admin.ProfilePicturePath ?? "")
             };
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,

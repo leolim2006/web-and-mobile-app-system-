@@ -286,3 +286,30 @@ body {
 .facility-card-visual.category-Room { background: linear-gradient(160deg, #4263eb, #6e96ff); }
 .facility-card-visual.category-Sports { background: linear-gradient(160deg, #0f9478, #34c7a5); }
 .facility-card-visual.category-Equipment { background: linear-gradient(160deg, #eb7c20, #ffaa4c); }
+
+/* ============================================================================
+   Login screens - brand panel + form split layout, using the same
+   brand-panel.png the desktop app's login window shows.
+   ============================================================================ */
+.auth-shell { display: flex; min-height: 100vh; }
+.auth-brand-panel {
+    flex: 0 0 40%;
+    max-width: 480px;
+    background-size: cover;
+    background-position: center;
+}
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    padding: 2rem;
+}
+.auth-form-card { width: 100%; max-width: 380px; }
+.auth-logo { height: 64px; width: 64px; object-fit: contain; margin-bottom: 1rem; }
+
+@media (max-width: 768px) {
+    .auth-brand-panel { display: none; }
+    .auth-form-panel { padding: 1.5rem; }
+}
