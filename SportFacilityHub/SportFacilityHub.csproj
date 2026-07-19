@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -6,10 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>sport-facility-hub-secrets</UserSecretsId>
   </PropertyGroup>
-
-  <ItemGroup>
-    <None Include="..\..\..\..\..\Downloads\eng.traineddata" Link="Data\eng.traineddata" />
-  </ItemGroup>
 
   <ItemGroup>
     <!-- Data layer: EF Core code-first against SQL Server Express (file-based / LocalDB) -->
