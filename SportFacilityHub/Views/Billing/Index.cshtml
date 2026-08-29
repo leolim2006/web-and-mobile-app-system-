@@ -1,0 +1,76 @@
+@model List<Payment>
+@{
+    ViewData["Title"] = "Billing";
+    bool hasActive = ViewBag.HasActiveMembership;
+    decimal fee = ViewBag.MonthlyFee;
+}
+<h2 class="mb-3">Billing</h2>
+
+<div class="card p-4 mb-4">
+    @if (hasActive)
+    {
+        var latest = Model.Where(p => p.Status == "Paid").OrderByDescending(p => p.PeriodEnd).First();
+        <div class="d-flex align-items-center gap-3">
+            <div class="billing-status-badge status-active">✅</div>
+            <div>
+                <div class="fw-bold fs-5">Membership Active</div>
+                <div class="text-muted">Paid through @latest.PeriodEnd.ToString("dd MMM yyyy")</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="billing-status-badge status-due">⚠️</div>
+            <div class="flex-grow-1">
+                <div class="fw-bold fs-5">Membership Fee Due</div>
+                <div class="text-muted">Pay RM@(fee.ToString("0.00")) to book courts, studios, and wellness facilities.</div>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" asp-action="PayCard">💳 Pay by Card</a>
+                <a class="btn btn-outline-primary" asp-action="PayQr">📱 Pay by QR</a>
+            </div>
+        </div>
+    }
+</div>
+
+<h5>Payment History</h5>
+@if (!Model.Any())
+{
+    <partial name="_EmptyState" model="@("💳", "No payments yet", "Pay your first month to unlock bookings.")" />
+}
+else
+{
+    <div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead><tr><th>Date</th><th>Method</th><th>Period</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.CreatedAt.ToString("dd MMM yyyy")</td>
+                <td>
+                    @if (p.Method == "Card")
+                    {
+                        <text>💳 @p.CardBrand &middot;&middot;&middot;&middot; @p.CardLast4</text>
+                    }
+                    else
+                    {
+                        <text>📱 QR</text>
+                    }
+                </td>
+                <td>@p.PeriodStart.ToString("dd MMM")&ndash;@p.PeriodEnd.ToString("dd MMM yyyy")</td>
+                <td>RM@(p.Amount.ToString("0.00"))</td>
+                <td><span class="badge badge-payment-@p.Status">@p.Status</span></td>
+                <td class="text-end">
+                    @if (p.Status == "Paid")
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Receipt" asp-route-id="@p.Id">View Receipt</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+}

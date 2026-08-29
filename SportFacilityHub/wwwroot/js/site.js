@@ -7,6 +7,36 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+// ---- Live password requirement checklist ----------------------------------
+// Shows 3 lines under a password field (8+ chars, 1 uppercase, 1 special
+// character) that flip between ✅/❌ as the person types, instead of only
+// finding out they didn't meet the rule after submitting.
+function attachPasswordChecklist(inputId, checklistId) {
+    const input = document.getElementById(inputId);
+    const checklist = document.getElementById(checklistId);
+    if (!input || !checklist) return;
+
+    const rules = {
+        length: v => v.length >= 8,
+        upper: v => /[A-Z]/.test(v),
+        special: v => /[^a-zA-Z0-9]/.test(v)
+    };
+
+    function update() {
+        const v = input.value || '';
+        checklist.querySelectorAll('[data-rule]').forEach(function (el) {
+            const ok = rules[el.dataset.rule](v);
+            el.classList.toggle('rule-ok', ok);
+            el.classList.toggle('rule-bad', !ok);
+            const icon = el.querySelector('.rule-icon');
+            if (icon) icon.textContent = ok ? '✅' : '❌';
+        });
+    }
+
+    input.addEventListener('input', update);
+    update();
+}
+
 // ---- Light/dark theme toggle -------------------------------------------
 // No full page rebuild needed: swapping the `data-theme` attribute flips
 // every CSS variable in site.css instantly. Preference is remembered in a
@@ -92,7 +122,7 @@ function initIdCardScanner(opts) {
                 const resp = await fetch(opts.scanUrl, { method: 'POST', body: formData });
                 const result = await resp.json();
 
-                for (const key of ['name', 'studentId', 'barcodeNumber']) {
+                for (const key of ['name', 'barcodeNumber']) {
                     const selector = opts.fieldMap[key];
                     if (selector && result[key]) {
                         const el = document.querySelector(selector);
@@ -131,8 +161,8 @@ function initIdCardScanner(opts) {
     }
 }
 
-// ---- Webcam profile-photo capture (Student > Profile) --------------------
-// Additional feature: lets a student snap a profile picture with their
+// ---- Webcam profile-photo capture (Member > Profile) --------------------
+// Additional feature: lets a member snap a profile picture with their
 // webcam instead of only uploading a file, mirroring the desktop app's
 // camera-based capture flow (id_scanner.py's CameraScanDialog).
 function initWebcamCapture(videoId, canvasId, startBtnId, captureBtnId, fileInputId) {
@@ -171,3 +201,4 @@ function initWebcamCapture(videoId, canvasId, startBtnId, captureBtnId, fileInpu
         if (stream) stream.getTracks().forEach(t => t.stop());
     });
 }
+

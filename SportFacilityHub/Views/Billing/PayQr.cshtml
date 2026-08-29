@@ -1,0 +1,77 @@
+@model Payment
+@{ ViewData["Title"] = "Pay by QR"; }
+<h2>Pay by QR</h2>
+<p class="text-muted">Monthly membership fee: <strong>RM@(PaymentService.MonthlyFee.ToString("0.00"))</strong></p>
+
+<div class="card p-4 text-center" style="max-width:420px;">
+    @if ((bool)ViewBag.UsingFallbackUrl)
+    {
+        <div class="alert alert-warning small text-start">
+            <strong>Heads up:</strong> <code>Payments:PublicBaseUrl</code> isn't set in
+            <code>appsettings.json</code>, so this QR points at <code>@Context.Request.Scheme://@Context.Request.Host</code>,
+            which only works if that address is reachable from wherever you scan it (e.g. testing on
+            this same computer, or your PC's LAN IP from a phone on the same Wi-Fi). To scan from a
+            phone on any network, expose this app with a tunnel (cloudflared/ngrok) and put that URL
+            in <code>Payments:PublicBaseUrl</code> - see the README for the exact steps.
+        </div>
+    }
+    <p class="text-muted small">Scan this code with your phone's camera or e-wallet app to confirm payment.</p>
+    <img src="@Url.Action("ForContent", "Barcode", new { content = (string)ViewBag.ConfirmUrl })" alt="Payment QR code" style="width:240px;height:240px;margin:0 auto;" />
+    <p class="small text-muted mt-2 mb-0">Or open this link directly:</p>
+    <p class="small"><a href="@ViewBag.ConfirmUrl" target="_blank">@ViewBag.ConfirmUrl</a></p>
+
+    <div id="waitingStatus" class="mt-3">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        <span class="text-muted small ms-2">Waiting for confirmation... (<span id="countdown">5:00</span>)</span>
+    </div>
+
+    <a class="btn btn-outline-secondary w-100 mt-3" asp-action="Index">Cancel</a>
+</div>
+
+@section Scripts {
+    <script>
+        // Polls every 2s so the page auto-advances the moment the phone
+        // confirms - no manual refresh needed, same experience as a real
+        // e-wallet checkout waiting screen. Also counts down 5 minutes
+        // (matching the server-side QR expiry) and gives up with a clear
+        // "nothing happened, try again" message + a way to get a fresh
+        // code, instead of spinning forever.
+        const transactionRef = '@Model.TransactionRef';
+        const expiryMs = @(PaymentService.QrExpiryMinutes * 60 * 1000);
+        const startedAt = Date.now();
+
+        function showExpired() {
+            clearInterval(pollTimer);
+            clearInterval(countdownTimer);
+            document.getElementById('waitingStatus').innerHTML =
+                '<div class="alert alert-warning small mb-2">⏱️ No payment was received within 5 minutes. This QR code has expired.</div>' +
+                '<button type="button" class="btn btn-primary w-100" onclick="window.location.reload()">Generate a New QR Code</button>';
+        }
+
+        const countdownTimer = setInterval(function () {
+            const remainingMs = expiryMs - (Date.now() - startedAt);
+            if (remainingMs <= 0) { showExpired(); return; }
+            const totalSeconds = Math.floor(remainingMs / 1000);
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            const countdownEl = document.getElementById('countdown');
+            if (countdownEl) countdownEl.textContent = mins + ':' + String(secs).padStart(2, '0');
+        }, 1000);
+
+        const pollTimer = setInterval(async function () {
+            try {
+                const res = await fetch('@Url.Action("CheckQrStatus", "Billing")?transactionRef=' + transactionRef);
+                const data = await res.json();
+                if (data.paid) {
+                    clearInterval(pollTimer);
+                    clearInterval(countdownTimer);
+                    document.getElementById('waitingStatus').innerHTML =
+                        '<span class="text-success fw-bold">✅ Payment confirmed! Redirecting...</span>';
+                    setTimeout(() => window.location.href = '@Url.Action("Receipt", "Billing")/' + data.paymentId, 1200);
+                } else if (data.expired) {
+                    showExpired();
+                }
+            } catch { /* keep polling */ }
+        }, 2000);
+    </script>
+}

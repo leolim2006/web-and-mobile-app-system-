@@ -3,8 +3,8 @@ using System.ComponentModel.DataAnnotations;
 namespace SportFacilityHub.Models
 {
     /// <summary>
-    /// A bookable facility/resource: a sports court/gym/pool/field, a room,
-    /// or a piece of equipment. Mirrors the python app's "facilities" table.
+    /// A bookable facility at the gym: a court, a group-fitness studio, or a
+    /// wellness amenity (pool/sauna/steam room).
     /// </summary>
     public class Facility
     {
@@ -16,8 +16,8 @@ namespace SportFacilityHub.Models
         public string Name { get; set; }
 
         [Required(ErrorMessage = "Category is required.")]
-        [RegularExpression("^(Room|Sports|Equipment)$",
-            ErrorMessage = "Category must be Room, Sports, or Equipment.")]
+        [RegularExpression("^(Court|Studio|Wellness)$",
+            ErrorMessage = "Category must be Court, Studio, or Wellness.")]
         public string Category { get; set; }
 
         [Required(ErrorMessage = "Type is required.")]

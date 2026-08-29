@@ -1,0 +1,47 @@
+No problem — here's the full walkthrough, step by step.
+
+Step 1: NuGet restore
+In Visual Studio, look at Solution Explorer (usually on the right side).
+Right-click on Solution 'SportFacilityHub' at the very top of that panel.
+Click "Restore NuGet Packages".
+Watch the bottom status bar — it'll say "Restoring..." then go quiet when done. This can take a minute or two since there are several packages (EF Core, ZXing, Tesseract, etc.).
+
+If you don't see "Restore NuGet Packages" as an option, it usually means it's already restored — just move to Step 2.
+
+Step 2: Drop the old database
+Go to the top menu: Tools → NuGet Package Manager → Package Manager Console. A panel opens at the bottom of the screen.
+Check the dropdown at the top of that panel says "Default project: SportFacilityHub". If there's more than one project listed and it's wrong, change it.
+Type this and press Enter:
+   Drop-Database
+It'll probably ask "Are you sure you want to drop the database..." — type Y and press Enter, or just confirm however it prompts you.
+Wait for it to say something like "Successfully dropped database" (or it may just go quiet — that's fine too).
+
+If it gives an error saying it can't connect / doesn't know the connection string: that's fine if you're on a truly fresh folder — it just means there's no database to drop yet. Skip to Step 3.
+
+Step 3: Delete the Migrations folder (if it exists)
+Look in Solution Explorer for a folder called Migrations inside your project.
+If you see it, right-click it → Delete.
+If you don't see it at all, that's fine — it means this is genuinely a fresh folder with no old migration history. Skip to Step 4.
+Step 4: Create a new migration
+
+Back in the Package Manager Console (same panel from Step 2):
+
+Type this and press Enter:
+   Add-Migration InitialCreate
+Wait for it to finish. Watch for any red error text — if it succeeds, you'll see a new Migrations folder appear in Solution Explorer with a file like 20260829_InitialCreate.cs inside it.
+
+If this errors out (e.g. "Add-Migration is not recognized" or something about EF Core tools), send me the exact message and I'll troubleshoot it.
+
+Step 5: Apply the migration to create the database
+
+Still in the Package Manager Console:
+
+Type this and press Enter:
+   Update-Database
+Wait for it to finish — you'll see a bunch of CREATE TABLE statements scroll by if it's working. This actually builds the database on your SQL Server/LocalDB instance.
+Step 6: Rebuild the solution
+Go to the top menu: Build → Rebuild Solution (or press Ctrl+Shift+B).
+Look at the Error List panel (View → Error List if it's not open) — it should now show 0 Errors.
+Step 7: Run it
+
+Press F5 (or Ctrl+F5 to run without the debugger attached). A browser should open showing the login page.

@@ -8,15 +8,18 @@ namespace SportFacilityHub.Services
     {
         Task<List<AppUser>> ListAsync();
         Task<AppUser> GetAsync(int id);
-        Task<AppUser> FindByStudentIdAsync(string studentId);
+        Task<AppUser> FindByMemberIdAsync(string memberId);
+        Task<AppUser> FindByUsernameAsync(string username);
+        Task<AppUser> FindByEmailAsync(string email);
         Task<List<AppUser>> SearchAsync(string searchText, string role);
         Task<AppUser> AddAsync(AppUser user);
         Task UpdateAsync(AppUser user);
         Task DeleteAsync(int id);
-        string SuggestEmail(string studentId, string domain = "tarumt.edu.my");
+        Task<string> GenerateNextMemberIdAsync();
+        string SuggestUsername(string name);
     }
 
-    /// <summary>Port of UserManager from database.py.</summary>
+    /// <summary>Member/Staff/Admin directory - who's who, independent of login credentials.</summary>
     public class UserService : IUserService
     {
         private readonly ApplicationDbContext _db;
@@ -29,10 +32,22 @@ namespace SportFacilityHub.Services
         public Task<AppUser> GetAsync(int id) =>
             _db.Users.FirstOrDefaultAsync(u => u.Id == id);
 
-        public Task<AppUser> FindByStudentIdAsync(string studentId)
+        public Task<AppUser> FindByMemberIdAsync(string memberId)
         {
-            studentId = (studentId ?? "").Trim().ToUpperInvariant();
-            return _db.Users.FirstOrDefaultAsync(u => u.StudentId == studentId);
+            memberId = (memberId ?? "").Trim().ToUpperInvariant();
+            return _db.Users.FirstOrDefaultAsync(u => u.MemberId == memberId);
+        }
+
+        public Task<AppUser> FindByUsernameAsync(string username)
+        {
+            username = (username ?? "").Trim();
+            return _db.Users.FirstOrDefaultAsync(u => u.Username.ToLower() == username.ToLower());
+        }
+
+        public Task<AppUser> FindByEmailAsync(string email)
+        {
+            email = (email ?? "").Trim();
+            return _db.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == email.ToLower());
         }
 
         public Task<List<AppUser>> SearchAsync(string searchText, string role)
@@ -42,29 +57,53 @@ namespace SportFacilityHub.Services
                 query = query.Where(u => u.Role == role);
             if (!string.IsNullOrEmpty(searchText))
                 query = query.Where(u => u.Name.Contains(searchText)
-                                       || u.StudentId.Contains(searchText)
+                                       || u.MemberId.Contains(searchText)
+                                       || u.Username.Contains(searchText)
                                        || u.Email.Contains(searchText));
             return query.OrderBy(u => u.Name).ToListAsync();
         }
 
-        public string SuggestEmail(string studentId, string domain = "tarumt.edu.my")
+        // Next sequential M-0001, M-0002, ... membership number.
+        public async Task<string> GenerateNextMemberIdAsync()
         {
-            studentId = (studentId ?? "").Trim().ToUpperInvariant();
-            return string.IsNullOrEmpty(studentId) ? "" : $"{studentId.ToLowerInvariant()}@{domain}";
+            var maxNumber = 0;
+            var ids = await _db.Users.Select(u => u.MemberId).ToListAsync();
+            foreach (var id in ids)
+            {
+                var digits = (id ?? "").Replace("M-", "");
+                if (int.TryParse(digits, out var n) && n > maxNumber) maxNumber = n;
+            }
+            return $"M-{(maxNumber + 1):D4}";
         }
 
-        private async Task AssertUniqueStudentIdAsync(string studentId, int? ignoreUserId)
+        public string SuggestUsername(string name)
         {
-            var existing = await FindByStudentIdAsync(studentId);
+            var slug = new string((name ?? "").Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
+            return string.IsNullOrEmpty(slug) ? "" : slug;
+        }
+
+        private async Task AssertUniqueMemberIdAsync(string memberId, int? ignoreUserId)
+        {
+            var existing = await FindByMemberIdAsync(memberId);
             if (existing != null && existing.Id != ignoreUserId)
                 throw new InvalidOperationException(
-                    $"Student ID '{studentId}' is already assigned to {existing.Name}.");
+                    $"Membership ID '{memberId}' is already assigned to {existing.Name}.");
+        }
+
+        private async Task AssertUniqueUsernameAsync(string username, int? ignoreUserId)
+        {
+            var existing = await FindByUsernameAsync(username);
+            if (existing != null && existing.Id != ignoreUserId)
+                throw new InvalidOperationException(
+                    $"Username '{username}' is already taken.");
         }
 
         public async Task<AppUser> AddAsync(AppUser user)
         {
-            user.StudentId = (user.StudentId ?? "").Trim().ToUpperInvariant();
-            await AssertUniqueStudentIdAsync(user.StudentId, null);
+            user.MemberId = (user.MemberId ?? "").Trim().ToUpperInvariant();
+            user.Username = (user.Username ?? "").Trim();
+            await AssertUniqueMemberIdAsync(user.MemberId, null);
+            await AssertUniqueUsernameAsync(user.Username, null);
             _db.Users.Add(user);
             await _db.SaveChangesAsync();
             return user;
@@ -72,8 +111,10 @@ namespace SportFacilityHub.Services
 
         public async Task UpdateAsync(AppUser user)
         {
-            user.StudentId = (user.StudentId ?? "").Trim().ToUpperInvariant();
-            await AssertUniqueStudentIdAsync(user.StudentId, user.Id);
+            user.MemberId = (user.MemberId ?? "").Trim().ToUpperInvariant();
+            user.Username = (user.Username ?? "").Trim();
+            await AssertUniqueMemberIdAsync(user.MemberId, user.Id);
+            await AssertUniqueUsernameAsync(user.Username, user.Id);
 
             var existing = await _db.Users.FindAsync(user.Id)
                 ?? throw new InvalidOperationException("User not found.");
@@ -81,9 +122,14 @@ namespace SportFacilityHub.Services
             existing.Name = user.Name;
             existing.Role = user.Role;
             existing.Email = user.Email;
-            existing.StudentId = user.StudentId;
+            existing.MemberId = user.MemberId;
+            existing.Username = user.Username;
             existing.ExpiryDate = user.ExpiryDate;
             existing.BarcodeNumber = user.BarcodeNumber;
+            // Deliberately NOT copying PortalPasswordHash/Salt, IsEmailVerified,
+            // or ProfilePicturePath here - those are owned by MemberAuthService /
+            // the profile-picture upload flow, not the admin edit form, so a
+            // plain "edit member details" save can never accidentally wipe them.
             await _db.SaveChangesAsync();
         }
 

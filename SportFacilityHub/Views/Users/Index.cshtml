@@ -1,11 +1,11 @@
 @model List<AppUser>
 @{
-    ViewData["Title"] = "Users";
-    string[] roles = { "All", "Student", "Faculty", "Staff", "Admin" };
+    ViewData["Title"] = "Members";
+    string[] roles = { "All", "Member", "Staff", "Admin" };
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Users</h2>
-    <a class="btn btn-primary" asp-action="Create">+ Add User</a>
+    <h2>Members</h2>
+    <a class="btn btn-primary" asp-action="Create">+ Add Member</a>
 </div>
 
 <form method="get" class="row g-2 mb-3">
@@ -18,21 +18,21 @@
         </select>
     </div>
     <div class="col-auto">
-        <input type="text" name="q" value="@ViewBag.Query" class="form-control" placeholder="Search name, student ID, email..." />
+        <input type="text" name="q" value="@ViewBag.Query" class="form-control" placeholder="Search name, membership ID, username, email..." />
     </div>
     <div class="col-auto"><button class="btn btn-outline-secondary">Search</button></div>
 </form>
 
 @if (!Model.Any())
 {
-    <partial name="_EmptyState" model="@("👤", "No users found", "Try a different role filter or search term.")" />
+    <partial name="_EmptyState" model="@("👤", "No members found", "Try a different role filter or search term.")" />
 }
 else
 {
     <p class="results-count">@Model.Count result@(Model.Count == 1 ? "" : "s")</p>
     <div class="table-responsive">
     <table class="table table-hover align-middle">
-        <thead><tr><th></th><th>Name</th><th>Role</th><th>Student ID</th><th>Email</th><th>Card Expiry</th><th></th></tr></thead>
+        <thead><tr><th></th><th>Name</th><th>Role</th><th>Membership ID</th><th>Username</th><th>Email</th><th>Expiry</th><th></th></tr></thead>
         <tbody>
         @foreach (var u in Model)
         {
@@ -50,7 +50,8 @@ else
                 </td>
                 <td>@u.Name</td>
                 <td>@u.Role</td>
-                <td>@u.StudentId</td>
+                <td>@u.MemberId</td>
+                <td>@u.Username</td>
                 <td>@u.Email</td>
                 <td class="@(u.ExpiryDate.Date < DateTime.Today ? "text-danger fw-bold" : "")">@u.ExpiryDate.ToString("dd MMM yyyy")</td>
                 <td class="text-end">

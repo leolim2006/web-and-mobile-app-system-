@@ -17,15 +17,21 @@ namespace SportFacilityHub.Controllers
     public class AccountController : Controller
     {
         private readonly IAuthService _authService;
+        private readonly IFacilityService _facilities;
 
-        public AccountController(IAuthService authService) => _authService = authService;
+        public AccountController(IAuthService authService, IFacilityService facilities)
+        {
+            _authService = authService;
+            _facilities = facilities;
+        }
 
         [HttpGet]
-        public IActionResult Login(string returnUrl = null)
+        public async Task<IActionResult> Login(string returnUrl = null)
         {
             if (User.Identity?.IsAuthenticated == true)
                 return RedirectToAction("Index", "Home");
             ViewBag.ReturnUrl = returnUrl;
+            ViewBag.Facilities = await _facilities.ListAsync();
             return View(new LoginViewModel());
         }
 
@@ -33,12 +39,17 @@ namespace SportFacilityHub.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = null)
         {
-            if (!ModelState.IsValid) return View(model);
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Facilities = await _facilities.ListAsync();
+                return View(model);
+            }
 
             var admin = await _authService.VerifyLoginAsync(model.Username, model.Password);
             if (admin == null)
             {
                 ModelState.AddModelError("", "Invalid username or password.");
+                ViewBag.Facilities = await _facilities.ListAsync();
                 return View(model);
             }
 
@@ -47,6 +58,7 @@ namespace SportFacilityHub.Controllers
                 new(ClaimTypes.Name, admin.Username),
                 new(ClaimTypes.Role, admin.Role),
                 new("AdminId", admin.Id.ToString()),
+                new("AdminCode", admin.AdminId ?? ""),
                 new("Avatar", admin.ProfilePicturePath ?? "")
             };
             var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

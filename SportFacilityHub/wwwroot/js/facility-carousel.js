@@ -11,16 +11,16 @@
 // ============================================================================
 
 const FACILITY_CATEGORY_GRADIENT = {
-    Room: ['#4263eb', '#6e96ff'],
-    Sports: ['#0f9478', '#34c7a5'],
-    Equipment: ['#eb7c20', '#ffaa4c']
+    Court: ['#4263eb', '#6e96ff'],
+    Studio: ['#0f9478', '#34c7a5'],
+    Wellness: ['#eb7c20', '#ffaa4c']
 };
 const FACILITY_DEFAULT_GRADIENT = ['#5a606e', '#8c92a0'];
 
 const FACILITY_TYPE_ICON = {
-    'Lecture Hall': '🏫', 'Classroom': '🏫', 'Lab': '🔬', 'Gym': '🏋️',
-    'Court': '🏸', 'Pool': '🏊', 'Field': '⚽', 'Projector': '📽️',
-    'Laptop': '💻', 'Lab Instrument': '🧪'
+    'Basketball Court': '🏀', 'Badminton Court': '🏸', 'Tennis Court': '🎾', 'Squash Court': '🥎',
+    'Yoga Studio': '🧘', 'Spin Studio': '🚴', 'Boxing Studio': '🥊',
+    'Swimming Pool': '🏊', 'Sauna': '♨️', 'Steam Room': '💨'
 };
 
 function createFacilityCarousel(container, opts) {

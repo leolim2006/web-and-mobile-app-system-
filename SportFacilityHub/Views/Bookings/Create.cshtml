@@ -24,7 +24,7 @@
                 <select asp-for="UserId" class="form-select">
                     @foreach (var u in users)
                     {
-                        <option value="@u.Id">@u.Name (@u.StudentId, @u.Role)</option>
+                        <option value="@u.Id">@u.Name (@u.MemberId, @u.Role)</option>
                     }
                 </select>
             </div>

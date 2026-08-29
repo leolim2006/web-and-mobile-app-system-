@@ -1,0 +1,74 @@
+@model List<Facility>
+@{
+    ViewData["Title"] = "Browse Facilities";
+    string[] categories = { "All", "Court", "Studio", "Wellness" };
+    string TypeIcon(string type) => type switch
+    {
+        "Basketball Court" => "🏀",
+        "Badminton Court" => "🏸",
+        "Tennis Court" => "🎾",
+        "Squash Court" => "🥎",
+        "Yoga Studio" => "🧘",
+        "Spin Studio" => "🚴",
+        "Boxing Studio" => "🥊",
+        "Swimming Pool" => "🏊",
+        "Sauna" => "♨️",
+        "Steam Room" => "💨",
+        _ => "🏋️"
+    };
+}
+<h2>Browse Facilities</h2>
+
+@{ bool hasActiveMembership = ViewBag.HasActiveMembership; }
+@if (!hasActiveMembership)
+{
+    <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <span>⚠️ Your monthly membership fee (RM@(PaymentService.MonthlyFee.ToString("0.00"))) is due - you can browse, but you'll need to pay before booking.</span>
+        <a class="btn btn-sm btn-primary" asp-controller="Billing" asp-action="Index">Pay Now</a>
+    </div>
+}
+
+<div class="btn-group mb-3">
+    @foreach (var c in categories)
+    {
+        <a class="btn btn-outline-secondary @(ViewBag.Category == c ? "active" : "")"
+           asp-action="Browse" asp-route-category="@c">@c</a>
+    }
+</div>
+
+<div class="row g-3">
+    @foreach (var f in Model)
+    {
+        <div class="col-md-4">
+            <div class="card p-3 facility-card h-100">
+                @if (!string.IsNullOrEmpty(f.ImagePath))
+                {
+                    <img src="@f.ImagePath" alt="@f.Name" class="rounded mb-2" style="height:140px;object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="facility-card-visual category-@f.Category">
+                        <div class="icon">@TypeIcon(f.Type)</div>
+                        <div class="fw-bold">@f.Name</div>
+                    </div>
+                }
+                <h5>@f.Name</h5>
+                <p class="text-muted mb-1">@f.Type &middot; @f.Location</p>
+                <p class="mb-1">Capacity: @f.Capacity</p>
+                <span class="badge badge-condition-@(f.Condition.Replace(" ", "-")) mb-2" style="width:fit-content;">@f.Condition</span>
+                @if (!f.IsBookable)
+                {
+                    <button class="btn btn-secondary mt-auto" disabled>Unavailable</button>
+                }
+                else if (!hasActiveMembership)
+                {
+                    <a class="btn btn-outline-primary mt-auto" asp-controller="Billing" asp-action="Index">💳 Pay to Book</a>
+                }
+                else
+                {
+                    <a class="btn btn-primary mt-auto" asp-action="Book" asp-route-facilityId="@f.Id">Book Now</a>
+                }
+            </div>
+        </div>
+    }
+</div>

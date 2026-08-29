@@ -12,6 +12,13 @@ namespace SportFacilityHub.Models
         [Key]
         public int Id { get; set; }
 
+        // Staff/admin ID, e.g. A-0001 - auto-assigned sequentially, shown
+        // in the admin nav bar next to the username.
+        [Required]
+        [RegularExpression("^A-[0-9]{4,}$", ErrorMessage = "Admin ID must look like A-0001.")]
+        [StringLength(20)]
+        public string AdminId { get; set; }
+
         [Required]
         [StringLength(50)]
         public string Username { get; set; }

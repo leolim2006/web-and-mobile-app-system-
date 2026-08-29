@@ -16,6 +16,8 @@ namespace SportFacilityHub.Data
         public DbSet<MaintenanceLog> MaintenanceLogs { get; set; }
         public DbSet<UsageLog> UsageLogs { get; set; }
         public DbSet<Admin> Admins { get; set; }
+        public DbSet<OtpCode> OtpCodes { get; set; }
+        public DbSet<Payment> Payments { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -25,12 +27,17 @@ namespace SportFacilityHub.Data
                 .HasIndex(a => a.Username)
                 .IsUnique();
 
-            // A student ID is not enforced unique at the SQL level in the
-            // original python app either (uniqueness is checked in the
-            // service layer before insert) - kept the same way here so the
-            // friendlier service-level error message is what the user sees.
+            // MemberId (M-0001 etc.) isn't enforced unique at the SQL level,
+            // matching how the rest of the app checks uniqueness in the
+            // service layer for a friendlier error message - but Username
+            // (the actual login credential) IS a hard unique constraint,
+            // since two people picking the same login name is a real
+            // collision, not just an admin data-entry mistake to flag.
             modelBuilder.Entity<AppUser>()
-                .HasIndex(u => u.StudentId);
+                .HasIndex(u => u.MemberId);
+            modelBuilder.Entity<AppUser>()
+                .HasIndex(u => u.Username)
+                .IsUnique();
 
             modelBuilder.Entity<Booking>()
                 .HasOne(b => b.Facility)
@@ -66,6 +73,20 @@ namespace SportFacilityHub.Data
                 .WithMany()
                 .HasForeignKey(u => u.BookingId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<OtpCode>()
+                .HasOne(o => o.User)
+                .WithMany(u => u.OtpCodes)
+                .HasForeignKey(o => o.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Payment>()
+                .HasOne(p => p.User)
+                .WithMany()
+                .HasForeignKey(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Payment>()
+                .HasIndex(p => p.TransactionRef);
         }
     }
 }

@@ -3,16 +3,17 @@
     ViewData["Title"] = Model.Name;
     string TypeIcon(string type) => type switch
     {
-        "Lecture Hall" or "Classroom" => "🏫",
-        "Lab" => "🔬",
-        "Gym" => "🏋️",
-        "Court" => "🏸",
-        "Pool" => "🏊",
-        "Field" => "⚽",
-        "Projector" => "📽️",
-        "Laptop" => "💻",
-        "Lab Instrument" => "🧪",
-        _ => "🏢"
+        "Basketball Court" => "🏀",
+        "Badminton Court" => "🏸",
+        "Tennis Court" => "🎾",
+        "Squash Court" => "🥎",
+        "Yoga Studio" => "🧘",
+        "Spin Studio" => "🚴",
+        "Boxing Studio" => "🥊",
+        "Swimming Pool" => "🏊",
+        "Sauna" => "♨️",
+        "Steam Room" => "💨",
+        _ => "🏋️"
     };
 }
 <h2>@Model.Name</h2>

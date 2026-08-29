@@ -1,0 +1,84 @@
+@model CardPaymentViewModel
+@{ ViewData["Title"] = "Pay by Card"; }
+<h2>Pay by Card</h2>
+<p class="text-muted">Monthly membership fee: <strong>RM@(PaymentService.MonthlyFee.ToString("0.00"))</strong></p>
+
+<div class="card p-4" style="max-width:480px;">
+    <div class="mock-card mb-4" id="cardPreview">
+        <div class="mock-card-brand" id="cardBrandLabel">Card</div>
+        <div class="mock-card-number" id="cardNumberPreview">•••• •••• •••• ••••</div>
+        <div class="d-flex justify-content-between">
+            <div>
+                <div class="mock-card-label">Card Holder</div>
+                <div id="cardNamePreview">YOUR NAME</div>
+            </div>
+            <div>
+                <div class="mock-card-label">Expires</div>
+                <div id="cardExpiryPreview">MM/YY</div>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="PayCard" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <div class="mb-3">
+            <label asp-for="CardholderName" class="form-label"></label>
+            <input asp-for="CardholderName" id="CardholderName" class="form-control" placeholder="J. Smith" autofocus />
+            <span asp-validation-for="CardholderName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CardNumber" class="form-label"></label>
+            <input asp-for="CardNumber" id="CardNumber" class="form-control" placeholder="4111 1111 1111 1111" maxlength="23" inputmode="numeric" />
+            <span asp-validation-for="CardNumber" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="ExpiryMonthYear" class="form-label"></label>
+                <input asp-for="ExpiryMonthYear" id="ExpiryMonthYear" class="form-control" placeholder="MM/YY" maxlength="5" />
+                <span asp-validation-for="ExpiryMonthYear" class="text-danger"></span>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="Cvv" class="form-label"></label>
+                <input asp-for="Cvv" id="Cvv" class="form-control" placeholder="123" maxlength="4" inputmode="numeric" />
+                <span asp-validation-for="Cvv" class="text-danger"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Pay RM@(PaymentService.MonthlyFee.ToString("0.00"))</button>
+        <a class="btn btn-outline-secondary w-100 mt-2" asp-action="Index">Cancel</a>
+    </form>
+    <p class="text-muted small mt-3 mb-0">
+        This is a simulated payment for demonstration purposes - no real card network is charged.
+        We validate the card number, expiry, and CVV the same way a real checkout would, and only
+        ever store the last 4 digits.
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function detectBrand(digits) {
+            if (/^4/.test(digits)) return 'Visa';
+            if (/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d{2}|27[01]\d|2720)/.test(digits)) return 'Mastercard';
+            if (/^3[47]/.test(digits)) return 'American Express';
+            return 'Card';
+        }
+        const numInput = document.getElementById('CardNumber');
+        numInput.addEventListener('input', function () {
+            let digits = this.value.replace(/\D/g, '').slice(0, 16);
+            this.value = digits.replace(/(.{4})/g, '$1 ').trim();
+            const brand = detectBrand(digits);
+            document.getElementById('cardBrandLabel').textContent = brand;
+            document.getElementById('cardNumberPreview').textContent =
+                (digits + '•'.repeat(16)).slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
+        });
+        document.getElementById('CardholderName').addEventListener('input', function () {
+            document.getElementById('cardNamePreview').textContent = this.value.toUpperCase() || 'YOUR NAME';
+        });
+        document.getElementById('ExpiryMonthYear').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '').slice(0, 4);
+            if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+            this.value = v;
+            document.getElementById('cardExpiryPreview').textContent = v || 'MM/YY';
+        });
+    </script>
+}

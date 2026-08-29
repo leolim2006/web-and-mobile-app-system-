@@ -1,6 +1,6 @@
 @{
-    var isStudent = User.Identity?.IsAuthenticated == true && User.HasClaim(c => c.Type == "StudentId");
-    var isAdmin = User.Identity?.IsAuthenticated == true && !isStudent;
+    var isMember = User.Identity?.IsAuthenticated == true && User.HasClaim(c => c.Type == "MemberId");
+    var isAdmin = User.Identity?.IsAuthenticated == true && !isMember;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     string NavClass(string controllerName) => currentController == controllerName ? "nav-link active" : "nav-link";
 }
@@ -11,15 +11,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Sport Facility Hub</title>
     <link rel="icon" type="image/png" href="~/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <nav class="navbar navbar-expand-lg app-navbar">
         <div class="container-fluid">
-            @if (isStudent)
+            @if (isMember)
             {
-                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Student" asp-action="Dashboard">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Member" asp-action="Dashboard">
                     <img src="~/images/logo.png" alt="Sport Facility Hub" style="height:32px;width:32px;object-fit:contain;" /> Sport Facility Hub
                 </a>
             }
@@ -39,16 +42,17 @@
                         <li class="nav-item"><a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">📊 Dashboard</a></li>
                         <li class="nav-item"><a class="@NavClass("Facilities")" asp-controller="Facilities" asp-action="Index">🏢 Facilities</a></li>
                         <li class="nav-item"><a class="@NavClass("Bookings")" asp-controller="Bookings" asp-action="Index">📅 Bookings</a></li>
-                        <li class="nav-item"><a class="@NavClass("Users")" asp-controller="Users" asp-action="Index">👤 Users</a></li>
+                        <li class="nav-item"><a class="@NavClass("Users")" asp-controller="Users" asp-action="Index">👤 Members</a></li>
                         <li class="nav-item"><a class="@NavClass("Maintenance")" asp-controller="Maintenance" asp-action="Index">🔧 Maintenance</a></li>
                         <li class="nav-item"><a class="@NavClass("Usage")" asp-controller="Usage" asp-action="Index">🕒 Check-in / Out</a></li>
                     }
-                    else if (isStudent)
+                    else if (isMember)
                     {
-                        <li class="nav-item"><a class="@NavClass("Student")" asp-controller="Student" asp-action="Dashboard">📊 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Student" asp-action="Browse">🏢 Browse Facilities</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Student" asp-action="MyBookings">📅 My Bookings</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Student" asp-action="Profile">👤 Profile</a></li>
+                        <li class="nav-item"><a class="@NavClass("Member")" asp-controller="Member" asp-action="Dashboard">📊 Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Browse">🏢 Browse Facilities</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="MyBookings">📅 My Bookings</a></li>
+                        <li class="nav-item"><a class="@NavClass("Billing")" asp-controller="Billing" asp-action="Index">💳 Billing</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Profile">👤 Profile</a></li>
                     }
                 </ul>
                 <div class="d-flex align-items-center gap-2">
@@ -56,26 +60,40 @@
                     @if (isAdmin)
                     {
                         var adminAvatar = User.FindFirst("Avatar")?.Value;
+                        var adminCode = User.FindFirst("AdminCode")?.Value;
                         <div class="d-flex align-items-center gap-2 me-2">
                             @if (!string.IsNullOrEmpty(adminAvatar))
                             {
                                 <img src="@adminAvatar" alt="" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;" />
                             }
-                            <span class="navbar-text">@User.Identity.Name (@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value))</span>
+                            <span class="navbar-text">
+                                @User.Identity.Name (@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value))
+                                @if (!string.IsNullOrEmpty(adminCode))
+                                {
+                                    <span class="text-muted">&middot; @adminCode</span>
+                                }
+                            </span>
                         </div>
                         <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Logout">Log out</a>
                     }
-                    else if (isStudent)
+                    else if (isMember)
                     {
-                        var studentAvatar = User.FindFirst("Avatar")?.Value;
+                        var memberAvatar = User.FindFirst("Avatar")?.Value;
+                        var memberCode = User.FindFirst("MemberId")?.Value;
                         <div class="d-flex align-items-center gap-2 me-2">
-                            @if (!string.IsNullOrEmpty(studentAvatar))
+                            @if (!string.IsNullOrEmpty(memberAvatar))
                             {
-                                <img src="@studentAvatar" alt="" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;" />
+                                <img src="@memberAvatar" alt="" class="rounded-circle" style="width:28px;height:28px;object-fit:cover;" />
                             }
-                            <span class="navbar-text">@User.Identity.Name</span>
+                            <span class="navbar-text">
+                                @User.Identity.Name
+                                @if (!string.IsNullOrEmpty(memberCode))
+                                {
+                                    <span class="text-muted">&middot; @memberCode</span>
+                                }
+                            </span>
                         </div>
-                        <a class="btn btn-sm btn-outline-danger" asp-controller="StudentAccount" asp-action="Logout">Log out</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-controller="MemberAccount" asp-action="Logout">Log out</a>
                     }
                 </div>
             </div>
@@ -105,15 +123,13 @@
         }
     </div>
 
-    <div class="container-fluid mt-3">
+    <div class="container-fluid mt-3 page-content">
         <main>
             @RenderBody()
         </main>
     </div>
 
-    <footer class="text-center text-muted mt-5 mb-3">
-        &copy; @DateTime.Now.Year Sport Facility Hub - AMIT2014 Web and Mobile Systems Assignment
-    </footer>
+    <partial name="_Footer" />
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

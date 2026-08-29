@@ -9,7 +9,6 @@ namespace SportFacilityHub.Services
     public class CardScanResult
     {
         public string Name { get; set; } = "";
-        public string StudentId { get; set; } = "";
         public string ExpiryDate { get; set; } = "";
         public string BarcodeNumber { get; set; } = "";
         public List<string> Notes { get; set; } = new();
@@ -21,33 +20,29 @@ namespace SportFacilityHub.Services
     }
 
     /// <summary>
-    /// Webcam-based student ID card scanner - direct port of id_scanner.py's
-    /// module-level functions and CameraScanDialog._run_recognition. The
-    /// browser does the live-preview + capture (see site.js
-    /// initIdCardScanner + Users/Create.cshtml); this service does the same
-    /// two independent recognition passes the desktop app did:
+    /// Webcam-based ID/registration-form scanner for the admin "Add Member"
+    /// form - lets staff scan a photo ID or paper form to pre-fill a new
+    /// member's Name and membership Expiry Date instead of typing them by
+    /// hand. Runs two independent recognition passes:
     ///
     ///   1. Barcode decode (ZXing.Net) -> barcode number. Direct equivalent
     ///      of the pyzbar pass - most reliable since it's reading encoded
     ///      bars, not guessing at printed text.
     ///   2. OCR (Tesseract) -> raw text -> regex/heuristic parse into
-    ///      Name / Student ID / Expiry Date. Direct equivalent of the
-    ///      pytesseract pass, using the exact same patterns and ignore-word
-    ///      list as extract_text_fields().
+    ///      Name / Expiry Date.
     ///
-    /// Like the python version, a missing/failed dependency for one pass
-    /// (e.g. no eng.traineddata for OCR) doesn't block the other - each is
-    /// wrapped independently and reported via Notes.
+    /// A missing/failed dependency for one pass (e.g. no eng.traineddata for
+    /// OCR) doesn't block the other - each is wrapped independently and
+    /// reported via Notes.
     /// </summary>
     public class CardScanService : ICardScanService
     {
-        private static readonly Regex StudentIdPattern = new(@"\b(\d{2}[A-Z]{3}\d{5})\b", RegexOptions.Compiled);
         private static readonly Regex ExpiryPattern = new(@"\b(\d{2}[-/]\d{2}[-/]\d{4})\b", RegexOptions.Compiled);
 
         private static readonly string[] IgnoreNameWords =
         {
-            "STUDENT", "TARUMT", "TUNKU", "ABDUL", "RAHMAN", "UNIVERSITY",
-            "MANAGEMENT", "TECHNOLOGY", "EXPIRY", "DATE", "CARD"
+            "MEMBER", "MEMBERSHIP", "GYM", "FITNESS", "SPORT", "SPORTS",
+            "EXPIRY", "DATE", "CARD", "REGISTRATION", "FORM"
         };
 
         // Points at wwwroot/tessdata by default - see README for how to get
@@ -88,7 +83,6 @@ namespace SportFacilityHub.Services
                     {
                         if (string.IsNullOrEmpty(value)) continue;
                         if (key == "name") result.Name = value;
-                        else if (key == "student_id") result.StudentId = value;
                         else if (key == "expiry_date") result.ExpiryDate = value;
                     }
                 }
@@ -112,23 +106,17 @@ namespace SportFacilityHub.Services
             return (text.Length > 0 && text.All(char.IsDigit)) ? text : "";
         }
 
-        // ---- direct port of extract_text_fields() ------------------------------
+        // ---- OCR text field extraction ------------------------------------------
         public static Dictionary<string, string> ExtractTextFields(string rawText)
         {
-            var result = new Dictionary<string, string> { ["name"] = "", ["student_id"] = "", ["expiry_date"] = "" };
-            var upperNoSpace = rawText.ToUpperInvariant().Replace(" ", "");
-
-            var sidMatch = StudentIdPattern.Match(upperNoSpace);
-            if (sidMatch.Success)
-                result["student_id"] = sidMatch.Groups[1].Value;
+            var result = new Dictionary<string, string> { ["name"] = "", ["expiry_date"] = "" };
 
             var expMatch = ExpiryPattern.Match(rawText);
             if (expMatch.Success)
                 result["expiry_date"] = expMatch.Groups[1].Value.Replace("/", "-");
 
             // Name heuristic: the first all-letters line of 2+ words that isn't
-            // one of the card's fixed labels and doesn't itself contain the
-            // student ID - identical logic to the python version.
+            // one of the form's fixed labels.
             foreach (var rawLine in rawText.Split('\n'))
             {
                 var clean = rawLine.Trim();
@@ -137,7 +125,6 @@ namespace SportFacilityHub.Services
                 var lettersOnly = Regex.Replace(clean, "[^A-Za-z ]", "").Trim();
                 if (lettersOnly.Length < 4) continue;
                 if (IgnoreNameWords.Any(w => clean.ToUpperInvariant().Contains(w))) continue;
-                if (StudentIdPattern.IsMatch(clean.Replace(" ", "").ToUpperInvariant())) continue;
                 result["name"] = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(lettersOnly.ToLowerInvariant());
                 break;
             }

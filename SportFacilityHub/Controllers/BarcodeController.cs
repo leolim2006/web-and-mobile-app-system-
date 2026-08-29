@@ -24,5 +24,14 @@ namespace SportFacilityHub.Controllers
             if (bytes == null) return NotFound();
             return File(bytes, "image/png");
         }
+
+        [HttpGet]
+        [AllowAnonymous] // scanned by a phone camera, which carries no session cookie
+        public IActionResult ForContent(string content)
+        {
+            var bytes = _generator.GetQrImage(content);
+            if (bytes == null) return NotFound();
+            return File(bytes, "image/png");
+        }
     }
 }

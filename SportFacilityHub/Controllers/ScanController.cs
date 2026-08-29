@@ -32,7 +32,6 @@ namespace SportFacilityHub.Controllers
 
             var foundFields = new List<string>();
             if (!string.IsNullOrEmpty(result.Name)) foundFields.Add("name");
-            if (!string.IsNullOrEmpty(result.StudentId)) foundFields.Add("student id");
             if (!string.IsNullOrEmpty(result.ExpiryDate)) foundFields.Add("expiry date");
             if (!string.IsNullOrEmpty(result.BarcodeNumber)) foundFields.Add("barcode number");
 
@@ -47,7 +46,6 @@ namespace SportFacilityHub.Controllers
             return Json(new
             {
                 name = result.Name,
-                studentId = result.StudentId,
                 expiryDate = result.ExpiryDate,
                 barcodeNumber = result.BarcodeNumber,
                 message

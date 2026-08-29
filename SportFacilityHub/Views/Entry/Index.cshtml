@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Welcome";
+    Layout = "_AuthLayout";
+}
+<p class="text-muted mb-4">Welcome! How would you like to continue?</p>
+<div class="d-grid gap-3 role-choice">
+    <a class="btn btn-primary btn-lg role-choice-btn" asp-controller="MemberAccount" asp-action="Login">
+        <span class="role-choice-icon">🏋️</span>
+        <span>
+            <span class="d-block fw-bold">I'm a Member</span>
+            <span class="d-block small opacity-75">Book courts, studios &amp; wellness facilities</span>
+        </span>
+    </a>
+    <a class="btn btn-outline-secondary btn-lg role-choice-btn" asp-controller="Account" asp-action="Login">
+        <span class="role-choice-icon">🛠️</span>
+        <span>
+            <span class="d-block fw-bold">Staff / Admin</span>
+            <span class="d-block small opacity-75">Manage facilities, bookings &amp; members</span>
+        </span>
+    </a>
+</div>
+<p class="text-center mt-4 mb-0"><a asp-controller="MemberAccount" asp-action="Register">New here? Create a membership account &raquo;</a></p>

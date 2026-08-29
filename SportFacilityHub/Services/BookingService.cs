@@ -27,22 +27,27 @@ namespace SportFacilityHub.Services
     public class BookingService : IBookingService
     {
         private readonly ApplicationDbContext _db;
+        private readonly IPaymentService _payments;
 
         // "before 3 hours cannot reschedule" - reschedule is only allowed
         // while the booking's original start time is still more than this
         // far away.
         private const int RescheduleCutoffHours = 3;
 
-        public BookingService(ApplicationDbContext db) => _db = db;
+        public BookingService(ApplicationDbContext db, IPaymentService payments)
+        {
+            _db = db;
+            _payments = payments;
+        }
 
-        private static void AssertCardActive(AppUser user)
+        private static void AssertMembershipActive(AppUser user)
         {
             if (user == null)
                 throw new InvalidOperationException("Requester does not exist.");
             if (user.ExpiryDate.Date < DateTime.Today)
                 throw new InvalidOperationException(
-                    $"{user.Name}'s student ID expired on {user.ExpiryDate:dd-MM-yyyy}. " +
-                    "Please renew or update their ID before booking or borrowing.");
+                    $"{user.Name}'s membership expired on {user.ExpiryDate:dd-MM-yyyy}. " +
+                    "Please renew their membership before booking.");
         }
 
         public async Task<bool> HasConflictAsync(int facilityId, DateTime bookingDate, TimeSpan start, TimeSpan end, int? ignoreBookingId = null)
@@ -87,7 +92,15 @@ namespace SportFacilityHub.Services
                 throw new InvalidOperationException("Facility, requester, date, start time, end time, and purpose are required.");
 
             var user = await _db.Users.FindAsync(userId);
-            AssertCardActive(user);
+            AssertMembershipActive(user);
+
+            // "Unpaid members can still browse but cannot book" - only
+            // applies to the Member role; Staff/Admin don't pay a personal
+            // monthly fee to use facilities.
+            if (user.Role == "Member" && !await _payments.HasActiveMembershipAsync(userId))
+                throw new InvalidOperationException(
+                    $"Your monthly membership fee (RM{PaymentService.MonthlyFee:0.00}) hasn't been paid yet. " +
+                    "Please pay on the Billing page before booking.");
 
             var facility = await _db.Facilities.FindAsync(facilityId)
                 ?? throw new InvalidOperationException("Facility does not exist.");
@@ -145,7 +158,7 @@ namespace SportFacilityHub.Services
             var booking = await _db.Bookings.Include(b => b.User).FirstOrDefaultAsync(b => b.Id == bookingId)
                 ?? throw new InvalidOperationException("Booking not found.");
             if (newStatus == "Approved")
-                AssertCardActive(booking.User);
+                AssertMembershipActive(booking.User);
             booking.Status = newStatus;
             await _db.SaveChangesAsync();
         }
@@ -154,7 +167,7 @@ namespace SportFacilityHub.Services
         {
             var booking = await _db.Bookings.Include(b => b.User).FirstOrDefaultAsync(b => b.Id == bookingId)
                 ?? throw new InvalidOperationException("Booking not found.");
-            AssertCardActive(booking.User);
+            AssertMembershipActive(booking.User);
 
             var (allowed, reason) = CanReschedule(booking);
             if (!allowed)

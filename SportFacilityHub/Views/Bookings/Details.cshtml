@@ -4,7 +4,7 @@
 <div class="card p-4" style="max-width:600px;">
     <dl class="row mb-0">
         <dt class="col-sm-4">Facility</dt><dd class="col-sm-8">@Model.Facility.Name (@Model.Facility.Category)</dd>
-        <dt class="col-sm-4">Requester</dt><dd class="col-sm-8">@Model.User.Name (@Model.User.StudentId)</dd>
+        <dt class="col-sm-4">Requester</dt><dd class="col-sm-8">@Model.User.Name (@Model.User.MemberId)</dd>
         <dt class="col-sm-4">Date</dt><dd class="col-sm-8">@Model.BookingDate.ToString("dd MMM yyyy")</dd>
         <dt class="col-sm-4">Time</dt><dd class="col-sm-8">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</dd>
         <dt class="col-sm-4">Purpose</dt><dd class="col-sm-8">@Model.Purpose</dd>

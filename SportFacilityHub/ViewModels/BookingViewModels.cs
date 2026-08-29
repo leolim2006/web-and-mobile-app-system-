@@ -9,8 +9,8 @@ namespace SportFacilityHub.ViewModels
         public int FacilityId { get; set; }
 
         // Only used by the admin-side "New Booking" form, where staff picks
-        // the requester. The student portal fills this in from the signed-in
-        // account instead - see StudentController.
+        // the requester. The member portal fills this in from the signed-in
+        // account instead - see MemberController.
         [Display(Name = "Requester")]
         public int UserId { get; set; }
 

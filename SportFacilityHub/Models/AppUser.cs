@@ -3,11 +3,13 @@ using System.ComponentModel.DataAnnotations;
 namespace SportFacilityHub.Models
 {
     /// <summary>
-    /// A person known to the system via their university ID card (Student,
-    /// Faculty, Staff or Admin). Mirrors the python app's "users" table.
-    /// This is the record a booking is made against - it is NOT itself a
-    /// portal login; see StudentPassword/StudentSalt for the student
-    /// self-service portal credentials (StudentAccountController).
+    /// A gym member (or Staff/Admin) known to the system. A member's
+    /// MemberId (e.g. M-0001) is their membership number - it appears on
+    /// their card/barcode but is NOT their login credential. Login uses a
+    /// separate self-chosen Username (see MemberAuthService), which keeps
+    /// "who you are as a member" and "how you sign in" independent, the
+    /// same way a gym membership card number and an online account login
+    /// are two different things in real life.
     /// </summary>
     public class AppUser
     {
@@ -19,42 +21,55 @@ namespace SportFacilityHub.Models
         public string Name { get; set; }
 
         [Required(ErrorMessage = "Role is required.")]
-        [RegularExpression("^(Student|Faculty|Staff|Admin)$",
-            ErrorMessage = "Role must be Student, Faculty, Staff, or Admin.")]
-        public string Role { get; set; }
+        [RegularExpression("^(Member|Staff|Admin)$",
+            ErrorMessage = "Role must be Member, Staff, or Admin.")]
+        public string Role { get; set; } = "Member";
 
         [Required(ErrorMessage = "Email is required.")]
-        [EmailAddress(ErrorMessage = "Email must be valid, e.g. student@example.com.")]
+        [EmailAddress(ErrorMessage = "Email must be valid, e.g. name@example.com.")]
         [StringLength(150)]
         public string Email { get; set; }
 
-        // Card format: 2 digits + 3 capital letters + 5 digits, e.g. 23WMR12345
-        [Required(ErrorMessage = "Student ID is required.")]
-        [RegularExpression("^[0-9]{2}[A-Z]{3}[0-9]{5}$",
-            ErrorMessage = "Student ID must be 2 digits + 3 capital letters + 5 digits, e.g. 23WMR12345.")]
-        [StringLength(10)]
-        public string StudentId { get; set; }
+        // Membership number, e.g. M-0001 - printed on the member's card and
+        // used for barcode/QR check-in. NOT used to log in - see Username.
+        [Required(ErrorMessage = "Membership ID is required.")]
+        [RegularExpression("^M-[0-9]{4,}$",
+            ErrorMessage = "Membership ID must look like M-0001.")]
+        [StringLength(20)]
+        public string MemberId { get; set; }
 
-        [Required(ErrorMessage = "Card expiry date is required.")]
+        [Required(ErrorMessage = "Membership expiry date is required.")]
         [DataType(DataType.Date)]
         public DateTime ExpiryDate { get; set; }
 
         // Digits only, as printed under the card's barcode (also used to
-        // generate a QR code for quick facility check-in).
+        // generate a real barcode image for facility check-in).
         [Required(ErrorMessage = "Barcode number is required.")]
         [RegularExpression("^[0-9]{6,14}$", ErrorMessage = "Barcode number must be 6-14 digits.")]
         [StringLength(14)]
         public string BarcodeNumber { get; set; }
 
-        // ---- student self-service portal credentials (nullable until claimed) ----
-        public string StudentPasswordHash { get; set; }
-        public string StudentPasswordSalt { get; set; }
+        // ---- portal login credentials - separate from MemberId ----------------
+        [Required(ErrorMessage = "Username is required.")]
+        [RegularExpression("^[a-zA-Z0-9_.-]{3,30}$",
+            ErrorMessage = "Username must be 3-30 characters (letters, numbers, . _ - only).")]
+        [StringLength(30)]
+        public string Username { get; set; }
+
+        public string PortalPasswordHash { get; set; }
+        public string PortalPasswordSalt { get; set; }
+
+        // Set once the member confirms the OTP code emailed at registration
+        // (or the one an admin sends on their behalf). Login is blocked
+        // until this is true.
+        public bool IsEmailVerified { get; set; }
 
         [StringLength(300)]
         public string ProfilePicturePath { get; set; }
 
         public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
+        public ICollection<OtpCode> OtpCodes { get; set; } = new List<OtpCode>();
 
-        public bool HasPortalPassword => !string.IsNullOrEmpty(StudentPasswordHash);
+        public bool HasPortalPassword => !string.IsNullOrEmpty(PortalPasswordHash);
     }
 }

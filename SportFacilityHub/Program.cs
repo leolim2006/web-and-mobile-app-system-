@@ -14,10 +14,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFacilityService, FacilityService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IMaintenanceService, MaintenanceService>();
 builder.Services.AddScoped<IUsageService, UsageService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IStudentAuthService, StudentAuthService>();
+builder.Services.AddScoped<IMemberAuthService, MemberAuthService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddSingleton<IBarcodeGenerator, BarcodeGenerator>();
 builder.Services.AddSingleton<ICardScanService, CardScanService>();
 
@@ -26,7 +28,7 @@ builder.Services.AddControllersWithViews();
 
 // ---- Manual cookie authentication, two independent schemes ----------------
 // "Cookies" (default) gates the staff/admin management app.
-// "StudentScheme" gates the separate student self-service portal.
+// "MemberScheme" gates the separate member self-service portal.
 // Per the assignment brief, this is hand-rolled cookie auth - NOT the
 // ASP.NET Core Identity framework.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -38,10 +40,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
     })
-    .AddCookie(StudentAccountController.SchemeName, options =>
+    .AddCookie(MemberAccountController.SchemeName, options =>
     {
-        options.Cookie.Name = "SportFacilityHub.Student";
-        options.LoginPath = "/StudentAccount/Login";
+        options.Cookie.Name = "SportFacilityHub.Member";
+        options.LoginPath = "/MemberAccount/Login";
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
     });
@@ -73,6 +75,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Entry}/{action=Index}/{id?}");
 
 app.Run();

@@ -9,12 +9,12 @@
 
   <ItemGroup>
     <!-- Data layer: EF Core code-first against SQL Server Express (file-based / LocalDB) -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.10" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.10">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.11">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -23,8 +23,8 @@
          captured frame) - direct equivalent of barcode_gen.py + the pyzbar
          half of id_scanner.py. Pure managed, no native/system library needed. -->
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
-    <PackageReference Include="ZXing.Net.Bindings.SkiaSharp" Version="0.16.22" />
-    <PackageReference Include="SkiaSharp" Version="4.150.1" />
+    <PackageReference Include="ZXing.Net.Bindings.SkiaSharp" Version="0.16.24" />
+    <PackageReference Include="SkiaSharp" Version="4.151.1" />
 
     <!-- OCR - direct equivalent of the pytesseract half of id_scanner.py.
          Needs the eng.traineddata language file at runtime; see README. -->

@@ -23,12 +23,39 @@ namespace SportFacilityHub.Services
     public interface IBarcodeGenerator
     {
         byte[] GetBarcodeImage(string number);
+
+        /// <summary>
+        /// Generates a QR code encoding arbitrary text (a URL, for the
+        /// payment flow) - same ZXing.Net encoder as the Code128 barcode,
+        /// just a different symbology.
+        /// </summary>
+        byte[] GetQrImage(string content, int size = 320);
     }
 
     public class BarcodeGenerator : IBarcodeGenerator
     {
         private const int Width = 360;
         private const int Height = 110;
+
+        public byte[] GetQrImage(string content, int size = 320)
+        {
+            if (string.IsNullOrWhiteSpace(content)) return null;
+
+            var writer = new BarcodeWriter
+            {
+                Format = BarcodeFormat.QR_CODE,
+                Options = new ZXing.Common.EncodingOptions
+                {
+                    Width = size,
+                    Height = size,
+                    Margin = 1
+                }
+            };
+            using var bitmap = writer.Write(content);
+            using var image = SKImage.FromBitmap(bitmap);
+            using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+            return data.ToArray();
+        }
 
         public byte[] GetBarcodeImage(string number)
         {

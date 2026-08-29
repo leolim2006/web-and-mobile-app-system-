@@ -1,0 +1,10 @@
+@model Payment
+@{ ViewData["Title"] = "Receipt"; }
+<h2 class="no-print">Payment Receipt</h2>
+
+<partial name="_ReceiptContent" model="Model" />
+
+<div class="text-center mt-3 no-print">
+    <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print Receipt</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back to Billing</a>
+</div>
