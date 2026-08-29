@@ -17,6 +17,33 @@
         </div>
 
         <div class="card p-3 mt-3">
+            <h5>Address &amp; Phone</h5>
+            <p class="text-muted small">You can update these yourself any time.</p>
+            <form asp-action="UpdateContactInfo" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Home Address</label>
+                    <input name="Address" class="form-control" value="@Model.Address" placeholder="e.g. 12, Jalan Riang, 11200 Penang, Malaysia" />
+                </div>
+                <div class="row">
+                    <div class="col-4 mb-3">
+                        <label class="form-label">Country</label>
+                        <select name="PhoneCountryCode" class="form-select">
+                            @foreach (var c in PhoneCountryCodes.All)
+                            {
+                                <option value="@c.Code" selected="@(c.Code == Model.PhoneCountryCode)">@c.Code (@c.Country)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-8 mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" placeholder="123456789" inputmode="numeric" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Contact Info</button>
+            </form>
+        </div>
+
+        <div class="card p-3 mt-3">
             <h5>Change Password</h5>
             <p class="text-muted small">For your security, we'll email you a confirmation code before changing anything.</p>
             <form asp-action="RequestPasswordChange" method="post">

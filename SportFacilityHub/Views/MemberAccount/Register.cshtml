@@ -23,6 +23,23 @@
         <span asp-validation-for="Username" class="text-danger"></span>
         <div class="form-text">This is what you'll sign in with - separate from your membership ID.</div>
     </div>
+    <div class="row">
+        <div class="col-4 mb-3">
+            <label asp-for="PhoneCountryCode" class="form-label">Country</label>
+            <select asp-for="PhoneCountryCode" class="form-select">
+                @foreach (var c in PhoneCountryCodes.All)
+                {
+                    <option value="@c.Code">@c.Code (@c.Country)</option>
+                }
+            </select>
+            <span asp-validation-for="PhoneCountryCode" class="text-danger"></span>
+        </div>
+        <div class="col-8 mb-3">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="123456789" inputmode="numeric" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+    </div>
     <div class="mb-3">
         <label asp-for="Password" class="form-label"></label>
         <input asp-for="Password" class="form-control" />

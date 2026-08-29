@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SportFacilityHub.Models;
 using SportFacilityHub.Services;
 using SportFacilityHub.ViewModels;
 
@@ -14,6 +15,10 @@ namespace SportFacilityHub.Controllers
     /// ("MemberScheme") so a member session and a staff session can never
     /// be confused with one another. Covers sign in, self-registration with
     /// email OTP confirmation, and forgot/reset password (also by OTP).
+    ///
+    /// Registration, email confirmation, and password reset all end by
+    /// signing the member straight in and landing on their Dashboard -
+    /// nobody has to re-type credentials right after proving who they are.
     /// </summary>
     public class MemberAccountController : Controller
     {
@@ -27,6 +32,20 @@ namespace SportFacilityHub.Controllers
             _memberAuth = memberAuth;
             _users = users;
             _facilities = facilities;
+        }
+
+        private async Task SignInMemberAsync(AppUser user)
+        {
+            var claims = new List<Claim>
+            {
+                new(ClaimTypes.Name, user.Name),
+                new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new("MemberId", user.MemberId),
+                new("Avatar", user.ProfilePicturePath ?? "")
+            };
+            var identity = new ClaimsIdentity(claims, SchemeName);
+            await HttpContext.SignInAsync(SchemeName, new ClaimsPrincipal(identity),
+                new AuthenticationProperties { IsPersistent = true });
         }
 
         // ---- sign in --------------------------------------------------------------
@@ -67,16 +86,7 @@ namespace SportFacilityHub.Controllers
                 return View(model);
             }
 
-            var claims = new List<Claim>
-            {
-                new(ClaimTypes.Name, user.Name),
-                new(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new("MemberId", user.MemberId),
-                new("Avatar", user.ProfilePicturePath ?? "")
-            };
-            var identity = new ClaimsIdentity(claims, SchemeName);
-            await HttpContext.SignInAsync(SchemeName, new ClaimsPrincipal(identity),
-                new AuthenticationProperties { IsPersistent = true });
+            await SignInMemberAsync(user);
 
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
@@ -108,7 +118,7 @@ namespace SportFacilityHub.Controllers
                 return View(model);
             }
 
-            var result = await _memberAuth.RegisterAsync(model.Name, model.Email, model.Username, model.Password);
+            var result = await _memberAuth.RegisterAsync(model.Name, model.Email, model.Username, model.Password, model.PhoneCountryCode, model.PhoneNumber);
             if (!result.Success)
             {
                 ModelState.AddModelError("", result.Error);
@@ -116,25 +126,53 @@ namespace SportFacilityHub.Controllers
                 return View(model);
             }
 
-            TempData["Success"] = result.EmailSent
-                ? $"Almost there! Your membership ID is {result.User.MemberId}. We've emailed a confirmation code to {model.Email}."
-                : $"Your membership ID is {result.User.MemberId}. We couldn't send the confirmation email right now - use the code below.";
+            TempData["Success"] = result.ResumedExisting
+                ? $"Welcome back! Your membership ID is {result.User.MemberId}. We've re-sent your confirmation link to {result.User.Email}."
+                : result.EmailSent
+                    ? $"Almost there! Your membership ID is {result.User.MemberId}. We've emailed a confirmation link to {model.Email} - just click the button in that email."
+                    : $"Your membership ID is {result.User.MemberId}. We couldn't send the confirmation email right now - use the code below.";
             if (result.DevCode != null)
                 TempData["DevCode"] = result.DevCode;
 
-            return RedirectToAction(nameof(ConfirmEmail), new { username = model.Username });
+            return RedirectToAction(nameof(ConfirmEmail), new { username = result.User.Username });
         }
 
         // ---- email confirmation ------------------------------------------------------
+        // Reached either by manually typing a code, or by clicking the
+        // button in the confirmation email (which carries ?code= in the
+        // link) - in the latter case this pre-validates the code
+        // immediately so the page can show a ✅ next to it before the
+        // person does anything else, and if the account already has a
+        // password (self-registration), confirms and signs them straight
+        // in with no extra click at all.
         [HttpGet]
-        public async Task<IActionResult> ConfirmEmail(string username)
+        public async Task<IActionResult> ConfirmEmail(string username, string code = null)
         {
             var existing = await _users.FindByUsernameAsync(username);
-            return View(new ConfirmEmailViewModel
+            var needsPassword = existing != null && !existing.HasPortalPassword;
+
+            var model = new ConfirmEmailViewModel { Username = username, NeedsPassword = needsPassword, Code = code };
+
+            if (!string.IsNullOrEmpty(code))
             {
-                Username = username,
-                NeedsPassword = existing != null && !existing.HasPortalPassword
-            });
+                var isValid = await _memberAuth.ValidateOtpAsync(username, code, "Registration");
+                ViewBag.CodePreValidated = isValid;
+
+                // Already has a password and the link is valid - nothing
+                // left to ask for, so confirm and sign in immediately.
+                if (isValid && !needsPassword)
+                {
+                    var result = await _memberAuth.ConfirmEmailAsync(username, code);
+                    if (result.Success)
+                    {
+                        await SignInMemberAsync(result.User);
+                        TempData["Success"] = "Email confirmed - welcome!";
+                        return RedirectToAction("Dashboard", "Member");
+                    }
+                }
+            }
+
+            return View(model);
         }
 
         [HttpPost]
@@ -157,8 +195,33 @@ namespace SportFacilityHub.Controllers
                 return View(model);
             }
 
-            TempData["Success"] = "Email confirmed! You can now sign in.";
-            return RedirectToAction(nameof(Login));
+            await SignInMemberAsync(result.User);
+            TempData["Success"] = "Email confirmed - welcome!";
+            return RedirectToAction("Dashboard", "Member");
+        }
+
+        // Polled every few seconds by ConfirmEmail.cshtml while it's showing
+        // the waiting screen - if the person clicked the confirmation link
+        // somewhere else (another tab, their phone's email app, etc.)
+        // instead of typing the code into THIS page, this notices the
+        // account is now verified and signs THIS browser in too, so the
+        // waiting tab can move itself straight to the Dashboard without
+        // the person ever having to come back and type anything here.
+        [HttpGet]
+        public async Task<IActionResult> CheckEmailVerified(string username)
+        {
+            var user = await _users.FindByUsernameAsync(username);
+            if (user == null || !user.IsEmailVerified)
+                return Json(new { verified = false });
+
+            // This action has no [Authorize], so the ambient User here
+            // reflects the default (admin) scheme, not MemberScheme -
+            // explicitly check whether THIS browser already has a member
+            // session before deciding whether to sign one in.
+            var memberAuth = await HttpContext.AuthenticateAsync(SchemeName);
+            if (memberAuth?.Succeeded != true)
+                await SignInMemberAsync(user);
+            return Json(new { verified = true });
         }
 
         [HttpPost]
@@ -167,7 +230,7 @@ namespace SportFacilityHub.Controllers
         {
             var result = await _memberAuth.ResendCodeAsync(username, purpose);
             TempData["Success"] = result.EmailSent
-                ? "A new code has been emailed to you."
+                ? "A new confirmation link has been emailed to you."
                 : "We couldn't send the email right now - use the code below.";
             if (result.DevCode != null)
                 TempData["DevCode"] = result.DevCode;
@@ -190,7 +253,7 @@ namespace SportFacilityHub.Controllers
             var result = await _memberAuth.ForgotPasswordAsync(model.UsernameOrEmail);
             // Always proceed to the reset screen with a generic message,
             // regardless of whether an account was actually found.
-            TempData["Success"] = "If that account exists, a reset code has been emailed to it.";
+            TempData["Success"] = "If that account exists, a reset link has been emailed to it.";
             if (result.DevCode != null)
                 TempData["DevCode"] = result.DevCode;
 
@@ -198,9 +261,17 @@ namespace SportFacilityHub.Controllers
             return RedirectToAction(nameof(ResetPassword), new { username = usernameForNextStep });
         }
 
+        // Reached either manually or by clicking "Reset My Password" in the
+        // email (which carries ?code= in the link) - pre-validates the code
+        // the moment the page loads so the ✅ shows up immediately and the
+        // person can go straight to typing their new password.
         [HttpGet]
-        public IActionResult ResetPassword(string username) =>
-            View(new ResetPasswordViewModel { Username = username });
+        public async Task<IActionResult> ResetPassword(string username, string code = null)
+        {
+            ViewBag.CodePreValidated = !string.IsNullOrEmpty(code)
+                && await _memberAuth.ValidateOtpAsync(username, code, "PasswordReset");
+            return View(new ResetPasswordViewModel { Username = username, Code = code });
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -215,8 +286,9 @@ namespace SportFacilityHub.Controllers
                 return View(model);
             }
 
-            TempData["Success"] = "Password reset. You can now sign in with your new password.";
-            return RedirectToAction(nameof(Login));
+            await SignInMemberAsync(result.User);
+            TempData["Success"] = "Password reset - welcome back!";
+            return RedirectToAction("Dashboard", "Member");
         }
     }
 }

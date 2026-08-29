@@ -44,6 +44,30 @@
             <input asp-for="BarcodeNumber" class="form-control" />
             <span asp-validation-for="BarcodeNumber" class="text-danger"></span>
         </div>
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="PhoneCountryCode" class="form-label">Country Code</label>
+                <select asp-for="PhoneCountryCode" class="form-select">
+                    <option value="">-- None --</option>
+                    @foreach (var c in PhoneCountryCodes.All)
+                    {
+                        <option value="@c.Code">@c.Code (@c.Country)</option>
+                    }
+                </select>
+                <span asp-validation-for="PhoneCountryCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-8 mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" inputmode="numeric" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                <div class="form-text">Digits only, no spaces or symbols.</div>
+            </div>
+        </div>
         <button type="submit" class="btn btn-primary">Save Changes</button>
         <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
     </form>

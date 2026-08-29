@@ -119,6 +119,22 @@ namespace SportFacilityHub.Controllers
 
         public async Task<IActionResult> Profile() => View(await _users.GetAsync(CurrentUserId));
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateContactInfo(MemberContactInfoViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "Please check the address/phone fields - " +
+                    string.Join(" ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                return RedirectToAction(nameof(Profile));
+            }
+
+            await _users.UpdateContactInfoAsync(CurrentUserId, model.Address, model.PhoneCountryCode, model.PhoneNumber);
+            TempData["Success"] = "Contact info updated.";
+            return RedirectToAction(nameof(Profile));
+        }
+
         // Step 1: member clicks "Change Password" on their profile - this
         // emails them a confirmation code rather than changing anything yet.
         [HttpPost]

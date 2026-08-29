@@ -11,6 +11,37 @@ document.addEventListener('DOMContentLoaded', function () {
 // Shows 3 lines under a password field (8+ chars, 1 uppercase, 1 special
 // character) that flip between ✅/❌ as the person types, instead of only
 // finding out they didn't meet the rule after submitting.
+// ---- Password show/hide toggle ---------------------------------------------
+// Wraps every <input type="password"> on the page with an 👁️ button that
+// toggles it to plain text and back - applied automatically on load so no
+// per-page wiring is needed, matching every password field in the app
+// (login, register, reset, change password, etc.).
+function initPasswordToggles() {
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+        if (input.closest('.password-toggle-wrap')) return; // already wrapped
+
+        const wrap = document.createElement('div');
+        wrap.className = 'password-toggle-wrap';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'password-toggle-btn';
+        btn.setAttribute('aria-label', 'Show password');
+        btn.textContent = '👁️';
+        wrap.appendChild(btn);
+
+        btn.addEventListener('click', function () {
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.textContent = showing ? '👁️' : '🙈';
+            btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', initPasswordToggles);
+
 function attachPasswordChecklist(inputId, checklistId) {
     const input = document.getElementById(inputId);
     const checklist = document.getElementById(checklistId);
@@ -201,4 +232,3 @@ function initWebcamCapture(videoId, canvasId, startBtnId, captureBtnId, fileInpu
         if (stream) stream.getTracks().forEach(t => t.stop());
     });
 }
-

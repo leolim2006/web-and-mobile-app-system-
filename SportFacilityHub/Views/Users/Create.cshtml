@@ -66,6 +66,30 @@
             <input asp-for="BarcodeNumber" id="barcodeField" class="form-control" placeholder="6-14 digits" />
             <span asp-validation-for="BarcodeNumber" class="text-danger"></span>
         </div>
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" placeholder="e.g. 12, Jalan Riang, 11200 Penang, Malaysia" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="PhoneCountryCode" class="form-label">Country Code</label>
+                <select asp-for="PhoneCountryCode" class="form-select">
+                    <option value="">-- None --</option>
+                    @foreach (var c in PhoneCountryCodes.All)
+                    {
+                        <option value="@c.Code" selected="@(c.Code == "+60")">@c.Code (@c.Country)</option>
+                    }
+                </select>
+                <span asp-validation-for="PhoneCountryCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-8 mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="123456789" inputmode="numeric" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                <div class="form-text">Digits only, no spaces or symbols.</div>
+            </div>
+        </div>
         <div class="form-check mb-3">
             <input type="checkbox" class="form-check-input" name="sendActivationEmail" id="sendActivationEmail" value="true" checked />
             <label class="form-check-label" for="sendActivationEmail">

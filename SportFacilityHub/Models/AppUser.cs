@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SportFacilityHub.Models
 {
@@ -66,6 +67,27 @@ namespace SportFacilityHub.Models
 
         [StringLength(300)]
         public string ProfilePicturePath { get; set; }
+
+        // ---- contact details (admin-managed, optional) -----------------------------
+        // Self-registered members don't provide these during signup - an
+        // admin fills them in later. Not [Required] for that reason, but
+        // still validated (format/length) whenever a value IS provided.
+        [StringLength(300)]
+        public string Address { get; set; }
+
+        // Dial code, e.g. "+60" - kept separate from the number itself so
+        // the number can be validated independently of which country it's
+        // for. See PhoneCountryCodes.All for the dropdown list.
+        [RegularExpression(@"^\+[0-9]{1,4}$", ErrorMessage = "Country code must look like +60.")]
+        [StringLength(5)]
+        public string PhoneCountryCode { get; set; }
+
+        [RegularExpression(@"^[0-9]{6,12}$", ErrorMessage = "Phone number must be 6-12 digits, no spaces or symbols.")]
+        [StringLength(12)]
+        public string PhoneNumber { get; set; }
+
+        [NotMapped]
+        public string FullPhoneNumber => string.IsNullOrEmpty(PhoneNumber) ? null : $"{PhoneCountryCode} {PhoneNumber}";
 
         public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
         public ICollection<OtpCode> OtpCodes { get; set; } = new List<OtpCode>();

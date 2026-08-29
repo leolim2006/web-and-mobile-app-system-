@@ -40,6 +40,8 @@ namespace SportFacilityHub.Data
                         Username = "leotan", MemberId = "M-0001",
                         ExpiryDate = DateTime.Today.AddYears(1), BarcodeNumber = "100001",
                         ProfilePicturePath = "/uploads/profiles/leo-tan.png",
+                        Address = "12, Jalan Riang, 11200 Penang, Malaysia",
+                        PhoneCountryCode = "+60", PhoneNumber = "123456789",
                         IsEmailVerified = true, PortalPasswordSalt = salt1,
                         PortalPasswordHash = PasswordHasher.Hash("member123", salt1)
                     },
@@ -49,6 +51,8 @@ namespace SportFacilityHub.Data
                         Username = "aisharahman", MemberId = "M-0002",
                         ExpiryDate = DateTime.Today.AddYears(1), BarcodeNumber = "100002",
                         ProfilePicturePath = "/uploads/profiles/dr-aisha-rahman.png",
+                        Address = "45, Jalan Bahagia, 10450 Penang, Malaysia",
+                        PhoneCountryCode = "+60", PhoneNumber = "134567890",
                         IsEmailVerified = true, PortalPasswordSalt = salt2,
                         PortalPasswordHash = PasswordHasher.Hash("member123", salt2)
                     },
@@ -58,6 +62,8 @@ namespace SportFacilityHub.Data
                         Username = "facilitiesoffice", MemberId = "M-0003",
                         ExpiryDate = DateTime.Today.AddYears(5), BarcodeNumber = "100003",
                         ProfilePicturePath = "/uploads/profiles/facilities-office.png",
+                        Address = "88, Jalan Pantai, Tanjung Tokong, 11200 Penang, Malaysia",
+                        PhoneCountryCode = "+60", PhoneNumber = "145678901",
                         IsEmailVerified = true, PortalPasswordSalt = salt3,
                         PortalPasswordHash = PasswordHasher.Hash("member123", salt3)
                     }

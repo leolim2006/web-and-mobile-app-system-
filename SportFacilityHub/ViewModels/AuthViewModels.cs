@@ -50,6 +50,14 @@ namespace SportFacilityHub.ViewModels
             ErrorMessage = "Username must be 3-30 characters (letters, numbers, . _ - only).")]
         public string Username { get; set; }
 
+        [Required(ErrorMessage = "Country code is required.")]
+        [RegularExpression(@"^\+[0-9]{1,4}$", ErrorMessage = "Country code must look like +60.")]
+        public string PhoneCountryCode { get; set; } = "+60";
+
+        [Required(ErrorMessage = "Phone number is required.")]
+        [RegularExpression(@"^[0-9]{6,12}$", ErrorMessage = "Phone number must be 6-12 digits, no spaces or symbols.")]
+        public string PhoneNumber { get; set; }
+
         [Required(ErrorMessage = "Password is required.")]
         [RegularExpression(PasswordRules.Pattern, ErrorMessage = PasswordRules.Message)]
         [DataType(DataType.Password)]

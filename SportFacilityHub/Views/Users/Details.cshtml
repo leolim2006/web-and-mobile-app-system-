@@ -23,6 +23,8 @@
                 <dt class="col-sm-4">Membership Expiry</dt>
                 <dd class="col-sm-8 @(Model.ExpiryDate.Date < DateTime.Today ? "text-danger fw-bold" : "")">@Model.ExpiryDate.ToString("dd MMM yyyy")</dd>
                 <dt class="col-sm-4">Barcode #</dt><dd class="col-sm-8">@Model.BarcodeNumber</dd>
+                <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@Model.Address</dd>
+                <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@Model.FullPhoneNumber</dd>
                 <dt class="col-sm-4">Email verified</dt><dd class="col-sm-8">@(Model.IsEmailVerified ? "Yes" : "No")</dd>
                 <dt class="col-sm-4">Portal login</dt>
                 <dd class="col-sm-8">@(Model.HasPortalPassword ? "Password set" : "Not yet set")</dd>

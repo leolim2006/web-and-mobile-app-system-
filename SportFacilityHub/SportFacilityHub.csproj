@@ -29,6 +29,13 @@
     <!-- OCR - direct equivalent of the pytesseract half of id_scanner.py.
          Needs the eng.traineddata language file at runtime; see README. -->
     <PackageReference Include="Tesseract" Version="5.2.0" />
+
+    <!-- Real SMTP email delivery (registration/reset OTP codes). MailKit
+         instead of the built-in System.Net.Mail.SmtpClient, which is a
+         legacy component with well-documented modern-TLS/authentication
+         compatibility problems against Gmail/Outlook - MailKit is what
+         Microsoft's own docs now recommend instead. -->
+    <PackageReference Include="MailKit" Version="4.17.0" />
   </ItemGroup>
 
 </Project>

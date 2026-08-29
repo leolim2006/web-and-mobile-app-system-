@@ -43,31 +43,73 @@ demo members (see credentials below).
 
 EMAIL / OTP SETUP (Smtp section in appsettings.json)
 -------------------------------------------------------
-Registration confirmation and password reset both email a 6-digit code
-using plain SMTP (System.Net.Mail - no extra package needed). Fill in:
+Registration confirmation and password reset both email a 6-digit code.
+
+IMPORTANT: email sending now uses the MailKit NuGet package, not the
+built-in System.Net.Mail.SmtpClient used in an earlier version of this
+project - SmtpClient is a legacy .NET component with well-documented,
+widely-reported problems negotiating modern TLS/authentication against
+Gmail, Outlook, and most other real providers, which is almost certainly
+why it "still couldn't work" before even with correct-looking credentials.
+MailKit is the standard fix for exactly this. Do a NuGet restore after
+pulling this update so the new package downloads.
+
+Fill in appsettings.json:
 
     "Smtp": {
       "Host": "smtp.gmail.com",
       "Port": "587",
-      "EnableSsl": "true",
       "Username": "youraddress@gmail.com",
-      "Password": "your-app-password",
+      "Password": "your-16-char-app-password",
       "FromEmail": "youraddress@gmail.com",
       "FromName": "Sport Facility Hub",
       "DevFallbackShowCode": "true"
     }
 
-For Gmail specifically, you need an "App Password" (Google Account >
-Security > 2-Step Verification > App passwords) - your normal Gmail
-password will NOT work here. Outlook/other providers have their own SMTP
-host/port - check their docs.
+STEP-BY-STEP FOR GMAIL (the most common choice):
+  1. Go to myaccount.google.com/security
+  2. Turn on "2-Step Verification" if it isn't already on - Gmail REQUIRES
+     this before it'll let you create an App Password, and normal account
+     passwords are blocked for SMTP entirely once 2FA is possible.
+  3. Go to myaccount.google.com/apppasswords
+  4. Create one named "Sport Facility Hub" - Gmail gives you a 16-character
+     password like "abcd efgh ijkl mnop"
+  5. Put that (spaces removed) in Smtp:Password - NOT your real Gmail
+     login password, which will never work here.
+  6. Smtp:Username is your full Gmail address, Smtp:Host stays
+     smtp.gmail.com, Smtp:Port stays 587.
 
-If "Host" is left blank, or the send fails for any reason (wrong
-credentials, no internet, etc.), the app doesn't crash - it fails soft and,
-because DevFallbackShowCode is "true" by default, shows the OTP code
-directly on the confirm-email/reset-password page so you can still demo
-and test the feature without real email delivery configured. Set
-DevFallbackShowCode to "false" before actually deploying this anywhere.
+IF IT STILL DOESN'T WORK, check the Output window / console in Visual
+Studio - the error is now much more specific than before:
+  - "SMTP server rejected the login" -> wrong Username/Password, or you're
+    using a real password instead of an App Password.
+  - "Could not connect to smtp.gmail.com:587" -> your network is blocking
+    outbound SMTP. This is common on some university Wi-Fi, corporate
+    networks, and even some home ISPs. Try a personal hotspot/mobile data
+    to confirm - if it works there, it's a network block, not a config
+    problem. You can also try Port 465 instead of 587 (some networks only
+    block one of the two).
+  - "Lost connection to the SMTP server" -> usually antivirus or a VPN
+    intercepting the connection - try temporarily disabling either to test.
+  - Nothing logged at all / still shows the on-screen fallback code ->
+    Smtp:Host, Username, or Password is still blank - double check
+    appsettings.json was actually saved and the app was restarted after
+    editing it (settings are only read at startup / per-request from the
+    file, but some IDEs cache a build - do a full Rebuild if in doubt).
+
+ALTERNATIVE - Mailtrap (recommended if you just want to prove the feature
+works without emailing real people): sign up free at mailtrap.io, open
+Email Testing > My Inbox > SMTP Settings, and paste the Host/Username/
+Password it gives you. Every email lands in a fake inbox you view in your
+browser - nothing ever reaches a real address, so there's no risk of
+misconfiguring something and spamming someone during testing/marking.
+
+If "Host" is left blank, or the send fails for any reason, the app doesn't
+crash - it fails soft and, because DevFallbackShowCode is "true" by
+default, shows the OTP code directly on the confirm-email/reset-password
+page so you can still demo and test the feature without real email
+delivery configured. Set DevFallbackShowCode to "false" before actually
+deploying this anywhere.
 
 PROJECT STRUCTURE
 -----------------
@@ -253,3 +295,48 @@ button (no separate Approve/Cancel step) - matching how a real e-wallet
 scan-to-pay screen feels, while staying clear this is a simulated payment
 (phone number is stored on the Payment record, shown on the receipt, but
 not validated against any real telco or e-wallet account).
+
+AUTO-LOGIN + CLICKABLE OTP EMAILS (new)
+--------------------------------------------
+Registration, email confirmation, and password reset all end by signing
+the member straight in and landing on their Dashboard - no re-typing
+credentials right after proving who you are.
+
+OTP emails are now HTML with a big clickable button (in addition to the
+plain code, for email clients that strip links/buttons). Clicking the
+button opens the relevant page with the code already filled in and
+pre-validated - you'll see a green checkmark next to the code field
+immediately. For registration specifically, if the account already has a
+password (self-registered), clicking the link confirms and signs you in
+immediately with no extra click at all.
+
+This needs a new "App:PublicBaseUrl" setting in appsettings.json (same
+idea as Payments:PublicBaseUrl) - a URL a browser on ANY device can reach,
+so the button in the email actually works wherever it's opened. If you're
+already running a cloudflared/ngrok tunnel for the QR payment feature, you
+can reuse that exact same URL here. Leaving it blank just means the emails
+fall back to code-only (still fully functional, just no clickable button).
+
+Also fixed: registering again with the same username+email as an
+abandoned, never-confirmed signup now resends a fresh confirmation link to
+that same account instead of blocking with "username already taken" -
+this was a dead-end for anyone who closed the tab before confirming.
+
+MEMBER CONTACT DETAILS (new)
+--------------------------------
+AppUser gained Address, PhoneCountryCode (dropdown of ~50 countries), and
+PhoneNumber (validated, digits only) - managed from the admin's Add/Edit
+Member forms, shown read-only on the member's own Profile page. These are
+optional (self-registration doesn't collect them) - an admin fills them in
+later. This needs a fresh migration (Add-Migration, Update-Database) since
+it's new columns on the Users table.
+
+EMAIL CONFIRMATION AUTO-ADVANCE (new)
+--------------------------------------------
+The Confirm Email waiting page now polls quietly every 5 seconds (a plain
+text status line, no spinner) to check whether the account got confirmed
+some other way - e.g. the person clicked the button in their email on
+their phone instead of typing the code into this exact browser tab. The
+moment that happens, this page signs itself in and moves straight to the
+Dashboard - nobody has to come back to the original tab and manually type
+anything if they'd rather just tap the email button.

@@ -1,29 +1,44 @@
-using System.Net;
-using System.Net.Mail;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
 
 namespace SportFacilityHub.Services
 {
+    public class EmailSendResult
+    {
+        public bool Success { get; set; }
+        /// <summary>Human-readable reason, populated whenever Success is false.</summary>
+        public string Error { get; set; }
+    }
+
     public interface IEmailService
     {
         /// <summary>Returns true if the email was actually sent via SMTP.</summary>
-        Task<bool> SendAsync(string toEmail, string subject, string body);
+        Task<bool> SendAsync(string toEmail, string subject, string body, bool isHtml = false);
+
+        /// <summary>
+        /// Same as SendAsync but returns the SPECIFIC failure reason
+        /// instead of just true/false - used by the Diagnostics > Test
+        /// Email page so the exact problem shows up on screen instead of
+        /// only in the server's log output.
+        /// </summary>
+        Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false);
     }
 
     /// <summary>
-    /// Sends mail via plain SMTP (System.Net.Mail - no extra NuGet package
-    /// needed). Configure under the "Smtp" section of appsettings.json; see
-    /// README for Gmail/Outlook/etc. setup notes.
+    /// Sends mail via MailKit - NOT the built-in System.Net.Mail.SmtpClient,
+    /// which Microsoft itself flags as a legacy component with real,
+    /// widely-reported problems negotiating modern TLS/authentication
+    /// against Gmail, Outlook, and most other providers. MailKit is the
+    /// standard replacement and is what actually gets emails delivered.
+    ///
+    /// Configure under the "Smtp" section of appsettings.json; see README
+    /// for exact Gmail/Outlook/Mailtrap setup steps.
     ///
     /// If SMTP isn't configured or the send fails, this fails soft (logs a
     /// SPECIFIC reason, returns false) rather than crashing registration/
     /// reset - the calling controller then falls back to showing the OTP
-    /// code directly on screen when Smtp:DevFallbackShowCode is enabled, so
-    /// the feature is still demoable without a real mail server configured.
-    ///
-    /// Seeing the OTP code on screen instead of in an actual email nearly
-    /// always means Smtp:Host/Username/Password in appsettings.json are
-    /// still blank - check the Output window for the exact reason logged
-    /// here before assuming something is broken.
+    /// code directly on screen when Smtp:DevFallbackShowCode is enabled.
     /// </summary>
     public class EmailService : IEmailService
     {
@@ -36,7 +51,10 @@ namespace SportFacilityHub.Services
             _logger = logger;
         }
 
-        public async Task<bool> SendAsync(string toEmail, string subject, string body)
+        public async Task<bool> SendAsync(string toEmail, string subject, string body, bool isHtml = false) =>
+            (await SendWithDetailsAsync(toEmail, subject, body, isHtml)).Success;
+
+        public async Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false)
         {
             var section = _config.GetSection("Smtp");
             var host = section["Host"];
@@ -45,59 +63,85 @@ namespace SportFacilityHub.Services
 
             if (string.IsNullOrWhiteSpace(host))
             {
-                _logger.LogWarning(
-                    "EMAIL NOT SENT: Smtp:Host is blank in appsettings.json - fill in the Smtp section (Host, Username, Password) to send real emails. Falling back to on-screen code for {ToEmail}.",
-                    toEmail);
-                return false;
+                var msg = "Smtp:Host is blank in appsettings.json. Fill in the whole Smtp section (Host, Username, Password), then rebuild and restart the app.";
+                _logger.LogWarning("EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = msg };
             }
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                _logger.LogWarning(
-                    "EMAIL NOT SENT: Smtp:Username or Smtp:Password is blank in appsettings.json. Falling back to on-screen code for {ToEmail}.",
-                    toEmail);
-                return false;
+                var msg = "Smtp:Username or Smtp:Password is blank in appsettings.json.";
+                _logger.LogWarning("EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = msg };
             }
+
+            var port = int.Parse(section["Port"] ?? "587");
+            var fromAddress = string.IsNullOrWhiteSpace(section["FromEmail"]) ? username : section["FromEmail"];
+
+            var message = new MimeMessage();
+            message.From.Add(new MailboxAddress(section["FromName"] ?? "Sport Facility Hub", fromAddress));
+            message.To.Add(MailboxAddress.Parse(toEmail));
+            message.Subject = subject;
+            message.Body = isHtml ? new TextPart("html") { Text = body } : new TextPart("plain") { Text = body };
 
             try
             {
-                using var client = new SmtpClient(host, int.Parse(section["Port"] ?? "587"))
-                {
-                    EnableSsl = bool.Parse(section["EnableSsl"] ?? "true"),
-                    Credentials = new NetworkCredential(username, password)
-                };
+                using var client = new SmtpClient();
 
-                var fromAddress = string.IsNullOrWhiteSpace(section["FromEmail"]) ? username : section["FromEmail"];
-                using var message = new MailMessage
-                {
-                    From = new MailAddress(fromAddress, section["FromName"] ?? "Sport Facility Hub"),
-                    Subject = subject,
-                    Body = body,
-                    IsBodyHtml = false
-                };
-                message.To.Add(toEmail);
+                // Port 465 = implicit TLS from the first byte (SslOnConnect).
+                // Port 587 (and most others) = plaintext connect, then
+                // upgrade via STARTTLS. Using the wrong one for a given
+                // port is the single most common cause of SMTP connection
+                // failures, so this picks automatically based on the
+                // configured port instead of assuming.
+                var socketOptions = port == 465 ? SecureSocketOptions.SslOnConnect : SecureSocketOptions.StartTls;
 
-                await client.SendMailAsync(message);
+                await client.ConnectAsync(host, port, socketOptions);
+                await client.AuthenticateAsync(username, password);
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+
                 _logger.LogInformation("Email sent to {ToEmail}.", toEmail);
-                return true;
+                return new EmailSendResult { Success = true };
             }
-            catch (SmtpFailedRecipientException ex)
+            catch (AuthenticationException ex)
             {
-                _logger.LogError(ex, "EMAIL NOT SENT: the recipient address {ToEmail} was rejected by the mail server - double check it's a real address.", toEmail);
-                return false;
+                // Almost always: using a normal account password instead of
+                // an App Password (Gmail/Yahoo require one when 2FA is on),
+                // or a typo in Username/Password.
+                var msg = "The mail server rejected the login (wrong Username/Password). " +
+                          "For Gmail/Yahoo/Outlook: you must use an App Password, not your normal account password.";
+                _logger.LogError(ex, "EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = $"{msg} (Technical: {ex.Message})" };
             }
-            catch (SmtpException ex)
+            catch (SmtpCommandException ex)
             {
-                // Almost always wrong credentials (e.g. a Gmail account
-                // password instead of an App Password) or the host/port
-                // being blocked - ex.Message from .NET's SmtpClient
-                // usually says exactly which.
-                _logger.LogError(ex, "EMAIL NOT SENT: SMTP server rejected the request for {ToEmail} - check Smtp:Host/Port/Username/Password in appsettings.json. Server said: {ServerMessage}", toEmail, ex.Message);
-                return false;
+                var msg = $"The mail server rejected the request. Server said: \"{ex.Message}\"";
+                _logger.LogError(ex, "EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = msg };
+            }
+            catch (SmtpProtocolException ex)
+            {
+                var msg = "Lost connection to the mail server mid-send. Check Smtp:Host/Port, and that nothing " +
+                          "(firewall, antivirus, VPN) is blocking outbound SMTP traffic.";
+                _logger.LogError(ex, "EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = $"{msg} (Technical: {ex.Message})" };
+            }
+            catch (System.Net.Sockets.SocketException ex)
+            {
+                // Could not even reach the server - wrong host/port,
+                // no internet, or the port is blocked outbound (common on
+                // some university/corporate/residential networks for
+                // ports 25/587/465).
+                var msg = $"Could not connect to {host}:{port} at all. Check Smtp:Host/Port are correct, your internet " +
+                          "connection works, and your network isn't blocking outbound SMTP ports (common on some " +
+                          "university/corporate Wi-Fi - try a phone hotspot to test).";
+                _logger.LogError(ex, "EMAIL NOT SENT for {ToEmail}: {Reason}", toEmail, msg);
+                return new EmailSendResult { Success = false, Error = $"{msg} (Technical: {ex.Message})" };
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "EMAIL NOT SENT: unexpected error sending to {ToEmail}.", toEmail);
-                return false;
+                _logger.LogError(ex, "EMAIL NOT SENT for {ToEmail}: unexpected error.", toEmail);
+                return new EmailSendResult { Success = false, Error = $"Unexpected error: {ex.Message}" };
             }
         }
     }

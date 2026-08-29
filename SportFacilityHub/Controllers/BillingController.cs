@@ -81,7 +81,7 @@ namespace SportFacilityHub.Controllers
             var configuredBase = _config["Payments:PublicBaseUrl"];
             var baseUrl = string.IsNullOrWhiteSpace(configuredBase)
                 ? $"{Request.Scheme}://{Request.Host}"
-                : configuredBase.TrimEnd('/');
+                : configuredBase.Trim().TrimEnd('/');
 
             ViewBag.ConfirmUrl = $"{baseUrl}/Billing/ConfirmQr/{payment.TransactionRef}";
             ViewBag.UsingFallbackUrl = string.IsNullOrWhiteSpace(configuredBase);

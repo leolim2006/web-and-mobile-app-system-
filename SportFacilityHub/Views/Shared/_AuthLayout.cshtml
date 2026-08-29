@@ -34,6 +34,14 @@
             <div class="auth-form-card">
                 <img src="~/images/logo.png" alt="Sport Facility Hub" class="auth-logo" />
                 <h3 class="mb-1">Sport Facility Hub</h3>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success py-2 small">@TempData["Success"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger py-2 small">@TempData["Error"]</div>
+                }
                 @RenderBody()
             </div>
         </div>

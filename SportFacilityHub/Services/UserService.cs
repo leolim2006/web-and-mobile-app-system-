@@ -14,6 +14,7 @@ namespace SportFacilityHub.Services
         Task<List<AppUser>> SearchAsync(string searchText, string role);
         Task<AppUser> AddAsync(AppUser user);
         Task UpdateAsync(AppUser user);
+        Task UpdateContactInfoAsync(int userId, string address, string phoneCountryCode, string phoneNumber);
         Task DeleteAsync(int id);
         Task<string> GenerateNextMemberIdAsync();
         string SuggestUsername(string name);
@@ -126,10 +127,28 @@ namespace SportFacilityHub.Services
             existing.Username = user.Username;
             existing.ExpiryDate = user.ExpiryDate;
             existing.BarcodeNumber = user.BarcodeNumber;
+            existing.Address = user.Address;
+            existing.PhoneCountryCode = user.PhoneCountryCode;
+            existing.PhoneNumber = user.PhoneNumber;
             // Deliberately NOT copying PortalPasswordHash/Salt, IsEmailVerified,
             // or ProfilePicturePath here - those are owned by MemberAuthService /
             // the profile-picture upload flow, not the admin edit form, so a
             // plain "edit member details" save can never accidentally wipe them.
+            await _db.SaveChangesAsync();
+        }
+
+        // Deliberately separate from UpdateAsync (which expects a FULL
+        // AppUser and overwrites Name/Role/Email/etc. from it) - this is
+        // what the member's own Profile "edit contact info" form posts to,
+        // and it must only ever touch these three fields, never anything
+        // else on the account.
+        public async Task UpdateContactInfoAsync(int userId, string address, string phoneCountryCode, string phoneNumber)
+        {
+            var user = await _db.Users.FindAsync(userId)
+                ?? throw new InvalidOperationException("User not found.");
+            user.Address = (address ?? "").Trim();
+            user.PhoneCountryCode = (phoneCountryCode ?? "").Trim();
+            user.PhoneNumber = (phoneNumber ?? "").Trim();
             await _db.SaveChangesAsync();
         }
 

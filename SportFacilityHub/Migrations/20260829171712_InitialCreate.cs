@@ -66,7 +66,10 @@ namespace SportFacilityHub.Migrations
                     PortalPasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PortalPasswordSalt = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IsEmailVerified = table.Column<bool>(type: "bit", nullable: false),
-                    ProfilePicturePath = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true)
+                    ProfilePicturePath = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    Address = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    PhoneCountryCode = table.Column<string>(type: "nvarchar(5)", maxLength: 5, nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(12)", maxLength: 12, nullable: true)
                 },
                 constraints: table =>
                 {
