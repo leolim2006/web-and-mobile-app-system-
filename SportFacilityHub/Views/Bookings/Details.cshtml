@@ -1,15 +1,15 @@
 @model Booking
 @{ ViewData["Title"] = "Booking Details"; }
-<h2>Booking #@Model.Id</h2>
+<h2>@Localizer["Booking"] #@Model.Id</h2>
 <div class="card p-4" style="max-width:600px;">
     <dl class="row mb-0">
-        <dt class="col-sm-4">Facility</dt><dd class="col-sm-8">@Model.Facility.Name (@Model.Facility.Category)</dd>
-        <dt class="col-sm-4">Requester</dt><dd class="col-sm-8">@Model.User.Name (@Model.User.MemberId)</dd>
-        <dt class="col-sm-4">Date</dt><dd class="col-sm-8">@Model.BookingDate.ToString("dd MMM yyyy")</dd>
-        <dt class="col-sm-4">Time</dt><dd class="col-sm-8">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</dd>
-        <dt class="col-sm-4">Purpose</dt><dd class="col-sm-8">@Model.Purpose</dd>
-        <dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge badge-status-@Model.Status">@Model.Status</span></dd>
-        <dt class="col-sm-4">Created</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("dd MMM yyyy HH:mm")</dd>
+        <dt class="col-sm-4">@Localizer["Facilities"]</dt><dd class="col-sm-8">@Model.Facility.Name (@Model.Facility.Category)</dd>
+        <dt class="col-sm-4">@Localizer["Requester"]</dt><dd class="col-sm-8">@Model.User.Name (@Model.User.MemberId)</dd>
+        <dt class="col-sm-4">@Localizer["Date"]</dt><dd class="col-sm-8">@Model.BookingDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-4">@Localizer["Time"]</dt><dd class="col-sm-8">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm")</dd>
+        <dt class="col-sm-4">@Localizer["Purpose"]</dt><dd class="col-sm-8">@Model.Purpose</dd>
+        <dt class="col-sm-4">@Localizer["Status"]</dt><dd class="col-sm-8"><span class="badge badge-status-@Model.Status">@Model.Status</span></dd>
+        <dt class="col-sm-4">@Localizer["Created"]</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("dd MMM yyyy HH:mm")</dd>
     </dl>
 </div>
 
@@ -17,17 +17,17 @@
     @if (Model.Status == "Pending")
     {
         <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
-            <button class="btn btn-success">Approve</button>
+            <button class="btn btn-success">@Localizer["Approve"]</button>
         </form>
     }
     @if (Model.Status is "Pending" or "Approved")
     {
         <form asp-action="Cancel" asp-route-id="@Model.Id" method="post">
-            <button class="btn btn-outline-danger">Cancel</button>
+            <button class="btn btn-outline-danger">@Localizer["Cancel"]</button>
         </form>
         @if ((bool)ViewBag.CanReschedule)
         {
-            <a class="btn btn-outline-secondary" asp-action="Reschedule" asp-route-id="@Model.Id">Reschedule</a>
+            <a class="btn btn-outline-secondary" asp-action="Reschedule" asp-route-id="@Model.Id">@Localizer["Reschedule"]</a>
         }
         else
         {
@@ -37,8 +37,8 @@
     @if (Model.Status == "Approved")
     {
         <form asp-action="Complete" asp-route-id="@Model.Id" method="post">
-            <button class="btn btn-outline-primary">Mark Completed</button>
+            <button class="btn btn-outline-primary">@Localizer["Mark Completed"]</button>
         </form>
     }
-    <a class="btn btn-outline-secondary" asp-action="Index">Back to list</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">@Localizer["Back to list"]</a>
 </div>

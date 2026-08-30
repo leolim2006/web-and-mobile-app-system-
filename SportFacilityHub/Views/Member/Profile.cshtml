@@ -1,32 +1,32 @@
 @model AppUser
 @{ ViewData["Title"] = "My Profile"; }
-<h2>My Profile</h2>
+<h2>@Localizer["My Profile"]</h2>
 
 <div class="row g-3">
     <div class="col-md-6">
         <div class="card p-3">
-            <h5>Details</h5>
+            <h5>@Localizer["Details"]</h5>
             <dl class="row mb-0">
-                <dt class="col-sm-4">Name</dt><dd class="col-sm-8">@Model.Name</dd>
-                <dt class="col-sm-4">Username</dt><dd class="col-sm-8">@Model.Username</dd>
-                <dt class="col-sm-4">Membership ID</dt><dd class="col-sm-8">@Model.MemberId</dd>
-                <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Email</dd>
-                <dt class="col-sm-4">Membership Expiry</dt><dd class="col-sm-8">@Model.ExpiryDate.ToString("dd MMM yyyy")</dd>
+                <dt class="col-sm-4">@Localizer["Name"]</dt><dd class="col-sm-8">@Model.Name</dd>
+                <dt class="col-sm-4">@Localizer["Username"]</dt><dd class="col-sm-8">@Model.Username</dd>
+                <dt class="col-sm-4">@Localizer["Membership ID"]</dt><dd class="col-sm-8">@Model.MemberId</dd>
+                <dt class="col-sm-4">@Localizer["Email"]</dt><dd class="col-sm-8">@Model.Email</dd>
+                <dt class="col-sm-4">@Localizer["Membership Expiry"]</dt><dd class="col-sm-8">@Model.ExpiryDate.ToString("dd MMM yyyy")</dd>
             </dl>
-            <p class="text-muted small mt-2">To change these details, contact the Facilities Office.</p>
+            <p class="text-muted small mt-2">@Localizer["To change these details, contact the Facilities Office."]</p>
         </div>
 
         <div class="card p-3 mt-3">
-            <h5>Address &amp; Phone</h5>
-            <p class="text-muted small">You can update these yourself any time.</p>
+            <h5>@Localizer["Address & Phone"]</h5>
+            <p class="text-muted small">@Localizer["You can update these yourself any time."]</p>
             <form asp-action="UpdateContactInfo" method="post">
                 <div class="mb-3">
-                    <label class="form-label">Home Address</label>
+                    <label class="form-label">@Localizer["Home Address"]</label>
                     <input name="Address" class="form-control" value="@Model.Address" placeholder="e.g. 12, Jalan Riang, 11200 Penang, Malaysia" />
                 </div>
                 <div class="row">
                     <div class="col-4 mb-3">
-                        <label class="form-label">Country</label>
+                        <label class="form-label">@Localizer["Country Code"]</label>
                         <select name="PhoneCountryCode" class="form-select">
                             @foreach (var c in PhoneCountryCodes.All)
                             {
@@ -35,26 +35,26 @@
                         </select>
                     </div>
                     <div class="col-8 mb-3">
-                        <label class="form-label">Phone Number</label>
+                        <label class="form-label">@Localizer["Phone Number"]</label>
                         <input name="PhoneNumber" class="form-control" value="@Model.PhoneNumber" placeholder="123456789" inputmode="numeric" />
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary">Save Contact Info</button>
+                <button type="submit" class="btn btn-primary">@Localizer["Save Contact Info"]</button>
             </form>
         </div>
 
         <div class="card p-3 mt-3">
-            <h5>Change Password</h5>
-            <p class="text-muted small">For your security, we'll email you a confirmation code before changing anything.</p>
+            <h5>@Localizer["Change Password"]</h5>
+            <p class="text-muted small">@Localizer["For your security, we'll email you a confirmation code before changing anything."]</p>
             <form asp-action="RequestPasswordChange" method="post">
-                <button class="btn btn-primary">Send code to change password</button>
+                <button class="btn btn-primary">@Localizer["Send code to change password"]</button>
             </form>
         </div>
     </div>
 
     <div class="col-md-6">
         <div class="card p-3 text-center">
-            <h5>Profile Picture</h5>
+            <h5>@Localizer["Profile Picture"]</h5>
             @if (!string.IsNullOrEmpty(Model.ProfilePicturePath))
             {
                 <img src="@Model.ProfilePicturePath" class="profile-pic rounded-circle mb-3" style="width:160px;height:160px;margin:0 auto;" />
@@ -71,13 +71,13 @@
             <canvas id="webcamCanvas" style="display:none;"></canvas>
 
             <div class="d-flex gap-2 justify-content-center mb-2">
-                <button id="startWebcamBtn" type="button" class="btn btn-outline-secondary btn-sm">📷 Use Webcam</button>
-                <button id="captureBtn" type="button" class="btn btn-primary btn-sm" disabled>Capture &amp; Save</button>
+                <button id="startWebcamBtn" type="button" class="btn btn-outline-secondary btn-sm">📷 @Localizer["Use Webcam"]</button>
+                <button id="captureBtn" type="button" class="btn btn-primary btn-sm" disabled>@Localizer["Capture & Save"]</button>
             </div>
 
             <form id="profilePhotoForm" asp-action="UploadProfilePicture" method="post" enctype="multipart/form-data">
                 <input type="file" name="photo" id="photoFileInput" accept="image/*" style="display:none;" />
-                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('photoFileInput').click()">Or Upload a Photo</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('photoFileInput').click()">@Localizer["Or Upload a Photo"]</button>
             </form>
         </div>
     </div>

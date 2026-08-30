@@ -7,37 +7,37 @@
     </div>
 
     <div class="receipt-status">
-        <span class="badge badge-payment-Paid fs-6">✅ PAID</span>
+        <span class="badge badge-payment-Paid fs-6">✅ @Localizer["PAID"]</span>
     </div>
 
     <table class="receipt-table">
-        <tr><td>Receipt No.</td><td class="text-end fw-bold">@Model.ReceiptNumber</td></tr>
-        <tr><td>Date</td><td class="text-end">@(Model.PaidAt ?? Model.CreatedAt).ToString("dd MMM yyyy, h:mm tt")</td></tr>
-        <tr><td>Member</td><td class="text-end">@Model.User.Name (@Model.User.MemberId)</td></tr>
-        <tr><td>Description</td><td class="text-end">Monthly Membership Fee</td></tr>
-        <tr><td>Billing Period</td><td class="text-end">@Model.PeriodStart.ToString("dd MMM yyyy") &ndash; @Model.PeriodEnd.ToString("dd MMM yyyy")</td></tr>
+        <tr><td>@Localizer["Receipt No."]</td><td class="text-end fw-bold">@Model.ReceiptNumber</td></tr>
+        <tr><td>@Localizer["Date"]</td><td class="text-end">@(Model.PaidAt ?? Model.CreatedAt).ToString("dd MMM yyyy, h:mm tt")</td></tr>
+        <tr><td>@Localizer["Member"]</td><td class="text-end">@Model.User.Name (@Model.User.MemberId)</td></tr>
+        <tr><td>@Localizer["Description"]</td><td class="text-end">@Localizer["Monthly Membership Fee"]</td></tr>
+        <tr><td>@Localizer["Billing Period"]</td><td class="text-end">@Model.PeriodStart.ToString("dd MMM yyyy") &ndash; @Model.PeriodEnd.ToString("dd MMM yyyy")</td></tr>
         <tr>
-            <td>Payment Method</td>
+            <td>@Localizer["Payment Method"]</td>
             <td class="text-end">
                 @if (Model.Method == "Card")
                 {
-                    <text>@Model.CardBrand card ending @Model.CardLast4</text>
+                    <text>@Model.CardBrand @Localizer["card ending"] @Model.CardLast4</text>
                 }
                 else
                 {
-                    <text>QR / e-wallet@(string.IsNullOrEmpty(Model.PhoneNumber) ? "" : $" ({Model.PhoneNumber})")</text>
+                    <text>@Localizer["QR / e-wallet"]@(string.IsNullOrEmpty(Model.PhoneNumber) ? "" : $" ({Model.PhoneNumber})")</text>
                 }
             </td>
         </tr>
     </table>
 
     <div class="receipt-total">
-        <span>Total Paid</span>
+        <span>@Localizer["Total Paid"]</span>
         <span>RM@(Model.Amount.ToString("0.00"))</span>
     </div>
 
     <div class="receipt-footer">
-        Thank you for your payment.<br />
-        This receipt was generated automatically by Sport Facility Hub.
+        @Localizer["Thank you for your payment."]<br />
+        @Localizer["This receipt was generated automatically by Sport Facility Hub."]
     </div>
 </div>

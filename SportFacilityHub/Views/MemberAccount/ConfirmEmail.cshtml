@@ -3,30 +3,30 @@
     ViewData["Title"] = "Confirm Email";
     Layout = "_AuthLayout";
 }
-<p class="text-muted mb-1">Confirm your email</p>
+<p class="text-muted mb-1">@Localizer["Confirm your email"]</p>
 @if (TempData["DevCode"] != null)
 {
     <div class="alert alert-warning py-2 small">
-        Email delivery isn't configured (dev fallback) - your code is: <strong>@TempData["DevCode"]</strong>
+        @Localizer["Email delivery isn't configured (dev fallback) - your code is:"] <strong>@TempData["DevCode"]</strong>
     </div>
 }
 @{ bool? preValidated = ViewBag.CodePreValidated; }
 <p class="text-muted small mb-4">
     @(Model.NeedsPassword
-        ? "Choose a password to activate your account."
-        : "Enter the code we emailed you to activate your account, or just click the button in that email.")
+        ? Localizer["Choose a password to activate your account."]
+        : Localizer["Enter the code we emailed you to activate your account, or just click the button in that email."])
 </p>
 @if (preValidated == false)
 {
-    <div class="alert alert-warning small">That link has expired or was already used. Enter the code manually, or request a new one below.</div>
+    <div class="alert alert-warning small">@Localizer["That link has expired or was already used. Enter the code manually, or request a new one below."]</div>
 }
-<p class="text-muted small mb-3" id="pollingStatus">Or just click the confirmation link in your email - this page will continue on its own once you do.</p>
+<p class="text-muted small mb-3" id="pollingStatus">@Localizer["Or just click the confirmation link in your email - this page will continue on its own once you do."]</p>
 <form asp-action="ConfirmEmail" method="post">
     <input type="hidden" asp-for="Username" />
     <input type="hidden" asp-for="NeedsPassword" />
     <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
     <div class="mb-3">
-        <label asp-for="Code" class="form-label"></label>
+        <label asp-for="Code" class="form-label">@Localizer["Confirmation Code"]</label>
         <div class="input-group">
             <input asp-for="Code" class="form-control" autofocus autocomplete="one-time-code" />
             @if (preValidated == true)
@@ -39,36 +39,32 @@
     @if (Model.NeedsPassword)
     {
         <div class="mb-3">
-            <label asp-for="Password" class="form-label">Choose a password</label>
+            <label asp-for="Password" class="form-label">@Localizer["Choose a password"]</label>
             <input asp-for="Password" class="form-control" />
             <span asp-validation-for="Password" class="text-danger"></span>
             <partial name="_PasswordChecklist" model="@("confirmEmailPasswordChecklist")" />
         </div>
         <div class="mb-3">
-            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <label asp-for="ConfirmPassword" class="form-label">@Localizer["Confirm Password"]</label>
             <input asp-for="ConfirmPassword" class="form-control" />
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
     }
-    <button type="submit" class="btn btn-primary w-100">Confirm &amp; Sign In</button>
+    <button type="submit" class="btn btn-primary w-100">@Localizer["Confirm & Sign In"]</button>
 </form>
 <form asp-action="ResendCode" method="post" class="mt-3">
     <input type="hidden" name="username" value="@Model.Username" />
     <input type="hidden" name="purpose" value="Registration" />
-    <button type="submit" class="btn btn-link p-0 small">Didn't get a code? Resend it</button>
+    <button type="submit" class="btn btn-link p-0 small">@Localizer["Didn't get a code? Resend it"]</button>
 </form>
 @section Scripts {
     <script>attachPasswordChecklist('Password', 'confirmEmailPasswordChecklist');</script>
     <script>
-        // Polling: quietly checks every 5 seconds whether this account got
-        // confirmed some other way (the person clicked the button in their
-        // email on their phone, or in another tab) instead of typing the
-        // code into this exact page. No spinner/loading UI - just a plain
-        // status line that updates in place, so it doesn't look like the
-        // page is stuck "loading."
         (function () {
             const username = '@Model.Username';
             const statusEl = document.getElementById('pollingStatus');
+            const waitingText = '@Localizer["Waiting for confirmation"]';
+            const confirmedHtml = '<span class="text-success fw-bold">✅ @Localizer["Confirmed! Taking you in..."]</span>';
             let dots = 0;
 
             const timer = setInterval(async function () {
@@ -77,11 +73,11 @@
                     const data = await res.json();
                     if (data.verified) {
                         clearInterval(timer);
-                        if (statusEl) statusEl.innerHTML = '<span class="text-success fw-bold">✅ Confirmed! Taking you in...</span>';
+                        if (statusEl) statusEl.innerHTML = confirmedHtml;
                         setTimeout(() => window.location.href = '@Url.Action("Dashboard", "Member")', 900);
                     } else if (statusEl) {
                         dots = (dots + 1) % 4;
-                        statusEl.textContent = 'Waiting for confirmation' + '.'.repeat(dots);
+                        statusEl.textContent = waitingText + '.'.repeat(dots);
                     }
                 } catch { /* keep trying */ }
             }, 5000);

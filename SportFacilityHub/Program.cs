@@ -1,8 +1,13 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using SportFacilityHub.Controllers;
 using SportFacilityHub.Data;
 using SportFacilityHub.Services;
+using System.Globalization;
+using QuestPDF.Infrastructure;
+
+QuestPDF.Settings.License = LicenseType.Community;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,9 +27,19 @@ builder.Services.AddScoped<IMemberAuthService, MemberAuthService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddSingleton<IBarcodeGenerator, BarcodeGenerator>();
 builder.Services.AddSingleton<ICardScanService, CardScanService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 // ---- MVC ----------------------------------------------------------------
-builder.Services.AddControllersWithViews();
+// Multi-language support (English / Bahasa Melayu / Mandarin): English
+// needs no resource file at all - IStringLocalizer returns the key text
+// itself when no translated resource matches, and every @Localizer["..."]
+// call in this app uses the plain English phrase AS the key, so English is
+// simply "whatever's already written." Only Resources/SharedResource.ms.resx
+// and Resources/SharedResource.zh-CN.resx carry actual translations.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization();
 
 // ---- Manual cookie authentication, two independent schemes ----------------
 // "Cookies" (default) gates the staff/admin management app.
@@ -50,6 +65,19 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 builder.Services.AddAuthorization();
 
+// ---- supported languages: English (default), Bahasa Melayu, Mandarin ----------
+var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("ms"), new CultureInfo("zh-CN") };
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures
+};
+// The default provider list already includes a cookie provider - this is
+// what LanguageController.SetLanguage writes to, and what persists the
+// person's choice across every subsequent page (and visit, until the
+// cookie expires) without needing to pick again on every load.
+
 var app = builder.Build();
 
 // ---- apply migrations + seed demo data on startup --------------------------
@@ -68,6 +96,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+app.UseRequestLocalization(localizationOptions);
 app.UseRouting();
 
 app.UseAuthentication();

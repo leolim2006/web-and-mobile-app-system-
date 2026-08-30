@@ -1,11 +1,11 @@
 @{ ViewData["Title"] = "Email Test"; }
-<h2>Email / SMTP Test</h2>
+<h2>@Localizer["Email / SMTP Test"]</h2>
 <p class="text-muted">Send a real test email and see the exact result immediately - no need to go through the registration flow to check if SMTP is working.</p>
 
 <div class="row g-3">
     <div class="col-md-5">
         <div class="card p-3">
-            <h5>Current Smtp Settings</h5>
+            <h5>@Localizer["Current Smtp Settings"]</h5>
             <p class="text-muted small">From appsettings.json - passwords are never shown.</p>
             <dl class="row mb-0">
                 <dt class="col-5">Host</dt>
@@ -31,14 +31,14 @@
 
     <div class="col-md-7">
         <div class="card p-3">
-            <h5>Send a Test Email</h5>
+            <h5>@Localizer["Send a Test Email"]</h5>
             <form method="post">
                 <div class="mb-3">
-                    <label class="form-label">Send to</label>
+                    <label class="form-label">@Localizer["Send to"]</label>
                     <input type="email" name="toEmail" class="form-control" placeholder="you@example.com"
                            value="@ViewBag.TestedAddress" required />
                 </div>
-                <button type="submit" class="btn btn-primary">Send Test Email</button>
+                <button type="submit" class="btn btn-primary">@Localizer["Send Test Email"]</button>
             </form>
 
             @if (ViewBag.TestResult != null)

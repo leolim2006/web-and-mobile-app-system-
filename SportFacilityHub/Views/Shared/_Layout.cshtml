@@ -39,24 +39,25 @@
                 <ul class="navbar-nav me-auto">
                     @if (isAdmin)
                     {
-                        <li class="nav-item"><a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">📊 Dashboard</a></li>
-                        <li class="nav-item"><a class="@NavClass("Facilities")" asp-controller="Facilities" asp-action="Index">🏢 Facilities</a></li>
-                        <li class="nav-item"><a class="@NavClass("Bookings")" asp-controller="Bookings" asp-action="Index">📅 Bookings</a></li>
-                        <li class="nav-item"><a class="@NavClass("Users")" asp-controller="Users" asp-action="Index">👤 Members</a></li>
-                        <li class="nav-item"><a class="@NavClass("Maintenance")" asp-controller="Maintenance" asp-action="Index">🔧 Maintenance</a></li>
-                        <li class="nav-item"><a class="@NavClass("Usage")" asp-controller="Usage" asp-action="Index">🕒 Check-in / Out</a></li>
-                        <li class="nav-item"><a class="@NavClass("Diagnostics")" asp-controller="Diagnostics" asp-action="EmailTest">✉️ Email Test</a></li>
+                        <li class="nav-item"><a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">📊 @Localizer["Dashboard"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Facilities")" asp-controller="Facilities" asp-action="Index">🏢 @Localizer["Facilities"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Bookings")" asp-controller="Bookings" asp-action="Index">📅 @Localizer["Bookings"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Users")" asp-controller="Users" asp-action="Index">👤 @Localizer["Members"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Maintenance")" asp-controller="Maintenance" asp-action="Index">🔧 @Localizer["Maintenance"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Usage")" asp-controller="Usage" asp-action="Index">🕒 @Localizer["Check-in / Out"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Report")" asp-controller="Report" asp-action="Index">📊 @Localizer["Report"]</a></li>
                     }
                     else if (isMember)
                     {
-                        <li class="nav-item"><a class="@NavClass("Member")" asp-controller="Member" asp-action="Dashboard">📊 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Browse">🏢 Browse Facilities</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="MyBookings">📅 My Bookings</a></li>
-                        <li class="nav-item"><a class="@NavClass("Billing")" asp-controller="Billing" asp-action="Index">💳 Billing</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Profile">👤 Profile</a></li>
+                        <li class="nav-item"><a class="@NavClass("Member")" asp-controller="Member" asp-action="Dashboard">📊 @Localizer["Dashboard"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Browse">🏢 @Localizer["Browse Facilities"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="MyBookings">📅 @Localizer["My Bookings"]</a></li>
+                        <li class="nav-item"><a class="@NavClass("Billing")" asp-controller="Billing" asp-action="Index">💳 @Localizer["Billing"]</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Member" asp-action="Profile">👤 @Localizer["Profile"]</a></li>
                     }
                 </ul>
                 <div class="d-flex align-items-center gap-2">
+                    <partial name="_LanguageSwitcher" />
                     <button id="themeToggleBtn" class="btn btn-sm btn-outline-secondary" type="button" title="Toggle light/dark theme">🌙</button>
                     @if (isAdmin)
                     {
@@ -75,7 +76,7 @@
                                 }
                             </span>
                         </div>
-                        <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Logout">Log out</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Logout">@Localizer["Log out"]</a>
                     }
                     else if (isMember)
                     {
@@ -94,7 +95,7 @@
                                 }
                             </span>
                         </div>
-                        <a class="btn btn-sm btn-outline-danger" asp-controller="MemberAccount" asp-action="Logout">Log out</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-controller="MemberAccount" asp-action="Logout">@Localizer["Log out"]</a>
                     }
                 </div>
             </div>

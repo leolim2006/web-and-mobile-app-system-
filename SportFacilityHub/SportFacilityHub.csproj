@@ -36,6 +36,10 @@
          compatibility problems against Gmail/Outlook - MailKit is what
          Microsoft's own docs now recommend instead. -->
     <PackageReference Include="MailKit" Version="4.17.0" />
+
+    <!-- PDF generation for the admin Report page (Generate Report / Email
+         Report buttons). Community license (free) - set in Program.cs. -->
+    <PackageReference Include="QuestPDF" Version="2026.8.0" />
   </ItemGroup>
 
 </Project>

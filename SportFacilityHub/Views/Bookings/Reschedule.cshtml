@@ -1,6 +1,6 @@
 @model RescheduleViewModel
 @{ ViewData["Title"] = "Reschedule Booking"; }
-<h2>Reschedule Booking #@Model.BookingId</h2>
+<h2>@Localizer["Reschedule"] @Localizer["Booking"] #@Model.BookingId</h2>
 <div class="card p-4">
     <form asp-action="Reschedule" method="post" id="rescheduleForm">
         <input type="hidden" asp-for="BookingId" />
@@ -12,8 +12,8 @@
 
         <div id="pickerContainer" class="mb-3"></div>
 
-        <button type="submit" class="btn btn-primary" id="submitBookingBtn">Save New Time</button>
-        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.BookingId">Cancel</a>
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn">@Localizer["Save New Time"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.BookingId">@Localizer["Cancel"]</a>
     </form>
 </div>
 @section Scripts {

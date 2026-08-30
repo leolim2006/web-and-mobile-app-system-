@@ -1,10 +1,10 @@
 @model List<Booking>
 @{ ViewData["Title"] = "My Bookings"; }
-<h2>My Bookings</h2>
+<h2>@Localizer["My Bookings"]</h2>
 
 <div class="table-responsive">
 <table class="table table-hover align-middle">
-    <thead><tr><th>Facility</th><th>Date</th><th>Time</th><th>Purpose</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>@Localizer["Facilities"]</th><th>@Localizer["Date"]</th><th>@Localizer["Time"]</th><th>@Localizer["Purpose"]</th><th>@Localizer["Status"]</th><th></th></tr></thead>
     <tbody>
     @foreach (var b in Model)
     {
@@ -18,7 +18,7 @@
                 @if (b.Status is "Pending" or "Approved")
                 {
                     <form asp-action="CancelBooking" asp-route-id="@b.Id" method="post" class="d-inline">
-                        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                        <button class="btn btn-sm btn-outline-danger">@Localizer["Cancel"]</button>
                     </form>
                 }
             </td>
@@ -29,5 +29,5 @@
 </div>
 @if (!Model.Any())
 {
-    <p class="text-muted">You haven't made any bookings yet. <a asp-action="Browse">Browse facilities</a> to get started.</p>
+    <p class="text-muted">@Localizer["You haven't made any bookings yet."] <a asp-action="Browse">@Localizer["Browse facilities"]</a> @Localizer["to get started."]</p>
 }

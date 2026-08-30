@@ -6,24 +6,28 @@
                     <img src="~/images/logo.png" alt="Sport Facility Hub" style="height:28px;width:28px;object-fit:contain;" />
                     <span class="fw-bold">Sport Facility Hub</span>
                 </div>
-                <p class="text-muted small mb-0">Book courts, studios, and wellness facilities in a few clicks.</p>
+                <p class="text-muted small mb-0">@Localizer["Book courts, studios, and wellness facilities in a few clicks."]</p>
             </div>
 
             <div class="footer-col">
-                <div class="footer-heading">Quick Links</div>
-                <a asp-controller="Info" asp-action="About">About Us</a>
-                <a asp-controller="Info" asp-action="Terms">Terms &amp; Conditions</a>
-                <a asp-controller="Home" asp-action="Index">Dashboard</a>
+                <div class="footer-heading">@Localizer["Quick Links"]</div>
+                <a asp-controller="Info" asp-action="About">@Localizer["About Us"]</a>
+                <a asp-controller="Info" asp-action="Terms">@Localizer["Terms & Conditions"]</a>
+                <a asp-controller="Home" asp-action="Index">@Localizer["Dashboard"]</a>
+                @if (!(User.Identity?.IsAuthenticated == true && User.IsInRole("Admin")))
+                {
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#feedbackModal">@Localizer["Feedback"]</a>
+                }
             </div>
 
             <div class="footer-col">
-                <div class="footer-heading">Follow Us</div>
+                <div class="footer-heading">@Localizer["Follow Us"]</div>
                 <a href="https://facebook.com/sportfacilityhub" target="_blank" rel="noopener">📘 Facebook</a>
                 <a href="https://instagram.com/sportfacilityhub" target="_blank" rel="noopener">📸 Instagram</a>
             </div>
 
             <div class="footer-col">
-                <div class="footer-heading">Visit Us</div>
+                <div class="footer-heading">@Localizer["Visit Us"]</div>
                 <p class="text-muted small mb-0">
                     88, Jalan Pantai,<br />
                     Tanjung Tokong,<br />
@@ -37,3 +41,40 @@
         </div>
     </div>
 </footer>
+
+@if (!(User.Identity?.IsAuthenticated == true && User.IsInRole("Admin")))
+{
+    <div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form asp-controller="Feedback" asp-action="Submit" asp-antiforgery="false" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                    <div class="modal-header">
+                        <h5 class="modal-title">@Localizer["Send Feedback"]</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">@Localizer["Title"]</label>
+                            <input type="text" name="title" id="feedbackTitle" class="form-control" maxlength="150" placeholder="@Localizer["A short summary"]" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">@Localizer["Your Feedback"]</label>
+                            <textarea name="message" id="feedbackMessage" class="form-control" rows="5" maxlength="3000" placeholder="@Localizer["Tell us what you think..."]"></textarea>
+                            <div class="form-text"><span id="feedbackWordCount">0</span> / 500 @Localizer["words"]</div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">@Localizer["Attach Photos (optional, up to 5)"]</label>
+                            <input type="file" name="images" id="feedbackImages" class="form-control" accept="image/*" multiple />
+                            <div class="form-text" id="feedbackImageCount"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                        <button type="submit" class="btn btn-primary" id="feedbackSubmitBtn">@Localizer["Submit"]</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

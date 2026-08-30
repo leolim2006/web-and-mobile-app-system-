@@ -1,59 +1,59 @@
 @model AppUser
 @{ ViewData["Title"] = "Edit Member"; }
-<h2>Edit Member</h2>
+<h2>@Localizer["Edit Member"]</h2>
 <div class="card p-4" style="max-width:600px;">
     <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
         <input type="hidden" asp-for="Id" />
         <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
         <div class="mb-3">
-            <label asp-for="Name" class="form-label"></label>
+            <label asp-for="Name" class="form-label">@Localizer["Name"]</label>
             <input asp-for="Name" class="form-control" />
             <span asp-validation-for="Name" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="Role" class="form-label"></label>
+            <label asp-for="Role" class="form-label">@Localizer["Role"]</label>
             <select asp-for="Role" class="form-select">
-                <option>Member</option><option>Staff</option><option>Admin</option>
+                <option value="Member">@Localizer["Member"]</option><option value="Staff">@Localizer["Staff"]</option><option value="Admin">@Localizer["Admin"]</option>
             </select>
             <span asp-validation-for="Role" class="text-danger"></span>
         </div>
         <div class="row">
             <div class="col-md-6 mb-3">
-                <label asp-for="MemberId" class="form-label"></label>
+                <label asp-for="MemberId" class="form-label">@Localizer["Membership ID"]</label>
                 <input asp-for="MemberId" class="form-control" />
                 <span asp-validation-for="MemberId" class="text-danger"></span>
             </div>
             <div class="col-md-6 mb-3">
-                <label asp-for="Username" class="form-label"></label>
+                <label asp-for="Username" class="form-label">@Localizer["Username"]</label>
                 <input asp-for="Username" class="form-control" />
                 <span asp-validation-for="Username" class="text-danger"></span>
             </div>
         </div>
         <div class="mb-3">
-            <label asp-for="Email" class="form-label"></label>
+            <label asp-for="Email" class="form-label">@Localizer["Email"]</label>
             <input asp-for="Email" class="form-control" />
             <span asp-validation-for="Email" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="ExpiryDate" class="form-label"></label>
+            <label asp-for="ExpiryDate" class="form-label">@Localizer["Membership Expiry"]</label>
             <input asp-for="ExpiryDate" class="form-control" type="date" />
             <span asp-validation-for="ExpiryDate" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="BarcodeNumber" class="form-label"></label>
+            <label asp-for="BarcodeNumber" class="form-label">@Localizer["Barcode Number"]</label>
             <input asp-for="BarcodeNumber" class="form-control" />
             <span asp-validation-for="BarcodeNumber" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="Address" class="form-label"></label>
+            <label asp-for="Address" class="form-label">@Localizer["Home Address"]</label>
             <input asp-for="Address" class="form-control" />
             <span asp-validation-for="Address" class="text-danger"></span>
         </div>
         <div class="row">
             <div class="col-md-4 mb-3">
-                <label asp-for="PhoneCountryCode" class="form-label">Country Code</label>
+                <label asp-for="PhoneCountryCode" class="form-label">@Localizer["Country Code"]</label>
                 <select asp-for="PhoneCountryCode" class="form-select">
-                    <option value="">-- None --</option>
+                    <option value="">-- @Localizer["None"] --</option>
                     @foreach (var c in PhoneCountryCodes.All)
                     {
                         <option value="@c.Code">@c.Code (@c.Country)</option>
@@ -62,14 +62,14 @@
                 <span asp-validation-for="PhoneCountryCode" class="text-danger"></span>
             </div>
             <div class="col-md-8 mb-3">
-                <label asp-for="PhoneNumber" class="form-label"></label>
+                <label asp-for="PhoneNumber" class="form-label">@Localizer["Phone Number"]</label>
                 <input asp-for="PhoneNumber" class="form-control" inputmode="numeric" />
                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-                <div class="form-text">Digits only, no spaces or symbols.</div>
+                <div class="form-text">@Localizer["Digits only, no spaces or symbols."]</div>
             </div>
         </div>
-        <button type="submit" class="btn btn-primary">Save Changes</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn btn-primary">@Localizer["Save Changes"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">@Localizer["Cancel"]</a>
     </form>
 </div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

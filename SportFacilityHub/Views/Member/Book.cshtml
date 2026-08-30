@@ -3,8 +3,8 @@
     ViewData["Title"] = "Book Facility";
     var facility = (Facility)ViewBag.Facility;
 }
-<h2>Book: @facility.Name</h2>
-<p class="text-muted">@facility.Type &middot; @facility.Location &middot; Capacity @facility.Capacity</p>
+<h2>@Localizer["Book"]: @facility.Name</h2>
+<p class="text-muted">@facility.Type &middot; @facility.Location &middot; @Localizer["Capacity"] @facility.Capacity</p>
 
 <div class="card p-4">
     <form asp-action="Book" method="post" id="bookForm">
@@ -17,12 +17,12 @@
         <div id="pickerContainer" class="mb-3"></div>
 
         <div class="mb-3" style="max-width:500px;">
-            <label asp-for="Purpose" class="form-label"></label>
+            <label asp-for="Purpose" class="form-label">@Localizer["Purpose"]</label>
             <input asp-for="Purpose" class="form-control" placeholder="e.g. Badminton practice with classmates" />
             <span asp-validation-for="Purpose" class="text-danger"></span>
         </div>
-        <button type="submit" class="btn btn-primary" id="submitBookingBtn" disabled>Submit Request</button>
-        <a class="btn btn-outline-secondary" asp-action="Browse">Cancel</a>
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn" disabled>@Localizer["Submit Request"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Browse">@Localizer["Cancel"]</a>
     </form>
 </div>
 

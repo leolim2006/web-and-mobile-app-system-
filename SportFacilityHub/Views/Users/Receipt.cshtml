@@ -1,10 +1,10 @@
 @model Payment
 @{ ViewData["Title"] = "Receipt"; }
-<h2 class="no-print">Payment Receipt</h2>
+<h2 class="no-print">@Localizer["Payment Receipt"]</h2>
 
 <partial name="_ReceiptContent" model="Model" />
 
 <div class="text-center mt-3 no-print">
-    <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print Receipt</button>
-    <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.UserId">Back to Member</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ @Localizer["Print Receipt"]</button>
+    <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.UserId">@Localizer["Back to Member"]</a>
 </div>

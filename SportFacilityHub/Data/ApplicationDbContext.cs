@@ -18,6 +18,8 @@ namespace SportFacilityHub.Data
         public DbSet<Admin> Admins { get; set; }
         public DbSet<OtpCode> OtpCodes { get; set; }
         public DbSet<Payment> Payments { get; set; }
+        public DbSet<Feedback> Feedbacks { get; set; }
+        public DbSet<FeedbackImage> FeedbackImages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -87,6 +89,21 @@ namespace SportFacilityHub.Data
                 .OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<Payment>()
                 .HasIndex(p => p.TransactionRef);
+
+            // Feedback can come from an anonymous visitor (no account), so
+            // the FK to AppUser must NOT cascade-delete the feedback itself
+            // if that user is later removed - Restrict keeps the feedback
+            // history intact either way.
+            modelBuilder.Entity<Feedback>()
+                .HasOne(f => f.SubmittedByUser)
+                .WithMany()
+                .HasForeignKey(f => f.SubmittedByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+            modelBuilder.Entity<FeedbackImage>()
+                .HasOne(i => i.Feedback)
+                .WithMany(f => f.Images)
+                .HasForeignKey(i => i.FeedbackId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard" xml:space="preserve">
+    <value>仪表板</value>
+  </data>
+  <data name="Facilities" xml:space="preserve">
+    <value>设施</value>
+  </data>
+  <data name="Bookings" xml:space="preserve">
+    <value>预订</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>会员</value>
+  </data>
+  <data name="Maintenance" xml:space="preserve">
+    <value>维护</value>
+  </data>
+  <data name="Check-in / Out" xml:space="preserve">
+    <value>签到/签退</value>
+  </data>
+  <data name="Billing" xml:space="preserve">
+    <value>账单</value>
+  </data>
+  <data name="Browse Facilities" xml:space="preserve">
+    <value>浏览设施</value>
+  </data>
+  <data name="My Bookings" xml:space="preserve">
+    <value>我的预订</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>个人资料</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="Email Test" xml:space="preserve">
+    <value>邮件测试</value>
+  </data>
+  <data name="Sport Facility Hub" xml:space="preserve">
+    <value>Sport Facility Hub</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Back to Billing" xml:space="preserve">
+    <value>返回账单</value>
+  </data>
+  <data name="Back to list" xml:space="preserve">
+    <value>返回列表</value>
+  </data>
+  <data name="Print Receipt" xml:space="preserve">
+    <value>打印收据</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>金额</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>电话号码</value>
+  </data>
+  <data name="Country Code" xml:space="preserve">
+    <value>国家代码</value>
+  </data>
+  <data name="Home Address" xml:space="preserve">
+    <value>家庭地址</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>容量</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>地点</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>状况</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Purpose" xml:space="preserve">
+    <value>用途</value>
+  </data>
+  <data name="Membership ID" xml:space="preserve">
+    <value>会员编号</value>
+  </data>
+  <data name="Membership Expiry" xml:space="preserve">
+    <value>会员到期日</value>
+  </data>
+  <data name="Barcode Number" xml:space="preserve">
+    <value>条码号</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="Fair" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Court" xml:space="preserve">
+    <value>球场</value>
+  </data>
+  <data name="Studio" xml:space="preserve">
+    <value>工作室</value>
+  </data>
+  <data name="Wellness" xml:space="preserve">
+    <value>健康中心</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Staff / Admin sign in" xml:space="preserve">
+    <value>员工/管理员登录</value>
+  </data>
+  <data name="Member sign in" xml:space="preserve">
+    <value>会员登录</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Staff / Admin" xml:space="preserve">
+    <value>员工/管理员</value>
+  </data>
+  <data name="I'm a Member" xml:space="preserve">
+    <value>我是会员</value>
+  </data>
+  <data name="Welcome! How would you like to continue?" xml:space="preserve">
+    <value>欢迎！您想如何继续？</value>
+  </data>
+  <data name="Create a membership account" xml:space="preserve">
+    <value>创建会员账户</value>
+  </data>
+  <data name="Create Account" xml:space="preserve">
+    <value>创建账户</value>
+  </data>
+  <data name="Create your membership account" xml:space="preserve">
+    <value>创建您的会员账户</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>忘记密码？</value>
+  </data>
+  <data name="Reset your password" xml:space="preserve">
+    <value>重置您的密码</value>
+  </data>
+  <data name="Reset Password &amp; Sign In" xml:space="preserve">
+    <value>重置密码并登录</value>
+  </data>
+  <data name="Confirm your email" xml:space="preserve">
+    <value>确认您的电子邮件</value>
+  </data>
+  <data name="Confirm &amp; Sign In" xml:space="preserve">
+    <value>确认并登录</value>
+  </data>
+  <data name="Already have an account? Sign in" xml:space="preserve">
+    <value>已有账户？登录</value>
+  </data>
+  <data name="New here?" xml:space="preserve">
+    <value>初次使用？</value>
+  </data>
+  <data name="This is what you'll sign in with - separate from your membership ID." xml:space="preserve">
+    <value>这是您登录时使用的账号，与会员编号是分开的。</value>
+  </data>
+  <data name="Choose a password" xml:space="preserve">
+    <value>选择密码</value>
+  </data>
+  <data name="Confirmation Code" xml:space="preserve">
+    <value>确认码</value>
+  </data>
+  <data name="Reset Code" xml:space="preserve">
+    <value>重置码</value>
+  </data>
+  <data name="Didn't get a code? Resend it" xml:space="preserve">
+    <value>没收到验证码？重新发送</value>
+  </data>
+  <data name="Waiting for confirmation" xml:space="preserve">
+    <value>等待确认中</value>
+  </data>
+  <data name="Quick Links" xml:space="preserve">
+    <value>快速链接</value>
+  </data>
+  <data name="About Us" xml:space="preserve">
+    <value>关于我们</value>
+  </data>
+  <data name="Terms &amp; Conditions" xml:space="preserve">
+    <value>条款与细则</value>
+  </data>
+  <data name="Follow Us" xml:space="preserve">
+    <value>关注我们</value>
+  </data>
+  <data name="Visit Us" xml:space="preserve">
+    <value>联系地址</value>
+  </data>
+  <data name="Facility Utilisation" xml:space="preserve">
+    <value>设施使用情况</value>
+  </data>
+  <data name="Registered Users" xml:space="preserve">
+    <value>注册用户</value>
+  </data>
+  <data name="Pending Bookings" xml:space="preserve">
+    <value>待处理预订</value>
+  </data>
+  <data name="Approved Bookings" xml:space="preserve">
+    <value>已批准预订</value>
+  </data>
+  <data name="Upcoming Approved Bookings" xml:space="preserve">
+    <value>即将到来的预订</value>
+  </data>
+  <data name="Membership Active" xml:space="preserve">
+    <value>会员有效</value>
+  </data>
+  <data name="Membership Fee Due" xml:space="preserve">
+    <value>会费待缴</value>
+  </data>
+  <data name="Pay by Card" xml:space="preserve">
+    <value>信用卡付款</value>
+  </data>
+  <data name="Pay by QR" xml:space="preserve">
+    <value>扫码付款</value>
+  </data>
+  <data name="Pay Now" xml:space="preserve">
+    <value>立即付款</value>
+  </data>
+  <data name="Payment History" xml:space="preserve">
+    <value>付款记录</value>
+  </data>
+  <data name="Payment Receipt" xml:space="preserve">
+    <value>付款收据</value>
+  </data>
+  <data name="Total Paid" xml:space="preserve">
+    <value>总付款额</value>
+  </data>
+  <data name="New here? Create a membership account" xml:space="preserve">
+    <value>初次使用？创建会员账户</value>
+  </data>
+  <data name="Username or Email" xml:space="preserve">
+    <value>用户名或电子邮件</value>
+  </data>
+  <data name="Send reset code" xml:space="preserve">
+    <value>发送重置码</value>
+  </data>
+  <data name="Back to sign in" xml:space="preserve">
+    <value>返回登录</value>
+  </data>
+  <data name="Email delivery isn't configured (dev fallback) - your code is:" xml:space="preserve">
+    <value>邮件发送未配置（开发回退）- 您的验证码是：</value>
+  </data>
+  <data name="Enter the code we emailed you to activate your account, or just click the button in that email." xml:space="preserve">
+    <value>输入我们发送给您的激活码，或直接点击邮件中的按钮。</value>
+  </data>
+  <data name="Choose a password to activate your account." xml:space="preserve">
+    <value>选择一个密码以激活您的账户。</value>
+  </data>
+  <data name="That link has expired or was already used. Enter the code manually, or request a new one below." xml:space="preserve">
+    <value>该链接已过期或已被使用。请手动输入验证码，或在下方申请新的验证码。</value>
+  </data>
+  <data name="Or just click the confirmation link in your email - this page will continue on its own once you do." xml:space="preserve">
+    <value>或者直接点击邮件中的确认链接——完成后本页面会自动继续。</value>
+  </data>
+  <data name="Confirmed! Taking you in..." xml:space="preserve">
+    <value>已确认！正在为您登录…</value>
+  </data>
+  <data name="Enter the new password you'd like, along with the code we emailed you (or just click the button in that email and it'll be filled in already)." xml:space="preserve">
+    <value>输入您想要的新密码，以及我们发送给您的验证码（或直接点击邮件中的按钮，验证码会自动填入）。</value>
+  </data>
+  <data name="We'll email a confirmation code here." xml:space="preserve">
+    <value>我们会将确认码发送到这个邮箱。</value>
+  </data>
+  <data name="Enter the code we emailed you, along with your new password." xml:space="preserve">
+    <value>输入我们发送给您的验证码，以及您的新密码。</value>
+  </data>
+  <data name="Confirm Password Change" xml:space="preserve">
+    <value>确认密码更改</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>更新密码</value>
+  </data>
+  <data name="Send code to change password" xml:space="preserve">
+    <value>发送验证码以更改密码</value>
+  </data>
+  <data name="For your security, we'll email you a confirmation code before changing anything." xml:space="preserve">
+    <value>为了您的账户安全，我们会在更改前发送确认码到您的邮箱。</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>更改密码</value>
+  </data>
+  <data name="At least 8 characters" xml:space="preserve">
+    <value>至少8个字符</value>
+  </data>
+  <data name="At least 1 capital letter" xml:space="preserve">
+    <value>至少1个大写字母</value>
+  </data>
+  <data name="At least 1 special character" xml:space="preserve">
+    <value>至少1个特殊字符</value>
+  </data>
+  <data name="Facility Showcase" xml:space="preserve">
+    <value>设施展示</value>
+  </data>
+  <data name="Click a facility to jump to it." xml:space="preserve">
+    <value>点击设施以跳转查看。</value>
+  </data>
+  <data name="Nothing coming up." xml:space="preserve">
+    <value>暂无即将到来的安排。</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="Your monthly membership fee" xml:space="preserve">
+    <value>您的月度会员费</value>
+  </data>
+  <data name="is due - pay to unlock bookings." xml:space="preserve">
+    <value>需缴纳 - 缴费后即可预订。</value>
+  </data>
+  <data name="Book a Facility" xml:space="preserve">
+    <value>预订设施</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>待批准</value>
+  </data>
+  <data name="Nothing coming up -" xml:space="preserve">
+    <value>暂无安排 -</value>
+  </data>
+  <data name="browse facilities" xml:space="preserve">
+    <value>浏览设施</value>
+  </data>
+  <data name="to make a booking." xml:space="preserve">
+    <value>以进行预订。</value>
+  </data>
+  <data name="next 3 days" xml:space="preserve">
+    <value>未来3天</value>
+  </data>
+  <data name="Add Facility" xml:space="preserve">
+    <value>添加设施</value>
+  </data>
+  <data name="Showcase" xml:space="preserve">
+    <value>展示</value>
+  </data>
+  <data name="Auto-plays through every facility - click one to open it." xml:space="preserve">
+    <value>自动播放所有设施——点击任意一项即可打开。</value>
+  </data>
+  <data name="Photo (optional)" xml:space="preserve">
+    <value>照片（可选）</value>
+  </data>
+  <data name="No photo? A generated card in the facility's category colour is shown instead." xml:space="preserve">
+    <value>没有照片？将显示按设施类别配色生成的卡片。</value>
+  </data>
+  <data name="Edit Facility" xml:space="preserve">
+    <value>编辑设施</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="Upload a new photo to replace the current one (or the generated card, if there isn't one yet)." xml:space="preserve">
+    <value>上传新照片以替换当前照片（如果还没有照片，则替换生成的卡片）。</value>
+  </data>
+  <data name="Under Maintenance" xml:space="preserve">
+    <value>维护中</value>
+  </data>
+  <data name="Out of Service" xml:space="preserve">
+    <value>停止服务</value>
+  </data>
+  <data name="Delete Facility" xml:space="preserve">
+    <value>删除设施</value>
+  </data>
+  <data name="Are you sure you want to delete" xml:space="preserve">
+    <value>您确定要删除</value>
+  </data>
+  <data name="This will also delete all its bookings, maintenance logs, and usage logs." xml:space="preserve">
+    <value>这也会删除其所有预订、维护记录和使用记录。</value>
+  </data>
+  <data name="Yes, delete" xml:space="preserve">
+    <value>是的，删除</value>
+  </data>
+  <data name="Quick condition update" xml:space="preserve">
+    <value>快速状况更新</value>
+  </data>
+  <data name="Marking a facility Under Maintenance / Out of Service immediately blocks new bookings against it." xml:space="preserve">
+    <value>将设施标记为维护中/停止服务将立即阻止对其的新预订。</value>
+  </data>
+  <data name="Add Member" xml:space="preserve">
+    <value>添加会员</value>
+  </data>
+  <data name="Scan ID / Registration Form" xml:space="preserve">
+    <value>扫描身份证/注册表</value>
+  </data>
+  <data name="Line up the document inside the frame, then click Capture. Detected fields fill in automatically below." xml:space="preserve">
+    <value>将文件对准取景框，然后点击拍摄。检测到的字段将自动填入下方。</value>
+  </data>
+  <data name="Start Camera" xml:space="preserve">
+    <value>启动摄像头</value>
+  </data>
+  <data name="Capture" xml:space="preserve">
+    <value>拍摄</value>
+  </data>
+  <data name="Scan Again" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="Auto-assigned - change it only if you know what you're doing." xml:space="preserve">
+    <value>自动分配 - 除非您清楚自己在做什么，否则请勿更改。</value>
+  </data>
+  <data name="Their login name - separate from the Membership ID." xml:space="preserve">
+    <value>他们的登录名 - 与会员编号是分开的。</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Digits only, no spaces or symbols." xml:space="preserve">
+    <value>仅限数字，不含空格或符号。</value>
+  </data>
+  <data name="Email them a code to activate their own portal login (recommended - the admin never sees their password)" xml:space="preserve">
+    <value>向其发送激活码以启用自己的门户登录（推荐 - 管理员不会看到其密码）</value>
+  </data>
+  <data name="Staff" xml:space="preserve">
+    <value>员工</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="Edit Member" xml:space="preserve">
+    <value>编辑会员</value>
+  </data>
+  <data name="Email verified" xml:space="preserve">
+    <value>邮箱已验证</value>
+  </data>
+  <data name="Portal login" xml:space="preserve">
+    <value>门户登录</value>
+  </data>
+  <data name="Password set" xml:space="preserve">
+    <value>已设置密码</value>
+  </data>
+  <data name="Not yet set" xml:space="preserve">
+    <value>尚未设置</value>
+  </data>
+  <data name="Send activation email" xml:space="preserve">
+    <value>发送激活邮件</value>
+  </data>
+  <data name="Send password reset email" xml:space="preserve">
+    <value>发送密码重置邮件</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>条码</value>
+  </data>
+  <data name="Same barcode number as printed on the physical membership card." xml:space="preserve">
+    <value>与实体会员卡上打印的条码号相同。</value>
+  </data>
+  <data name="Membership Billing" xml:space="preserve">
+    <value>会员账单</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>逾期</value>
+  </data>
+  <data name="No payments recorded yet." xml:space="preserve">
+    <value>尚无付款记录。</value>
+  </data>
+  <data name="Delete User" xml:space="preserve">
+    <value>删除用户</value>
+  </data>
+  <data name="This will also delete all their bookings." xml:space="preserve">
+    <value>这也会删除其所有预订。</value>
+  </data>
+  <data name="New Booking" xml:space="preserve">
+    <value>新建预订</value>
+  </data>
+  <data name="Requester" xml:space="preserve">
+    <value>申请人</value>
+  </data>
+  <data name="Booking" xml:space="preserve">
+    <value>预订</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="Reschedule" xml:space="preserve">
+    <value>重新安排</value>
+  </data>
+  <data name="Mark Completed" xml:space="preserve">
+    <value>标记为完成</value>
+  </data>
+  <data name="Save New Time" xml:space="preserve">
+    <value>保存新时间</value>
+  </data>
+  <data name="Search facility, requester, purpose..." xml:space="preserve">
+    <value>搜索设施、申请人、用途…</value>
+  </data>
+  <data name="Maintenance Logs" xml:space="preserve">
+    <value>维护记录</value>
+  </data>
+  <data name="Report Issue" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="All Facilities" xml:space="preserve">
+    <value>所有设施</value>
+  </data>
+  <data name="Reported By" xml:space="preserve">
+    <value>报告人</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>处理中</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>解决</value>
+  </data>
+  <data name="Report Maintenance Issue" xml:space="preserve">
+    <value>报告维护问题</value>
+  </data>
+  <data name="Submitting this will automatically flag the facility as" xml:space="preserve">
+    <value>提交后将自动把该设施标记为</value>
+  </data>
+  <data name="blocking new bookings until resolved." xml:space="preserve">
+    <value>在问题解决前将阻止新预订。</value>
+  </data>
+  <data name="Facility Usage" xml:space="preserve">
+    <value>设施使用</value>
+  </data>
+  <data name="Check In" xml:space="preserve">
+    <value>签到</value>
+  </data>
+  <data name="Check Out" xml:space="preserve">
+    <value>签退</value>
+  </data>
+  <data name="Check-in" xml:space="preserve">
+    <value>签到</value>
+  </data>
+  <data name="Check-out" xml:space="preserve">
+    <value>签退</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Notes (optional)" xml:space="preserve">
+    <value>备注（可选）</value>
+  </data>
+  <data name="Search name, membership ID, username, email..." xml:space="preserve">
+    <value>搜索姓名、会员编号、用户名、邮箱…</value>
+  </data>
+  <data name="Book courts, studios and wellness facilities" xml:space="preserve">
+    <value>预订球场、工作室和健康设施</value>
+  </data>
+  <data name="Manage facilities, bookings and members" xml:space="preserve">
+    <value>管理设施、预订和会员</value>
+  </data>
+  <data name="is due - you can browse, but you'll need to pay before booking." xml:space="preserve">
+    <value>需缴纳 - 您可以浏览，但预订前需先缴费。</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="Pay to Book" xml:space="preserve">
+    <value>付费预订</value>
+  </data>
+  <data name="Book Now" xml:space="preserve">
+    <value>立即预订</value>
+  </data>
+  <data name="You haven't made any bookings yet." xml:space="preserve">
+    <value>您还没有任何预订。</value>
+  </data>
+  <data name="Browse facilities" xml:space="preserve">
+    <value>浏览设施</value>
+  </data>
+  <data name="to get started." xml:space="preserve">
+    <value>开始使用。</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>预订</value>
+  </data>
+  <data name="Submit Request" xml:space="preserve">
+    <value>提交申请</value>
+  </data>
+  <data name="My Profile" xml:space="preserve">
+    <value>我的资料</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="To change these details, contact the Facilities Office." xml:space="preserve">
+    <value>如需更改这些信息，请联系设施管理处。</value>
+  </data>
+  <data name="Address &amp; Phone" xml:space="preserve">
+    <value>地址与电话</value>
+  </data>
+  <data name="You can update these yourself any time." xml:space="preserve">
+    <value>您可以随时自行更新这些信息。</value>
+  </data>
+  <data name="Save Contact Info" xml:space="preserve">
+    <value>保存联系信息</value>
+  </data>
+  <data name="Profile Picture" xml:space="preserve">
+    <value>头像</value>
+  </data>
+  <data name="Use Webcam" xml:space="preserve">
+    <value>使用摄像头</value>
+  </data>
+  <data name="Capture &amp; Save" xml:space="preserve">
+    <value>拍摄并保存</value>
+  </data>
+  <data name="Or Upload a Photo" xml:space="preserve">
+    <value>或上传照片</value>
+  </data>
+  <data name="Paid through" xml:space="preserve">
+    <value>已缴费至</value>
+  </data>
+  <data name="Pay" xml:space="preserve">
+    <value>支付</value>
+  </data>
+  <data name="to book courts, studios, and wellness facilities." xml:space="preserve">
+    <value>以预订球场、工作室和健康设施。</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>方式</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="View Receipt" xml:space="preserve">
+    <value>查看收据</value>
+  </data>
+  <data name="Card Holder" xml:space="preserve">
+    <value>持卡人</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>到期</value>
+  </data>
+  <data name="Name on Card" xml:space="preserve">
+    <value>卡上姓名</value>
+  </data>
+  <data name="Card Number" xml:space="preserve">
+    <value>卡号</value>
+  </data>
+  <data name="Expiry (MM/YY)" xml:space="preserve">
+    <value>有效期（月/年）</value>
+  </data>
+  <data name="CVV" xml:space="preserve">
+    <value>CVV</value>
+  </data>
+  <data name="Monthly membership fee:" xml:space="preserve">
+    <value>月度会员费：</value>
+  </data>
+  <data name="This is a simulated payment for demonstration purposes - no real card network is charged. We validate the card number, expiry, and CVV the same way a real checkout would, and only ever store the last 4 digits." xml:space="preserve">
+    <value>这是用于演示目的的模拟付款 - 不会向任何真实卡组织收费。我们会像真实结账一样验证卡号、有效期和CVV，且只保存卡号的后4位。</value>
+  </data>
+  <data name="Scan this code with your phone's camera or e-wallet app to confirm payment." xml:space="preserve">
+    <value>用手机摄像头或电子钱包应用扫描此码以确认付款。</value>
+  </data>
+  <data name="Or open this link directly:" xml:space="preserve">
+    <value>或直接打开此链接：</value>
+  </data>
+  <data name="No payment was received within 5 minutes. This QR code has expired." xml:space="preserve">
+    <value>5分钟内未收到付款。此二维码已过期。</value>
+  </data>
+  <data name="Generate a New QR Code" xml:space="preserve">
+    <value>生成新的二维码</value>
+  </data>
+  <data name="Payment confirmed! Redirecting..." xml:space="preserve">
+    <value>付款已确认！正在跳转…</value>
+  </data>
+  <data name="Already Paid" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+  <data name="This payment was already confirmed. You're all set!" xml:space="preserve">
+    <value>此付款已确认。一切就绪！</value>
+  </data>
+  <data name="QR Code Expired" xml:space="preserve">
+    <value>二维码已过期</value>
+  </data>
+  <data name="This code expired after" xml:space="preserve">
+    <value>此码已在</value>
+  </data>
+  <data name="minutes with no payment. Please go back to the Sport Facility Hub app on your other device and generate a new QR code." xml:space="preserve">
+    <value>分钟内未收到付款后过期。请返回您另一设备上的Sport Facility Hub应用并生成新的二维码。</value>
+  </data>
+  <data name="Monthly Membership Payment" xml:space="preserve">
+    <value>月度会员付款</value>
+  </data>
+  <data name="For" xml:space="preserve">
+    <value>为</value>
+  </data>
+  <data name="This is a simulated e-wallet payment for demonstration purposes." xml:space="preserve">
+    <value>这是用于演示目的的模拟电子钱包付款。</value>
+  </data>
+  <data name="You can close this page and return to the Sport Facility Hub tab on your other device." xml:space="preserve">
+    <value>您可以关闭此页面，返回您另一设备上的Sport Facility Hub标签页。</value>
+  </data>
+  <data name="PAID" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+  <data name="Receipt No." xml:space="preserve">
+    <value>收据编号</value>
+  </data>
+  <data name="Monthly Membership Fee" xml:space="preserve">
+    <value>月度会员费</value>
+  </data>
+  <data name="Billing Period" xml:space="preserve">
+    <value>账单周期</value>
+  </data>
+  <data name="Payment Method" xml:space="preserve">
+    <value>付款方式</value>
+  </data>
+  <data name="card ending" xml:space="preserve">
+    <value>卡号尾号</value>
+  </data>
+  <data name="QR / e-wallet" xml:space="preserve">
+    <value>扫码/电子钱包</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>总计</value>
+  </data>
+  <data name="Thank you for your payment." xml:space="preserve">
+    <value>感谢您的付款。</value>
+  </data>
+  <data name="This receipt was generated automatically by Sport Facility Hub." xml:space="preserve">
+    <value>此收据由Sport Facility Hub自动生成。</value>
+  </data>
+  <data name="Back to Member" xml:space="preserve">
+    <value>返回会员</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>出错了</value>
+  </data>
+  <data name="An unexpected error occurred. Please try again, or contact support if it persists." xml:space="preserve">
+    <value>发生意外错误。请重试，如果问题持续请联系支持团队。</value>
+  </data>
+  <data name="Back to dashboard" xml:space="preserve">
+    <value>返回仪表板</value>
+  </data>
+  <data name="About Sport Facility Hub" xml:space="preserve">
+    <value>关于 Sport Facility Hub</value>
+  </data>
+  <data name="Book smarter. Train better." xml:space="preserve">
+    <value>更智能地预订，更好地训练。</value>
+  </data>
+  <data name="Sport Facility Hub is a members-only booking platform for our courts, group-fitness studios, and wellness facilities. Whether you're booking a basketball court for a quick game, reserving a spot in the next spin class, or unwinding in the sauna after a workout, our goal is to make booking a facility take seconds, not phone calls." xml:space="preserve">
+    <value>Sport Facility Hub 是我们球场、团体健身工作室和健康设施的会员专属预订平台。无论您是要预订篮球场进行一场快速比赛，预约下一堂动感单车课，还是想在运动后在桑拿房放松，我们的目标都是让预订设施只需几秒钟，而不是打电话。</value>
+  </data>
+  <data name="What we offer" xml:space="preserve">
+    <value>我们提供的服务</value>
+  </data>
+  <data name="Courts - basketball, badminton, tennis, and squash" xml:space="preserve">
+    <value>球场 - 篮球、羽毛球、网球和壁球</value>
+  </data>
+  <data name="Studios - yoga, spin, and boxing classes" xml:space="preserve">
+    <value>工作室 - 瑜伽、动感单车和拳击课程</value>
+  </data>
+  <data name="Wellness - a lap pool, sauna, and steam room" xml:space="preserve">
+    <value>健康设施 - 泳池、桑拿房和蒸汽房</value>
+  </data>
+  <data name="Membership" xml:space="preserve">
+    <value>会员资格</value>
+  </data>
+  <data name="Every member gets a unique Membership ID and a barcode for quick check-in at the front desk. Sign up online in a couple of minutes - we'll email you a confirmation code to verify your account before your first booking." xml:space="preserve">
+    <value>每位会员都会获得唯一的会员编号和条码，方便在前台快速签到。在线注册只需几分钟——我们会在您首次预订前通过邮件发送确认码以验证您的账户。</value>
+  </data>
+  <data name="Questions? Reach us through the social links in the footer, or visit us in person." xml:space="preserve">
+    <value>有疑问？请通过页脚的社交链接联系我们，或亲自到访。</value>
+  </data>
+  <data name="Last updated:" xml:space="preserve">
+    <value>最后更新：</value>
+  </data>
+  <data name="Access to bookable facilities requires an active, verified membership account. Membership IDs are non-transferable and tied to the individual who registered them." xml:space="preserve">
+    <value>使用可预订设施需要一个有效且已验证的会员账户。会员编号不可转让，仅与注册该账户的个人绑定。</value>
+  </data>
+  <data name="Bookings are subject to facility availability and staff approval. Members are expected to arrive on time and vacate the facility promptly at the end of their booked slot. Repeated no-shows may result in booking privileges being reviewed." xml:space="preserve">
+    <value>预订须视设施可用性和员工批准而定。会员应准时到达，并在预订时段结束时及时离开设施。多次爽约可能导致预订权限被重新审查。</value>
+  </data>
+  <data name="Cancellations &amp; Rescheduling" xml:space="preserve">
+    <value>取消与改期</value>
+  </data>
+  <data name="Bookings may be cancelled or rescheduled up until 3 hours before the scheduled start time. Requests made after that window, or for bookings that have already started, cannot be modified through the portal - please speak to a staff member directly." xml:space="preserve">
+    <value>预订可在预定开始时间前3小时内取消或改期。超过此时限或已开始的预订无法通过门户修改——请直接联系工作人员。</value>
+  </data>
+  <data name="Facility Conduct" xml:space="preserve">
+    <value>设施使用规范</value>
+  </data>
+  <data name="Members are expected to treat facilities, equipment, and staff with respect. Damage caused through misuse may be charged to the responsible member's account." xml:space="preserve">
+    <value>会员应尊重设施、设备和工作人员。因不当使用造成的损坏可能会计入责任会员的账户。</value>
+  </data>
+  <data name="Account Security" xml:space="preserve">
+    <value>账户安全</value>
+  </data>
+  <data name="Members are responsible for keeping their login credentials confidential. Password changes require confirming a one-time code sent to the email on file." xml:space="preserve">
+    <value>会员有责任对其登录凭证保密。更改密码需要确认发送到注册邮箱的一次性验证码。</value>
+  </data>
+  <data name="This is placeholder text for demonstration purposes and does not constitute a binding legal agreement." xml:space="preserve">
+    <value>此文本仅为演示用途的占位文本，不构成具有约束力的法律协议。</value>
+  </data>
+  <data name="Email / SMTP Test" xml:space="preserve">
+    <value>邮件/SMTP测试</value>
+  </data>
+  <data name="Current Smtp Settings" xml:space="preserve">
+    <value>当前SMTP设置</value>
+  </data>
+  <data name="Send a Test Email" xml:space="preserve">
+    <value>发送测试邮件</value>
+  </data>
+  <data name="Send to" xml:space="preserve">
+    <value>发送至</value>
+  </data>
+  <data name="Send Test Email" xml:space="preserve">
+    <value>发送测试邮件</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
+    <value>拒绝访问</value>
+  </data>
+  <data name="Book courts, studios, and wellness facilities in a few clicks." xml:space="preserve">
+    <value>只需点击几下即可预订球场、工作室和健康设施。</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>卡</value>
+  </data>
+  <data name="Expiry" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>会员</value>
+  </data>
+  <data name="You don't have permission to view this page." xml:space="preserve">
+    <value>您没有权限查看此页面。</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>反馈</value>
+  </data>
+  <data name="Send Feedback" xml:space="preserve">
+    <value>发送反馈</value>
+  </data>
+  <data name="Your Feedback" xml:space="preserve">
+    <value>您的反馈</value>
+  </data>
+  <data name="Tell us what you think..." xml:space="preserve">
+    <value>告诉我们您的想法…</value>
+  </data>
+  <data name="words" xml:space="preserve">
+    <value>字</value>
+  </data>
+  <data name="Attach Photos (optional, up to 5)" xml:space="preserve">
+    <value>附加照片（可选，最多5张）</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>报告</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="A short summary" xml:space="preserve">
+    <value>简短摘要</value>
+  </data>
+</root>

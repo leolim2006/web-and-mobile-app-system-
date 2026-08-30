@@ -4,7 +4,7 @@
     bool hasActive = ViewBag.HasActiveMembership;
     decimal fee = ViewBag.MonthlyFee;
 }
-<h2 class="mb-3">Billing</h2>
+<h2 class="mb-3">@Localizer["Billing"]</h2>
 
 <div class="card p-4 mb-4">
     @if (hasActive)
@@ -13,8 +13,8 @@
         <div class="d-flex align-items-center gap-3">
             <div class="billing-status-badge status-active">✅</div>
             <div>
-                <div class="fw-bold fs-5">Membership Active</div>
-                <div class="text-muted">Paid through @latest.PeriodEnd.ToString("dd MMM yyyy")</div>
+                <div class="fw-bold fs-5">@Localizer["Membership Active"]</div>
+                <div class="text-muted">@Localizer["Paid through"] @latest.PeriodEnd.ToString("dd MMM yyyy")</div>
             </div>
         </div>
     }
@@ -23,27 +23,27 @@
         <div class="d-flex align-items-center gap-3 flex-wrap">
             <div class="billing-status-badge status-due">⚠️</div>
             <div class="flex-grow-1">
-                <div class="fw-bold fs-5">Membership Fee Due</div>
-                <div class="text-muted">Pay RM@(fee.ToString("0.00")) to book courts, studios, and wellness facilities.</div>
+                <div class="fw-bold fs-5">@Localizer["Membership Fee Due"]</div>
+                <div class="text-muted">@Localizer["Pay"] RM@(fee.ToString("0.00")) @Localizer["to book courts, studios, and wellness facilities."]</div>
             </div>
             <div class="d-flex gap-2">
-                <a class="btn btn-primary" asp-action="PayCard">💳 Pay by Card</a>
-                <a class="btn btn-outline-primary" asp-action="PayQr">📱 Pay by QR</a>
+                <a class="btn btn-primary" asp-action="PayCard">💳 @Localizer["Pay by Card"]</a>
+                <a class="btn btn-outline-primary" asp-action="PayQr">📱 @Localizer["Pay by QR"]</a>
             </div>
         </div>
     }
 </div>
 
-<h5>Payment History</h5>
+<h5>@Localizer["Payment History"]</h5>
 @if (!Model.Any())
 {
-    <partial name="_EmptyState" model="@("💳", "No payments yet", "Pay your first month to unlock bookings.")" />
+    <partial name="_EmptyState" model="@("💳", (string)Localizer["No payments yet"], (string)Localizer["Pay your first month to unlock bookings."])" />
 }
 else
 {
     <div class="table-responsive">
     <table class="table table-hover align-middle">
-        <thead><tr><th>Date</th><th>Method</th><th>Period</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>@Localizer["Date"]</th><th>@Localizer["Method"]</th><th>@Localizer["Period"]</th><th>@Localizer["Amount"]</th><th>@Localizer["Status"]</th><th></th></tr></thead>
         <tbody>
         @foreach (var p in Model)
         {
@@ -65,7 +65,7 @@ else
                 <td class="text-end">
                     @if (p.Status == "Paid")
                     {
-                        <a class="btn btn-sm btn-outline-primary" asp-action="Receipt" asp-route-id="@p.Id">View Receipt</a>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Receipt" asp-route-id="@p.Id">@Localizer["View Receipt"]</a>
                     }
                 </td>
             </tr>

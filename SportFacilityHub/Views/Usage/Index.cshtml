@@ -3,10 +3,10 @@
     ViewData["Title"] = "Check-in / Check-out";
     var facilities = (List<Facility>)ViewBag.Facilities;
 }
-<h2>Facility Usage - Check-in / Check-out</h2>
+<h2>@Localizer["Facility Usage"] - @Localizer["Check-in / Out"]</h2>
 
 <div class="card p-3 mb-3">
-    <h5>Check In</h5>
+    <h5>@Localizer["Check In"]</h5>
     <form asp-action="CheckIn" method="post" class="row g-2">
         <div class="col-auto">
             <select name="facilityId" class="form-select" required>
@@ -17,16 +17,16 @@
             </select>
         </div>
         <div class="col-auto">
-            <input name="notes" class="form-control" placeholder="Notes (optional)" />
+            <input name="notes" class="form-control" placeholder="@Localizer["Notes (optional)"]" />
         </div>
-        <div class="col-auto"><button class="btn btn-primary">Check In</button></div>
+        <div class="col-auto"><button class="btn btn-primary">@Localizer["Check In"]</button></div>
     </form>
 </div>
 
 <form method="get" class="row g-2 mb-3">
     <div class="col-auto">
         <select name="facilityId" class="form-select" onchange="this.form.submit()">
-            <option value="">All Facilities</option>
+            <option value="">@Localizer["All Facilities"]</option>
             @foreach (var f in facilities)
             {
                 <option value="@f.Id" selected="@(ViewBag.FacilityId == f.Id)">@f.Name</option>
@@ -37,7 +37,7 @@
 
 <div class="table-responsive">
 <table class="table table-hover align-middle">
-    <thead><tr><th>Facility</th><th>Check-in</th><th>Check-out</th><th>Notes</th><th></th></tr></thead>
+    <thead><tr><th>@Localizer["Facilities"]</th><th>@Localizer["Check-in"]</th><th>@Localizer["Check-out"]</th><th>@Localizer["Notes"]</th><th></th></tr></thead>
     <tbody>
     @foreach (var u in Model)
     {
@@ -51,7 +51,7 @@
                 {
                     <form asp-action="CheckOut" method="post" class="d-inline">
                         <input type="hidden" name="usageLogId" value="@u.Id" />
-                        <button class="btn btn-sm btn-outline-secondary">Check Out</button>
+                        <button class="btn btn-sm btn-outline-secondary">@Localizer["Check Out"]</button>
                     </form>
                 }
             </td>

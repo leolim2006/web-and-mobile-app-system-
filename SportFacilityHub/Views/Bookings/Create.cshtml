@@ -4,13 +4,13 @@
     var facilities = (List<Facility>)ViewBag.Facilities;
     var users = (List<AppUser>)ViewBag.Users;
 }
-<h2>New Booking</h2>
+<h2>@Localizer["New Booking"]</h2>
 <div class="card p-4">
     <form asp-action="Create" method="post" id="createBookingForm">
         <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
         <div class="row">
             <div class="col-md-6 mb-3">
-                <label asp-for="FacilityId" class="form-label"></label>
+                <label asp-for="FacilityId" class="form-label">@Localizer["Facilities"]</label>
                 <select asp-for="FacilityId" id="facilitySelect" class="form-select">
                     @foreach (var f in facilities)
                     {
@@ -20,7 +20,7 @@
                 <span asp-validation-for="FacilityId" class="text-danger"></span>
             </div>
             <div class="col-md-6 mb-3">
-                <label asp-for="UserId" class="form-label"></label>
+                <label asp-for="UserId" class="form-label">@Localizer["Requester"]</label>
                 <select asp-for="UserId" class="form-select">
                     @foreach (var u in users)
                     {
@@ -36,12 +36,12 @@
         <div id="pickerContainer" class="mb-3"></div>
 
         <div class="mb-3" style="max-width:500px;">
-            <label asp-for="Purpose" class="form-label"></label>
+            <label asp-for="Purpose" class="form-label">@Localizer["Purpose"]</label>
             <input asp-for="Purpose" class="form-control" />
             <span asp-validation-for="Purpose" class="text-danger"></span>
         </div>
-        <button type="submit" class="btn btn-primary" id="submitBookingBtn" disabled>Create Booking</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn" disabled>@Localizer["New Booking"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">@Localizer["Cancel"]</a>
     </form>
 </div>
 @section Scripts {

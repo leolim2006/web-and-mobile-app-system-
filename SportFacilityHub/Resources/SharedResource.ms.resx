@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Papan Pemuka</value>
+  </data>
+  <data name="Facilities" xml:space="preserve">
+    <value>Kemudahan</value>
+  </data>
+  <data name="Bookings" xml:space="preserve">
+    <value>Tempahan</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Ahli</value>
+  </data>
+  <data name="Maintenance" xml:space="preserve">
+    <value>Penyelenggaraan</value>
+  </data>
+  <data name="Check-in / Out" xml:space="preserve">
+    <value>Daftar Masuk / Keluar</value>
+  </data>
+  <data name="Billing" xml:space="preserve">
+    <value>Bil</value>
+  </data>
+  <data name="Browse Facilities" xml:space="preserve">
+    <value>Lihat Kemudahan</value>
+  </data>
+  <data name="My Bookings" xml:space="preserve">
+    <value>Tempahan Saya</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>Log keluar</value>
+  </data>
+  <data name="Email Test" xml:space="preserve">
+    <value>Ujian E-mel</value>
+  </data>
+  <data name="Sport Facility Hub" xml:space="preserve">
+    <value>Sport Facility Hub</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>Simpan Perubahan</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Sunting</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Lihat</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Cipta</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Sahkan</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Hantar</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Kemas Kini</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Tambah</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ya</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Tidak</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Back to Billing" xml:space="preserve">
+    <value>Kembali ke Bil</value>
+  </data>
+  <data name="Back to list" xml:space="preserve">
+    <value>Kembali ke senarai</value>
+  </data>
+  <data name="Print Receipt" xml:space="preserve">
+    <value>Cetak Resit</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mel</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nama Pengguna</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Kata Laluan</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>Sahkan Kata Laluan</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>Kata Laluan Baharu</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Peranan</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarikh</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Masa</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>Nombor Telefon</value>
+  </data>
+  <data name="Country Code" xml:space="preserve">
+    <value>Kod Negara</value>
+  </data>
+  <data name="Home Address" xml:space="preserve">
+    <value>Alamat Rumah</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Alamat</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>Kapasiti</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Lokasi</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>Keadaan</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Penerangan</value>
+  </data>
+  <data name="Purpose" xml:space="preserve">
+    <value>Tujuan</value>
+  </data>
+  <data name="Membership ID" xml:space="preserve">
+    <value>ID Keahlian</value>
+  </data>
+  <data name="Membership Expiry" xml:space="preserve">
+    <value>Tamat Tempoh Keahlian</value>
+  </data>
+  <data name="Barcode Number" xml:space="preserve">
+    <value>Nombor Barkod</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Menunggu</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Diluluskan</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Dibatalkan</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Telah Dibayar</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>Baik</value>
+  </data>
+  <data name="Fair" xml:space="preserve">
+    <value>Sederhana</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Tersedia</value>
+  </data>
+  <data name="Court" xml:space="preserve">
+    <value>Gelanggang</value>
+  </data>
+  <data name="Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Wellness" xml:space="preserve">
+    <value>Kesihatan</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="Staff / Admin sign in" xml:space="preserve">
+    <value>Log Masuk Staf / Admin</value>
+  </data>
+  <data name="Member sign in" xml:space="preserve">
+    <value>Log Masuk Ahli</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Log Masuk</value>
+  </data>
+  <data name="Staff / Admin" xml:space="preserve">
+    <value>Staf / Admin</value>
+  </data>
+  <data name="I'm a Member" xml:space="preserve">
+    <value>Saya Seorang Ahli</value>
+  </data>
+  <data name="Welcome! How would you like to continue?" xml:space="preserve">
+    <value>Selamat Datang! Bagaimana anda ingin meneruskan?</value>
+  </data>
+  <data name="Create a membership account" xml:space="preserve">
+    <value>Cipta Akaun Keahlian</value>
+  </data>
+  <data name="Create Account" xml:space="preserve">
+    <value>Cipta Akaun</value>
+  </data>
+  <data name="Create your membership account" xml:space="preserve">
+    <value>Cipta akaun keahlian anda</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>Lupa kata laluan?</value>
+  </data>
+  <data name="Reset your password" xml:space="preserve">
+    <value>Set semula kata laluan anda</value>
+  </data>
+  <data name="Reset Password &amp; Sign In" xml:space="preserve">
+    <value>Set Semula Kata Laluan &amp; Log Masuk</value>
+  </data>
+  <data name="Confirm your email" xml:space="preserve">
+    <value>Sahkan e-mel anda</value>
+  </data>
+  <data name="Confirm &amp; Sign In" xml:space="preserve">
+    <value>Sahkan &amp; Log Masuk</value>
+  </data>
+  <data name="Already have an account? Sign in" xml:space="preserve">
+    <value>Sudah ada akaun? Log masuk</value>
+  </data>
+  <data name="New here?" xml:space="preserve">
+    <value>Baharu di sini?</value>
+  </data>
+  <data name="This is what you'll sign in with - separate from your membership ID." xml:space="preserve">
+    <value>Ini yang akan anda gunakan untuk log masuk - berasingan daripada ID keahlian anda.</value>
+  </data>
+  <data name="Choose a password" xml:space="preserve">
+    <value>Pilih kata laluan</value>
+  </data>
+  <data name="Confirmation Code" xml:space="preserve">
+    <value>Kod Pengesahan</value>
+  </data>
+  <data name="Reset Code" xml:space="preserve">
+    <value>Kod Set Semula</value>
+  </data>
+  <data name="Didn't get a code? Resend it" xml:space="preserve">
+    <value>Tidak menerima kod? Hantar semula</value>
+  </data>
+  <data name="Waiting for confirmation" xml:space="preserve">
+    <value>Menunggu pengesahan</value>
+  </data>
+  <data name="Quick Links" xml:space="preserve">
+    <value>Pautan Pantas</value>
+  </data>
+  <data name="About Us" xml:space="preserve">
+    <value>Tentang Kami</value>
+  </data>
+  <data name="Terms &amp; Conditions" xml:space="preserve">
+    <value>Terma &amp; Syarat</value>
+  </data>
+  <data name="Follow Us" xml:space="preserve">
+    <value>Ikuti Kami</value>
+  </data>
+  <data name="Visit Us" xml:space="preserve">
+    <value>Lawati Kami</value>
+  </data>
+  <data name="Facility Utilisation" xml:space="preserve">
+    <value>Penggunaan Kemudahan</value>
+  </data>
+  <data name="Registered Users" xml:space="preserve">
+    <value>Pengguna Berdaftar</value>
+  </data>
+  <data name="Pending Bookings" xml:space="preserve">
+    <value>Tempahan Menunggu</value>
+  </data>
+  <data name="Approved Bookings" xml:space="preserve">
+    <value>Tempahan Diluluskan</value>
+  </data>
+  <data name="Upcoming Approved Bookings" xml:space="preserve">
+    <value>Tempahan Akan Datang</value>
+  </data>
+  <data name="Membership Active" xml:space="preserve">
+    <value>Keahlian Aktif</value>
+  </data>
+  <data name="Membership Fee Due" xml:space="preserve">
+    <value>Yuran Keahlian Tertunggak</value>
+  </data>
+  <data name="Pay by Card" xml:space="preserve">
+    <value>Bayar dengan Kad</value>
+  </data>
+  <data name="Pay by QR" xml:space="preserve">
+    <value>Bayar dengan QR</value>
+  </data>
+  <data name="Pay Now" xml:space="preserve">
+    <value>Bayar Sekarang</value>
+  </data>
+  <data name="Payment History" xml:space="preserve">
+    <value>Sejarah Pembayaran</value>
+  </data>
+  <data name="Payment Receipt" xml:space="preserve">
+    <value>Resit Pembayaran</value>
+  </data>
+  <data name="Total Paid" xml:space="preserve">
+    <value>Jumlah Dibayar</value>
+  </data>
+  <data name="New here? Create a membership account" xml:space="preserve">
+    <value>Baharu di sini? Cipta akaun keahlian</value>
+  </data>
+  <data name="Username or Email" xml:space="preserve">
+    <value>Nama Pengguna atau E-mel</value>
+  </data>
+  <data name="Send reset code" xml:space="preserve">
+    <value>Hantar kod set semula</value>
+  </data>
+  <data name="Back to sign in" xml:space="preserve">
+    <value>Kembali ke log masuk</value>
+  </data>
+  <data name="Email delivery isn't configured (dev fallback) - your code is:" xml:space="preserve">
+    <value>Penghantaran e-mel belum dikonfigurasi (fallback pembangunan) - kod anda ialah:</value>
+  </data>
+  <data name="Enter the code we emailed you to activate your account, or just click the button in that email." xml:space="preserve">
+    <value>Masukkan kod yang kami e-mel kepada anda untuk mengaktifkan akaun, atau klik butang dalam e-mel tersebut.</value>
+  </data>
+  <data name="Choose a password to activate your account." xml:space="preserve">
+    <value>Pilih kata laluan untuk mengaktifkan akaun anda.</value>
+  </data>
+  <data name="That link has expired or was already used. Enter the code manually, or request a new one below." xml:space="preserve">
+    <value>Pautan itu telah tamat tempoh atau telah digunakan. Masukkan kod secara manual, atau minta yang baharu di bawah.</value>
+  </data>
+  <data name="Or just click the confirmation link in your email - this page will continue on its own once you do." xml:space="preserve">
+    <value>Atau klik sahaja pautan pengesahan dalam e-mel anda - halaman ini akan meneruskan dengan sendirinya.</value>
+  </data>
+  <data name="Confirmed! Taking you in..." xml:space="preserve">
+    <value>Disahkan! Sedang log masuk anda...</value>
+  </data>
+  <data name="Enter the new password you'd like, along with the code we emailed you (or just click the button in that email and it'll be filled in already)." xml:space="preserve">
+    <value>Masukkan kata laluan baharu yang anda mahu, berserta kod yang kami e-mel kepada anda (atau klik sahaja butang dalam e-mel itu dan ia akan diisi secara automatik).</value>
+  </data>
+  <data name="We'll email a confirmation code here." xml:space="preserve">
+    <value>Kami akan e-mel kod pengesahan ke sini.</value>
+  </data>
+  <data name="Enter the code we emailed you, along with your new password." xml:space="preserve">
+    <value>Masukkan kod yang kami e-mel kepada anda, berserta kata laluan baharu anda.</value>
+  </data>
+  <data name="Confirm Password Change" xml:space="preserve">
+    <value>Sahkan Perubahan Kata Laluan</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>Kemas Kini Kata Laluan</value>
+  </data>
+  <data name="Send code to change password" xml:space="preserve">
+    <value>Hantar kod untuk tukar kata laluan</value>
+  </data>
+  <data name="For your security, we'll email you a confirmation code before changing anything." xml:space="preserve">
+    <value>Demi keselamatan anda, kami akan e-mel kod pengesahan sebelum membuat sebarang perubahan.</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>Tukar Kata Laluan</value>
+  </data>
+  <data name="At least 8 characters" xml:space="preserve">
+    <value>Sekurang-kurangnya 8 aksara</value>
+  </data>
+  <data name="At least 1 capital letter" xml:space="preserve">
+    <value>Sekurang-kurangnya 1 huruf besar</value>
+  </data>
+  <data name="At least 1 special character" xml:space="preserve">
+    <value>Sekurang-kurangnya 1 aksara khas</value>
+  </data>
+  <data name="Facility Showcase" xml:space="preserve">
+    <value>Paparan Kemudahan</value>
+  </data>
+  <data name="Click a facility to jump to it." xml:space="preserve">
+    <value>Klik kemudahan untuk pergi ke sana.</value>
+  </data>
+  <data name="Nothing coming up." xml:space="preserve">
+    <value>Tiada apa-apa akan datang.</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Selamat datang</value>
+  </data>
+  <data name="Your monthly membership fee" xml:space="preserve">
+    <value>Yuran keahlian bulanan anda</value>
+  </data>
+  <data name="is due - pay to unlock bookings." xml:space="preserve">
+    <value>perlu dibayar - bayar untuk membuka kunci tempahan.</value>
+  </data>
+  <data name="Book a Facility" xml:space="preserve">
+    <value>Tempah Kemudahan</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>Menunggu Kelulusan</value>
+  </data>
+  <data name="Nothing coming up -" xml:space="preserve">
+    <value>Tiada apa-apa akan datang -</value>
+  </data>
+  <data name="browse facilities" xml:space="preserve">
+    <value>lihat kemudahan</value>
+  </data>
+  <data name="to make a booking." xml:space="preserve">
+    <value>untuk membuat tempahan.</value>
+  </data>
+  <data name="next 3 days" xml:space="preserve">
+    <value>3 hari akan datang</value>
+  </data>
+  <data name="Add Facility" xml:space="preserve">
+    <value>Tambah Kemudahan</value>
+  </data>
+  <data name="Showcase" xml:space="preserve">
+    <value>Paparan</value>
+  </data>
+  <data name="Auto-plays through every facility - click one to open it." xml:space="preserve">
+    <value>Bermain automatik melalui setiap kemudahan - klik satu untuk membukanya.</value>
+  </data>
+  <data name="Photo (optional)" xml:space="preserve">
+    <value>Foto (pilihan)</value>
+  </data>
+  <data name="No photo? A generated card in the facility's category colour is shown instead." xml:space="preserve">
+    <value>Tiada foto? Kad yang dijana dalam warna kategori kemudahan akan dipaparkan.</value>
+  </data>
+  <data name="Edit Facility" xml:space="preserve">
+    <value>Sunting Kemudahan</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>Foto</value>
+  </data>
+  <data name="Upload a new photo to replace the current one (or the generated card, if there isn't one yet)." xml:space="preserve">
+    <value>Muat naik foto baharu untuk menggantikan yang sedia ada (atau kad yang dijana, jika belum ada).</value>
+  </data>
+  <data name="Under Maintenance" xml:space="preserve">
+    <value>Dalam Penyelenggaraan</value>
+  </data>
+  <data name="Out of Service" xml:space="preserve">
+    <value>Tidak Berfungsi</value>
+  </data>
+  <data name="Delete Facility" xml:space="preserve">
+    <value>Padam Kemudahan</value>
+  </data>
+  <data name="Are you sure you want to delete" xml:space="preserve">
+    <value>Adakah anda pasti mahu memadam</value>
+  </data>
+  <data name="This will also delete all its bookings, maintenance logs, and usage logs." xml:space="preserve">
+    <value>Ini juga akan memadam semua tempahan, log penyelenggaraan, dan log penggunaannya.</value>
+  </data>
+  <data name="Yes, delete" xml:space="preserve">
+    <value>Ya, padam</value>
+  </data>
+  <data name="Quick condition update" xml:space="preserve">
+    <value>Kemas Kini Keadaan Pantas</value>
+  </data>
+  <data name="Marking a facility Under Maintenance / Out of Service immediately blocks new bookings against it." xml:space="preserve">
+    <value>Menandakan kemudahan sebagai Dalam Penyelenggaraan / Tidak Berfungsi akan menyekat tempahan baharu dengan serta-merta.</value>
+  </data>
+  <data name="Add Member" xml:space="preserve">
+    <value>Tambah Ahli</value>
+  </data>
+  <data name="Scan ID / Registration Form" xml:space="preserve">
+    <value>Imbas ID / Borang Pendaftaran</value>
+  </data>
+  <data name="Line up the document inside the frame, then click Capture. Detected fields fill in automatically below." xml:space="preserve">
+    <value>Selaraskan dokumen di dalam bingkai, kemudian klik Tangkap. Medan yang dikesan akan diisi secara automatik di bawah.</value>
+  </data>
+  <data name="Start Camera" xml:space="preserve">
+    <value>Mulakan Kamera</value>
+  </data>
+  <data name="Capture" xml:space="preserve">
+    <value>Tangkap</value>
+  </data>
+  <data name="Scan Again" xml:space="preserve">
+    <value>Imbas Semula</value>
+  </data>
+  <data name="Auto-assigned - change it only if you know what you're doing." xml:space="preserve">
+    <value>Diberikan secara automatik - tukar hanya jika anda tahu apa yang anda lakukan.</value>
+  </data>
+  <data name="Their login name - separate from the Membership ID." xml:space="preserve">
+    <value>Nama log masuk mereka - berasingan daripada ID Keahlian.</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Tiada</value>
+  </data>
+  <data name="Digits only, no spaces or symbols." xml:space="preserve">
+    <value>Digit sahaja, tiada ruang atau simbol.</value>
+  </data>
+  <data name="Email them a code to activate their own portal login (recommended - the admin never sees their password)" xml:space="preserve">
+    <value>E-mel kod kepada mereka untuk mengaktifkan log masuk portal mereka sendiri (disyorkan - admin tidak akan melihat kata laluan mereka)</value>
+  </data>
+  <data name="Staff" xml:space="preserve">
+    <value>Staf</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Edit Member" xml:space="preserve">
+    <value>Sunting Ahli</value>
+  </data>
+  <data name="Email verified" xml:space="preserve">
+    <value>E-mel disahkan</value>
+  </data>
+  <data name="Portal login" xml:space="preserve">
+    <value>Log masuk portal</value>
+  </data>
+  <data name="Password set" xml:space="preserve">
+    <value>Kata laluan ditetapkan</value>
+  </data>
+  <data name="Not yet set" xml:space="preserve">
+    <value>Belum ditetapkan</value>
+  </data>
+  <data name="Send activation email" xml:space="preserve">
+    <value>Hantar e-mel pengaktifan</value>
+  </data>
+  <data name="Send password reset email" xml:space="preserve">
+    <value>Hantar e-mel set semula kata laluan</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>Barkod</value>
+  </data>
+  <data name="Same barcode number as printed on the physical membership card." xml:space="preserve">
+    <value>Nombor barkod yang sama seperti yang dicetak pada kad keahlian fizikal.</value>
+  </data>
+  <data name="Membership Billing" xml:space="preserve">
+    <value>Bil Keahlian</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Tertunggak</value>
+  </data>
+  <data name="No payments recorded yet." xml:space="preserve">
+    <value>Belum ada pembayaran direkodkan.</value>
+  </data>
+  <data name="Delete User" xml:space="preserve">
+    <value>Padam Pengguna</value>
+  </data>
+  <data name="This will also delete all their bookings." xml:space="preserve">
+    <value>Ini juga akan memadam semua tempahan mereka.</value>
+  </data>
+  <data name="New Booking" xml:space="preserve">
+    <value>Tempahan Baharu</value>
+  </data>
+  <data name="Requester" xml:space="preserve">
+    <value>Pemohon</value>
+  </data>
+  <data name="Booking" xml:space="preserve">
+    <value>Tempahan</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Dicipta</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Luluskan</value>
+  </data>
+  <data name="Reschedule" xml:space="preserve">
+    <value>Jadual Semula</value>
+  </data>
+  <data name="Mark Completed" xml:space="preserve">
+    <value>Tandakan Selesai</value>
+  </data>
+  <data name="Save New Time" xml:space="preserve">
+    <value>Simpan Masa Baharu</value>
+  </data>
+  <data name="Search facility, requester, purpose..." xml:space="preserve">
+    <value>Cari kemudahan, pemohon, tujuan...</value>
+  </data>
+  <data name="Maintenance Logs" xml:space="preserve">
+    <value>Log Penyelenggaraan</value>
+  </data>
+  <data name="Report Issue" xml:space="preserve">
+    <value>Lapor Isu</value>
+  </data>
+  <data name="All Facilities" xml:space="preserve">
+    <value>Semua Kemudahan</value>
+  </data>
+  <data name="Reported By" xml:space="preserve">
+    <value>Dilaporkan Oleh</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>Dalam Proses</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>Selesaikan</value>
+  </data>
+  <data name="Report Maintenance Issue" xml:space="preserve">
+    <value>Lapor Isu Penyelenggaraan</value>
+  </data>
+  <data name="Submitting this will automatically flag the facility as" xml:space="preserve">
+    <value>Menghantar ini akan menandakan kemudahan secara automatik sebagai</value>
+  </data>
+  <data name="blocking new bookings until resolved." xml:space="preserve">
+    <value>menyekat tempahan baharu sehingga diselesaikan.</value>
+  </data>
+  <data name="Facility Usage" xml:space="preserve">
+    <value>Penggunaan Kemudahan</value>
+  </data>
+  <data name="Check In" xml:space="preserve">
+    <value>Daftar Masuk</value>
+  </data>
+  <data name="Check Out" xml:space="preserve">
+    <value>Daftar Keluar</value>
+  </data>
+  <data name="Check-in" xml:space="preserve">
+    <value>Daftar Masuk</value>
+  </data>
+  <data name="Check-out" xml:space="preserve">
+    <value>Daftar Keluar</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Notes (optional)" xml:space="preserve">
+    <value>Nota (pilihan)</value>
+  </data>
+  <data name="Search name, membership ID, username, email..." xml:space="preserve">
+    <value>Cari nama, ID keahlian, nama pengguna, e-mel...</value>
+  </data>
+  <data name="Book courts, studios and wellness facilities" xml:space="preserve">
+    <value>Tempah gelanggang, studio dan kemudahan kesihatan</value>
+  </data>
+  <data name="Manage facilities, bookings and members" xml:space="preserve">
+    <value>Urus kemudahan, tempahan dan ahli</value>
+  </data>
+  <data name="is due - you can browse, but you'll need to pay before booking." xml:space="preserve">
+    <value>perlu dibayar - anda boleh melihat, tetapi perlu membayar sebelum menempah.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Tidak Tersedia</value>
+  </data>
+  <data name="Pay to Book" xml:space="preserve">
+    <value>Bayar untuk Tempah</value>
+  </data>
+  <data name="Book Now" xml:space="preserve">
+    <value>Tempah Sekarang</value>
+  </data>
+  <data name="You haven't made any bookings yet." xml:space="preserve">
+    <value>Anda belum membuat sebarang tempahan.</value>
+  </data>
+  <data name="Browse facilities" xml:space="preserve">
+    <value>Lihat kemudahan</value>
+  </data>
+  <data name="to get started." xml:space="preserve">
+    <value>untuk bermula.</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Tempah</value>
+  </data>
+  <data name="Submit Request" xml:space="preserve">
+    <value>Hantar Permohonan</value>
+  </data>
+  <data name="My Profile" xml:space="preserve">
+    <value>Profil Saya</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Butiran</value>
+  </data>
+  <data name="To change these details, contact the Facilities Office." xml:space="preserve">
+    <value>Untuk menukar butiran ini, hubungi Pejabat Kemudahan.</value>
+  </data>
+  <data name="Address &amp; Phone" xml:space="preserve">
+    <value>Alamat &amp; Telefon</value>
+  </data>
+  <data name="You can update these yourself any time." xml:space="preserve">
+    <value>Anda boleh mengemas kini ini sendiri pada bila-bila masa.</value>
+  </data>
+  <data name="Save Contact Info" xml:space="preserve">
+    <value>Simpan Maklumat Hubungan</value>
+  </data>
+  <data name="Profile Picture" xml:space="preserve">
+    <value>Gambar Profil</value>
+  </data>
+  <data name="Use Webcam" xml:space="preserve">
+    <value>Guna Webcam</value>
+  </data>
+  <data name="Capture &amp; Save" xml:space="preserve">
+    <value>Tangkap &amp; Simpan</value>
+  </data>
+  <data name="Or Upload a Photo" xml:space="preserve">
+    <value>Atau Muat Naik Foto</value>
+  </data>
+  <data name="Paid through" xml:space="preserve">
+    <value>Dibayar sehingga</value>
+  </data>
+  <data name="Pay" xml:space="preserve">
+    <value>Bayar</value>
+  </data>
+  <data name="to book courts, studios, and wellness facilities." xml:space="preserve">
+    <value>untuk menempah gelanggang, studio, dan kemudahan kesihatan.</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Kaedah</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Tempoh</value>
+  </data>
+  <data name="View Receipt" xml:space="preserve">
+    <value>Lihat Resit</value>
+  </data>
+  <data name="Card Holder" xml:space="preserve">
+    <value>Pemegang Kad</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Tamat Tempoh</value>
+  </data>
+  <data name="Name on Card" xml:space="preserve">
+    <value>Nama pada Kad</value>
+  </data>
+  <data name="Card Number" xml:space="preserve">
+    <value>Nombor Kad</value>
+  </data>
+  <data name="Expiry (MM/YY)" xml:space="preserve">
+    <value>Tamat Tempoh (MM/YY)</value>
+  </data>
+  <data name="CVV" xml:space="preserve">
+    <value>CVV</value>
+  </data>
+  <data name="Monthly membership fee:" xml:space="preserve">
+    <value>Yuran keahlian bulanan:</value>
+  </data>
+  <data name="This is a simulated payment for demonstration purposes - no real card network is charged. We validate the card number, expiry, and CVV the same way a real checkout would, and only ever store the last 4 digits." xml:space="preserve">
+    <value>Ini adalah pembayaran simulasi untuk tujuan demonstrasi - tiada rangkaian kad sebenar dicaj. Kami mengesahkan nombor kad, tamat tempoh, dan CVV sama seperti pembayaran sebenar, dan hanya menyimpan 4 digit terakhir.</value>
+  </data>
+  <data name="Scan this code with your phone's camera or e-wallet app to confirm payment." xml:space="preserve">
+    <value>Imbas kod ini dengan kamera telefon atau aplikasi e-dompet anda untuk mengesahkan pembayaran.</value>
+  </data>
+  <data name="Or open this link directly:" xml:space="preserve">
+    <value>Atau buka pautan ini secara terus:</value>
+  </data>
+  <data name="No payment was received within 5 minutes. This QR code has expired." xml:space="preserve">
+    <value>Tiada pembayaran diterima dalam masa 5 minit. Kod QR ini telah tamat tempoh.</value>
+  </data>
+  <data name="Generate a New QR Code" xml:space="preserve">
+    <value>Jana Kod QR Baharu</value>
+  </data>
+  <data name="Payment confirmed! Redirecting..." xml:space="preserve">
+    <value>Pembayaran disahkan! Mengubah hala...</value>
+  </data>
+  <data name="Already Paid" xml:space="preserve">
+    <value>Telah Dibayar</value>
+  </data>
+  <data name="This payment was already confirmed. You're all set!" xml:space="preserve">
+    <value>Pembayaran ini telah disahkan. Anda sudah selesai!</value>
+  </data>
+  <data name="QR Code Expired" xml:space="preserve">
+    <value>Kod QR Tamat Tempoh</value>
+  </data>
+  <data name="This code expired after" xml:space="preserve">
+    <value>Kod ini telah tamat tempoh selepas</value>
+  </data>
+  <data name="minutes with no payment. Please go back to the Sport Facility Hub app on your other device and generate a new QR code." xml:space="preserve">
+    <value>minit tanpa pembayaran. Sila kembali ke aplikasi Sport Facility Hub pada peranti lain anda dan jana kod QR baharu.</value>
+  </data>
+  <data name="Monthly Membership Payment" xml:space="preserve">
+    <value>Bayaran Keahlian Bulanan</value>
+  </data>
+  <data name="For" xml:space="preserve">
+    <value>Untuk</value>
+  </data>
+  <data name="This is a simulated e-wallet payment for demonstration purposes." xml:space="preserve">
+    <value>Ini adalah pembayaran e-dompet simulasi untuk tujuan demonstrasi.</value>
+  </data>
+  <data name="You can close this page and return to the Sport Facility Hub tab on your other device." xml:space="preserve">
+    <value>Anda boleh menutup halaman ini dan kembali ke tab Sport Facility Hub pada peranti lain anda.</value>
+  </data>
+  <data name="PAID" xml:space="preserve">
+    <value>TELAH DIBAYAR</value>
+  </data>
+  <data name="Receipt No." xml:space="preserve">
+    <value>No. Resit</value>
+  </data>
+  <data name="Monthly Membership Fee" xml:space="preserve">
+    <value>Yuran Keahlian Bulanan</value>
+  </data>
+  <data name="Billing Period" xml:space="preserve">
+    <value>Tempoh Bil</value>
+  </data>
+  <data name="Payment Method" xml:space="preserve">
+    <value>Kaedah Pembayaran</value>
+  </data>
+  <data name="card ending" xml:space="preserve">
+    <value>kad berakhir dengan</value>
+  </data>
+  <data name="QR / e-wallet" xml:space="preserve">
+    <value>QR / e-dompet</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="Thank you for your payment." xml:space="preserve">
+    <value>Terima kasih atas pembayaran anda.</value>
+  </data>
+  <data name="This receipt was generated automatically by Sport Facility Hub." xml:space="preserve">
+    <value>Resit ini dijana secara automatik oleh Sport Facility Hub.</value>
+  </data>
+  <data name="Back to Member" xml:space="preserve">
+    <value>Kembali ke Ahli</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>Sesuatu telah berlaku</value>
+  </data>
+  <data name="An unexpected error occurred. Please try again, or contact support if it persists." xml:space="preserve">
+    <value>Ralat tidak dijangka telah berlaku. Sila cuba lagi, atau hubungi sokongan jika berterusan.</value>
+  </data>
+  <data name="Back to dashboard" xml:space="preserve">
+    <value>Kembali ke papan pemuka</value>
+  </data>
+  <data name="About Sport Facility Hub" xml:space="preserve">
+    <value>Tentang Sport Facility Hub</value>
+  </data>
+  <data name="Book smarter. Train better." xml:space="preserve">
+    <value>Tempah lebih bijak. Latih lebih baik.</value>
+  </data>
+  <data name="Sport Facility Hub is a members-only booking platform for our courts, group-fitness studios, and wellness facilities. Whether you're booking a basketball court for a quick game, reserving a spot in the next spin class, or unwinding in the sauna after a workout, our goal is to make booking a facility take seconds, not phone calls." xml:space="preserve">
+    <value>Sport Facility Hub ialah platform tempahan khas ahli untuk gelanggang, studio kecergasan kumpulan, dan kemudahan kesihatan kami. Sama ada anda menempah gelanggang bola keranjang untuk perlawanan pantas, menempah tempat dalam kelas spin seterusnya, atau berehat di sauna selepas bersenam, matlamat kami adalah untuk menjadikan tempahan kemudahan mengambil masa saat, bukan panggilan telefon.</value>
+  </data>
+  <data name="What we offer" xml:space="preserve">
+    <value>Apa yang kami tawarkan</value>
+  </data>
+  <data name="Courts - basketball, badminton, tennis, and squash" xml:space="preserve">
+    <value>Gelanggang - bola keranjang, badminton, tenis, dan skuasy</value>
+  </data>
+  <data name="Studios - yoga, spin, and boxing classes" xml:space="preserve">
+    <value>Studio - yoga, spin, dan kelas tinju</value>
+  </data>
+  <data name="Wellness - a lap pool, sauna, and steam room" xml:space="preserve">
+    <value>Kesihatan - kolam renang, sauna, dan bilik stim</value>
+  </data>
+  <data name="Membership" xml:space="preserve">
+    <value>Keahlian</value>
+  </data>
+  <data name="Every member gets a unique Membership ID and a barcode for quick check-in at the front desk. Sign up online in a couple of minutes - we'll email you a confirmation code to verify your account before your first booking." xml:space="preserve">
+    <value>Setiap ahli mendapat ID Keahlian unik dan barkod untuk daftar masuk pantas di kaunter depan. Daftar dalam talian dalam beberapa minit - kami akan e-mel kod pengesahan untuk mengesahkan akaun anda sebelum tempahan pertama.</value>
+  </data>
+  <data name="Questions? Reach us through the social links in the footer, or visit us in person." xml:space="preserve">
+    <value>Ada soalan? Hubungi kami melalui pautan sosial di footer, atau kunjungi kami secara peribadi.</value>
+  </data>
+  <data name="Last updated:" xml:space="preserve">
+    <value>Kemas kini terakhir:</value>
+  </data>
+  <data name="Access to bookable facilities requires an active, verified membership account. Membership IDs are non-transferable and tied to the individual who registered them." xml:space="preserve">
+    <value>Akses kepada kemudahan yang boleh ditempah memerlukan akaun keahlian yang aktif dan disahkan. ID Keahlian tidak boleh dipindah milik dan terikat kepada individu yang mendaftarkannya.</value>
+  </data>
+  <data name="Bookings are subject to facility availability and staff approval. Members are expected to arrive on time and vacate the facility promptly at the end of their booked slot. Repeated no-shows may result in booking privileges being reviewed." xml:space="preserve">
+    <value>Tempahan tertakluk kepada ketersediaan kemudahan dan kelulusan staf. Ahli dijangka tiba tepat pada masanya dan mengosongkan kemudahan dengan segera pada akhir slot tempahan mereka. Ketidakhadiran berulang boleh menyebabkan keistimewaan tempahan disemak semula.</value>
+  </data>
+  <data name="Cancellations &amp; Rescheduling" xml:space="preserve">
+    <value>Pembatalan &amp; Penjadualan Semula</value>
+  </data>
+  <data name="Bookings may be cancelled or rescheduled up until 3 hours before the scheduled start time. Requests made after that window, or for bookings that have already started, cannot be modified through the portal - please speak to a staff member directly." xml:space="preserve">
+    <value>Tempahan boleh dibatalkan atau dijadualkan semula sehingga 3 jam sebelum masa mula yang dijadualkan. Permintaan yang dibuat selepas tempoh itu, atau untuk tempahan yang telah bermula, tidak boleh diubah melalui portal - sila berbincang terus dengan staf.</value>
+  </data>
+  <data name="Facility Conduct" xml:space="preserve">
+    <value>Tatakelakuan Kemudahan</value>
+  </data>
+  <data name="Members are expected to treat facilities, equipment, and staff with respect. Damage caused through misuse may be charged to the responsible member's account." xml:space="preserve">
+    <value>Ahli dijangka melayan kemudahan, peralatan, dan staf dengan hormat. Kerosakan yang disebabkan oleh penyalahgunaan boleh dicaj kepada akaun ahli yang bertanggungjawab.</value>
+  </data>
+  <data name="Account Security" xml:space="preserve">
+    <value>Keselamatan Akaun</value>
+  </data>
+  <data name="Members are responsible for keeping their login credentials confidential. Password changes require confirming a one-time code sent to the email on file." xml:space="preserve">
+    <value>Ahli bertanggungjawab untuk merahsiakan kelayakan log masuk mereka. Perubahan kata laluan memerlukan pengesahan kod sekali guna yang dihantar ke e-mel yang didaftarkan.</value>
+  </data>
+  <data name="This is placeholder text for demonstration purposes and does not constitute a binding legal agreement." xml:space="preserve">
+    <value>Ini adalah teks placeholder untuk tujuan demonstrasi dan tidak membentuk perjanjian undang-undang yang mengikat.</value>
+  </data>
+  <data name="Email / SMTP Test" xml:space="preserve">
+    <value>Ujian E-mel / SMTP</value>
+  </data>
+  <data name="Current Smtp Settings" xml:space="preserve">
+    <value>Tetapan Smtp Semasa</value>
+  </data>
+  <data name="Send a Test Email" xml:space="preserve">
+    <value>Hantar E-mel Ujian</value>
+  </data>
+  <data name="Send to" xml:space="preserve">
+    <value>Hantar kepada</value>
+  </data>
+  <data name="Send Test Email" xml:space="preserve">
+    <value>Hantar E-mel Ujian</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
+    <value>Akses Ditolak</value>
+  </data>
+  <data name="Book courts, studios, and wellness facilities in a few clicks." xml:space="preserve">
+    <value>Tempah gelanggang, studio, dan kemudahan kesihatan dalam beberapa klik.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kad</value>
+  </data>
+  <data name="Expiry" xml:space="preserve">
+    <value>Tamat Tempoh</value>
+  </data>
+  <data name="Member" xml:space="preserve">
+    <value>Ahli</value>
+  </data>
+  <data name="You don't have permission to view this page." xml:space="preserve">
+    <value>Anda tidak mempunyai kebenaran untuk melihat halaman ini.</value>
+  </data>
+  <data name="Feedback" xml:space="preserve">
+    <value>Maklum Balas</value>
+  </data>
+  <data name="Send Feedback" xml:space="preserve">
+    <value>Hantar Maklum Balas</value>
+  </data>
+  <data name="Your Feedback" xml:space="preserve">
+    <value>Maklum Balas Anda</value>
+  </data>
+  <data name="Tell us what you think..." xml:space="preserve">
+    <value>Beritahu kami pendapat anda...</value>
+  </data>
+  <data name="words" xml:space="preserve">
+    <value>perkataan</value>
+  </data>
+  <data name="Attach Photos (optional, up to 5)" xml:space="preserve">
+    <value>Lampirkan Foto (pilihan, sehingga 5)</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Laporan</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Tajuk</value>
+  </data>
+  <data name="A short summary" xml:space="preserve">
+    <value>Ringkasan pendek</value>
+  </data>
+</root>

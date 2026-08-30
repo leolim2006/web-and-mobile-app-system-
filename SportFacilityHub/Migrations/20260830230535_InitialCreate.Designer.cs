@@ -12,7 +12,7 @@ using SportFacilityHub.Data;
 namespace SportFacilityHub.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260829171712_InitialCreate")]
+    [Migration("20260830230535_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -236,6 +236,60 @@ namespace SportFacilityHub.Migrations
                     b.ToTable("Facilities");
                 });
 
+            modelBuilder.Entity("SportFacilityHub.Models.Feedback", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(3000)
+                        .HasColumnType("nvarchar(3000)");
+
+                    b.Property<int?>("SubmittedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubmittedByUserId");
+
+                    b.ToTable("Feedbacks");
+                });
+
+            modelBuilder.Entity("SportFacilityHub.Models.FeedbackImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("FeedbackId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FeedbackId");
+
+                    b.ToTable("FeedbackImages");
+                });
+
             modelBuilder.Entity("SportFacilityHub.Models.MaintenanceLog", b =>
                 {
                     b.Property<int>("Id")
@@ -418,6 +472,27 @@ namespace SportFacilityHub.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SportFacilityHub.Models.Feedback", b =>
+                {
+                    b.HasOne("SportFacilityHub.Models.AppUser", "SubmittedByUser")
+                        .WithMany()
+                        .HasForeignKey("SubmittedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("SubmittedByUser");
+                });
+
+            modelBuilder.Entity("SportFacilityHub.Models.FeedbackImage", b =>
+                {
+                    b.HasOne("SportFacilityHub.Models.Feedback", "Feedback")
+                        .WithMany("Images")
+                        .HasForeignKey("FeedbackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feedback");
+                });
+
             modelBuilder.Entity("SportFacilityHub.Models.MaintenanceLog", b =>
                 {
                     b.HasOne("SportFacilityHub.Models.Facility", "Facility")
@@ -483,6 +558,11 @@ namespace SportFacilityHub.Migrations
                     b.Navigation("MaintenanceLogs");
 
                     b.Navigation("UsageLogs");
+                });
+
+            modelBuilder.Entity("SportFacilityHub.Models.Feedback", b =>
+                {
+                    b.Navigation("Images");
                 });
 #pragma warning restore 612, 618
         }

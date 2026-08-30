@@ -1,41 +1,41 @@
 @model List<Booking>
 @{ ViewData["Title"] = "My Dashboard"; }
-<h2>Welcome, @User.Identity.Name</h2>
+<h2>@Localizer["Welcome"], @User.Identity.Name</h2>
 
 @if (!(bool)ViewBag.HasActiveMembership)
 {
     <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-        <span>⚠️ Your monthly membership fee (RM@(PaymentService.MonthlyFee.ToString("0.00"))) is due - pay to unlock bookings.</span>
-        <a class="btn btn-sm btn-primary" asp-controller="Billing" asp-action="Index">Pay Now</a>
+        <span>⚠️ @Localizer["Your monthly membership fee"] (RM@(PaymentService.MonthlyFee.ToString("0.00"))) @Localizer["is due - pay to unlock bookings."]</span>
+        <a class="btn btn-sm btn-primary" asp-controller="Billing" asp-action="Index">@Localizer["Pay Now"]</a>
     </div>
 }
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="card p-3 text-center">
-            <div class="text-muted small">My Bookings</div>
+            <div class="text-muted small">@Localizer["My Bookings"]</div>
             <div class="fs-2 fw-bold">@Model.Count</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card p-3 text-center">
-            <div class="text-muted small">Pending Approval</div>
+            <div class="text-muted small">@Localizer["Pending Approval"]</div>
             <div class="fs-2 fw-bold text-warning">@ViewBag.PendingCount</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card p-3 text-center d-flex justify-content-center">
-            <a class="btn btn-primary" asp-action="Browse">Book a Facility</a>
+            <a class="btn btn-primary" asp-action="Browse">@Localizer["Book a Facility"]</a>
         </div>
     </div>
 </div>
 
 <div class="card p-3">
-    <h5>Upcoming Approved Bookings</h5>
+    <h5>@Localizer["Upcoming Approved Bookings"]</h5>
     @{ var upcoming = (List<Booking>)ViewBag.Upcoming; }
     @if (!upcoming.Any())
     {
-        <p class="text-muted">Nothing coming up - <a asp-action="Browse">browse facilities</a> to make a booking.</p>
+        <p class="text-muted">@Localizer["Nothing coming up -"] <a asp-action="Browse">@Localizer["browse facilities"]</a> @Localizer["to make a booking."]</p>
     }
     else
     {

@@ -16,33 +16,32 @@
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body class="d-flex align-items-center justify-content-center" style="min-height:100vh;padding:1rem;">
+    <div class="auth-lang-switcher"><partial name="_LanguageSwitcher" /></div>
     <div class="card p-4 text-center" style="max-width:380px;width:100%;">
         <img src="~/images/logo.png" alt="Sport Facility Hub" style="height:56px;width:56px;object-fit:contain;margin:0 auto 1rem;" />
 
         @if (Model.Status == "Paid")
         {
             <div class="billing-status-badge status-active mx-auto mb-3">✅</div>
-            <h4>Already Paid</h4>
-            <p class="text-muted">This payment was already confirmed. You're all set!</p>
+            <h4>@Localizer["Already Paid"]</h4>
+            <p class="text-muted">@Localizer["This payment was already confirmed. You're all set!"]</p>
         }
         else if ((bool)ViewBag.IsExpired || Model.Status == "Failed")
         {
             <div class="billing-status-badge status-due mx-auto mb-3">⏱️</div>
-            <h4>QR Code Expired</h4>
+            <h4>@Localizer["QR Code Expired"]</h4>
             <p class="text-muted">
-                This code expired after @PaymentService.QrExpiryMinutes minutes
-                with no payment. Please go back to the Sport Facility Hub app on your other device and
-                generate a new QR code.
+                @Localizer["This code expired after"] @PaymentService.QrExpiryMinutes @Localizer["minutes with no payment. Please go back to the Sport Facility Hub app on your other device and generate a new QR code."]
             </p>
         }
         else
         {
             <h4 class="mb-1">Sport Facility Hub</h4>
-            <p class="text-muted small mb-3">Monthly Membership Payment</p>
+            <p class="text-muted small mb-3">@Localizer["Monthly Membership Payment"]</p>
             <div class="mock-qr-amount">RM@(Model.Amount.ToString("0.00"))</div>
             <p class="text-muted small mb-4">
-                For @Model.User.Name (@Model.User.MemberId)<br />
-                Period: @Model.PeriodStart.ToString("dd MMM")&ndash;@Model.PeriodEnd.ToString("dd MMM yyyy")
+                @Localizer["For"] @Model.User.Name (@Model.User.MemberId)<br />
+                @Localizer["Period"]: @Model.PeriodStart.ToString("dd MMM")&ndash;@Model.PeriodEnd.ToString("dd MMM yyyy")
             </p>
 
             @if (TempData["Error"] != null)
@@ -53,13 +52,14 @@
             <form asp-action="ConfirmQr" method="post">
                 <input type="hidden" name="transactionRef" value="@Model.TransactionRef" />
                 <div class="mb-3 text-start">
-                    <label class="form-label">Phone Number</label>
+                    <label class="form-label">@Localizer["Phone Number"]</label>
                     <input type="tel" name="phoneNumber" class="form-control" placeholder="e.g. 012-3456789" required autofocus />
                 </div>
-                <button type="submit" class="btn btn-primary w-100">💰 Pay Now</button>
+                <button type="submit" class="btn btn-primary w-100">💰 @Localizer["Pay Now"]</button>
             </form>
         }
-        <p class="text-muted small mt-4 mb-0">This is a simulated e-wallet payment for demonstration purposes.</p>
+        <p class="text-muted small mt-4 mb-0">@Localizer["This is a simulated e-wallet payment for demonstration purposes."]</p>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

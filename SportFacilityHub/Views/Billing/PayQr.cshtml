@@ -1,7 +1,7 @@
 @model Payment
 @{ ViewData["Title"] = "Pay by QR"; }
-<h2>Pay by QR</h2>
-<p class="text-muted">Monthly membership fee: <strong>RM@(PaymentService.MonthlyFee.ToString("0.00"))</strong></p>
+<h2>@Localizer["Pay by QR"]</h2>
+<p class="text-muted">@Localizer["Monthly membership fee:"] <strong>RM@(PaymentService.MonthlyFee.ToString("0.00"))</strong></p>
 
 <div class="card p-4 text-center" style="max-width:420px;">
     @if ((bool)ViewBag.UsingFallbackUrl)
@@ -15,17 +15,17 @@
             in <code>Payments:PublicBaseUrl</code> - see the README for the exact steps.
         </div>
     }
-    <p class="text-muted small">Scan this code with your phone's camera or e-wallet app to confirm payment.</p>
+    <p class="text-muted small">@Localizer["Scan this code with your phone's camera or e-wallet app to confirm payment."]</p>
     <img src="@Url.Action("ForContent", "Barcode", new { content = (string)ViewBag.ConfirmUrl })" alt="Payment QR code" style="width:240px;height:240px;margin:0 auto;" />
-    <p class="small text-muted mt-2 mb-0">Or open this link directly:</p>
+    <p class="small text-muted mt-2 mb-0">@Localizer["Or open this link directly:"]</p>
     <p class="small"><a href="@ViewBag.ConfirmUrl" target="_blank">@ViewBag.ConfirmUrl</a></p>
 
     <div id="waitingStatus" class="mt-3">
         <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-        <span class="text-muted small ms-2">Waiting for confirmation... (<span id="countdown">5:00</span>)</span>
+        <span class="text-muted small ms-2">@Localizer["Waiting for confirmation"]... (<span id="countdown">5:00</span>)</span>
     </div>
 
-    <a class="btn btn-outline-secondary w-100 mt-3" asp-action="Index">Cancel</a>
+    <a class="btn btn-outline-secondary w-100 mt-3" asp-action="Index">@Localizer["Cancel"]</a>
 </div>
 
 @section Scripts {
@@ -37,6 +37,9 @@
         // "nothing happened, try again" message + a way to get a fresh
         // code, instead of spinning forever.
         const transactionRef = '@Model.TransactionRef';
+        const noPaymentText = '@Localizer["No payment was received within 5 minutes. This QR code has expired."]';
+        const generateNewText = '@Localizer["Generate a New QR Code"]';
+        const confirmedText = '@Localizer["Payment confirmed! Redirecting..."]';
         const expiryMs = @(PaymentService.QrExpiryMinutes * 60 * 1000);
         const startedAt = Date.now();
 
@@ -44,8 +47,8 @@
             clearInterval(pollTimer);
             clearInterval(countdownTimer);
             document.getElementById('waitingStatus').innerHTML =
-                '<div class="alert alert-warning small mb-2">⏱️ No payment was received within 5 minutes. This QR code has expired.</div>' +
-                '<button type="button" class="btn btn-primary w-100" onclick="window.location.reload()">Generate a New QR Code</button>';
+                '<div class="alert alert-warning small mb-2">⏱️ ' + noPaymentText + '</div>' +
+                '<button type="button" class="btn btn-primary w-100" onclick="window.location.reload()">' + generateNewText + '</button>';
         }
 
         const countdownTimer = setInterval(function () {
@@ -66,7 +69,7 @@
                     clearInterval(pollTimer);
                     clearInterval(countdownTimer);
                     document.getElementById('waitingStatus').innerHTML =
-                        '<span class="text-success fw-bold">✅ Payment confirmed! Redirecting...</span>';
+                        '<span class="text-success fw-bold">✅ ' + confirmedText + '</span>';
                     setTimeout(() => window.location.href = '@Url.Action("Receipt", "Billing")/' + data.paymentId, 1200);
                 } else if (data.expired) {
                     showExpired();

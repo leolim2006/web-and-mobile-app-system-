@@ -124,6 +124,29 @@ body {
     color: var(--text);
 }
 
+/* The native "Choose File" button is a browser-rendered element that
+   doesn't automatically follow our theme - Chromium-based browsers let
+   .form-control's `color` cascade into the button's text while its
+   background stays the browser's own fixed light grey, which in dark
+   mode means light text on a light button (invisible). Styling the
+   button itself, background AND text together, keeps them in sync in
+   both themes. */
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+    background: var(--neutral);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .4rem .8rem;
+    margin-right: .75rem;
+    cursor: pointer;
+    font-size: .85rem;
+}
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: var(--neutral-hover);
+}
+
 /* Status/condition badge colours - copied 1:1 from theme.py's
    STATUS_COLORS / CONDITION_COLORS, which are shared across light+dark. */
 .badge-status-Pending { background-color: #f79009; }
@@ -404,6 +427,13 @@ h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-s
 
 /* Tables: quieter borders, subtle row hover using the theme's hover token */
 .table { border-radius: var(--radius); overflow: hidden; }
+
+/* ============================================================================
+   Sortable table columns
+   ============================================================================ */
+.sortable-col { cursor: pointer; user-select: none; white-space: nowrap; }
+.sortable-col:hover { color: var(--primary); }
+.sort-arrow { font-size: .75em; color: var(--muted); }
 .table-hover > tbody > tr:hover > * { background-color: var(--row-hover); }
 
 /* ============================================================================
@@ -461,6 +491,18 @@ h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-s
 /* ============================================================================
    Auth pages - hero showcase inside the brand panel
    ============================================================================ */
+/* ============================================================================
+   Language switcher (ENG/BM/CN)
+   ============================================================================ */
+.lang-switcher .dropdown-menu { min-width: 160px; }
+.lang-switcher .dropdown-item.active { background: var(--primary); color: #fff; }
+.auth-lang-switcher {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1050;
+}
+
 .auth-showcase {
     position: absolute;
     top: 2rem;

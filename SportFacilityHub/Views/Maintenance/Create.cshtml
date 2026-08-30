@@ -2,12 +2,12 @@
     ViewData["Title"] = "Report Maintenance Issue";
     var facilities = (List<Facility>)ViewBag.Facilities;
 }
-<h2>Report Maintenance Issue</h2>
+<h2>@Localizer["Report Maintenance Issue"]</h2>
 <div class="card p-4" style="max-width:600px;">
     <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
     <form asp-action="Create" method="post">
         <div class="mb-3">
-            <label class="form-label">Facility</label>
+            <label class="form-label">@Localizer["Facilities"]</label>
             <select name="facilityId" class="form-select">
                 @foreach (var f in facilities)
                 {
@@ -16,19 +16,19 @@
             </select>
         </div>
         <div class="mb-3">
-            <label class="form-label">Description</label>
+            <label class="form-label">@Localizer["Description"]</label>
             <textarea name="description" class="form-control" rows="3" required></textarea>
         </div>
         <div class="mb-3">
-            <label class="form-label">Reported By</label>
+            <label class="form-label">@Localizer["Reported By"]</label>
             <input name="reportedBy" class="form-control" required />
         </div>
         <div class="mb-3">
-            <label class="form-label">Date</label>
+            <label class="form-label">@Localizer["Date"]</label>
             <input name="logDate" type="date" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
         </div>
-        <p class="text-muted small">Submitting this will automatically flag the facility as <strong>Under Maintenance</strong>, blocking new bookings until resolved.</p>
-        <button type="submit" class="btn btn-primary">Submit</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        <p class="text-muted small">@Localizer["Submitting this will automatically flag the facility as"] <strong>@Localizer["Under Maintenance"]</strong>, @Localizer["blocking new bookings until resolved."]</p>
+        <button type="submit" class="btn btn-primary">@Localizer["Submit"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">@Localizer["Cancel"]</a>
     </form>
 </div>

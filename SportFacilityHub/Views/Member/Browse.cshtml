@@ -17,14 +17,14 @@
         _ => "🏋️"
     };
 }
-<h2>Browse Facilities</h2>
+<h2>@Localizer["Browse Facilities"]</h2>
 
 @{ bool hasActiveMembership = ViewBag.HasActiveMembership; }
 @if (!hasActiveMembership)
 {
     <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2">
-        <span>⚠️ Your monthly membership fee (RM@(PaymentService.MonthlyFee.ToString("0.00"))) is due - you can browse, but you'll need to pay before booking.</span>
-        <a class="btn btn-sm btn-primary" asp-controller="Billing" asp-action="Index">Pay Now</a>
+        <span>⚠️ @Localizer["Your monthly membership fee"] (RM@(PaymentService.MonthlyFee.ToString("0.00"))) @Localizer["is due - you can browse, but you'll need to pay before booking."]</span>
+        <a class="btn btn-sm btn-primary" asp-controller="Billing" asp-action="Index">@Localizer["Pay Now"]</a>
     </div>
 }
 
@@ -54,19 +54,19 @@
                 }
                 <h5>@f.Name</h5>
                 <p class="text-muted mb-1">@f.Type &middot; @f.Location</p>
-                <p class="mb-1">Capacity: @f.Capacity</p>
+                <p class="mb-1">@Localizer["Capacity"]: @f.Capacity</p>
                 <span class="badge badge-condition-@(f.Condition.Replace(" ", "-")) mb-2" style="width:fit-content;">@f.Condition</span>
                 @if (!f.IsBookable)
                 {
-                    <button class="btn btn-secondary mt-auto" disabled>Unavailable</button>
+                    <button class="btn btn-secondary mt-auto" disabled>@Localizer["Unavailable"]</button>
                 }
                 else if (!hasActiveMembership)
                 {
-                    <a class="btn btn-outline-primary mt-auto" asp-controller="Billing" asp-action="Index">💳 Pay to Book</a>
+                    <a class="btn btn-outline-primary mt-auto" asp-controller="Billing" asp-action="Index">💳 @Localizer["Pay to Book"]</a>
                 }
                 else
                 {
-                    <a class="btn btn-primary mt-auto" asp-action="Book" asp-route-facilityId="@f.Id">Book Now</a>
+                    <a class="btn btn-primary mt-auto" asp-action="Book" asp-route-facilityId="@f.Id">@Localizer["Book Now"]</a>
                 }
             </div>
         </div>

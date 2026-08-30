@@ -22,7 +22,8 @@ namespace SportFacilityHub.Services
         /// Email page so the exact problem shows up on screen instead of
         /// only in the server's log output.
         /// </summary>
-        Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false);
+        Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false,
+            byte[] attachmentBytes = null, string attachmentFileName = null);
     }
 
     /// <summary>
@@ -54,7 +55,8 @@ namespace SportFacilityHub.Services
         public async Task<bool> SendAsync(string toEmail, string subject, string body, bool isHtml = false) =>
             (await SendWithDetailsAsync(toEmail, subject, body, isHtml)).Success;
 
-        public async Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false)
+        public async Task<EmailSendResult> SendWithDetailsAsync(string toEmail, string subject, string body, bool isHtml = false,
+            byte[] attachmentBytes = null, string attachmentFileName = null)
         {
             var section = _config.GetSection("Smtp");
             var host = section["Host"];
@@ -81,7 +83,17 @@ namespace SportFacilityHub.Services
             message.From.Add(new MailboxAddress(section["FromName"] ?? "Sport Facility Hub", fromAddress));
             message.To.Add(MailboxAddress.Parse(toEmail));
             message.Subject = subject;
-            message.Body = isHtml ? new TextPart("html") { Text = body } : new TextPart("plain") { Text = body };
+
+            if (attachmentBytes != null)
+            {
+                var builder = new BodyBuilder { HtmlBody = isHtml ? body : null, TextBody = isHtml ? null : body };
+                builder.Attachments.Add(attachmentFileName ?? "attachment.pdf", attachmentBytes);
+                message.Body = builder.ToMessageBody();
+            }
+            else
+            {
+                message.Body = isHtml ? new TextPart("html") { Text = body } : new TextPart("plain") { Text = body };
+            }
 
             try
             {

@@ -232,3 +232,97 @@ function initWebcamCapture(videoId, canvasId, startBtnId, captureBtnId, fileInpu
         if (stream) stream.getTracks().forEach(t => t.stop());
     });
 }
+
+// ---- Sortable table columns (click a header to sort A-Z/Z-A or 1-100/100-1) -----
+// Applied automatically to every .table on the page - no per-page wiring
+// needed. Skips any column whose header has no text (action-button
+// columns) since there's nothing meaningful to sort there. Numeric-looking
+// columns sort numerically; everything else sorts as text.
+function makeSortable(table) {
+    const headerRow = table.querySelector('thead tr');
+    const tbody = table.querySelector('tbody');
+    if (!headerRow || !tbody) return;
+
+    Array.from(headerRow.children).forEach(function (th, colIndex) {
+        const label = th.textContent.trim();
+        if (!label) return; // empty header (e.g. an actions column) - not sortable
+
+        th.classList.add('sortable-col');
+        const arrow = document.createElement('span');
+        arrow.className = 'sort-arrow';
+        arrow.textContent = '';
+        th.appendChild(arrow);
+
+        let currentDir = null; // null | 'asc' | 'desc'
+
+        th.addEventListener('click', function () {
+            // Reset every other header's arrow/state before applying this one.
+            Array.from(headerRow.children).forEach(function (otherTh) {
+                if (otherTh === th) return;
+                const otherArrow = otherTh.querySelector('.sort-arrow');
+                if (otherArrow) otherArrow.textContent = '';
+                otherTh.dataset.sortDir = '';
+            });
+
+            currentDir = currentDir === 'asc' ? 'desc' : 'asc';
+            arrow.textContent = currentDir === 'asc' ? ' ↥' : ' ↧';
+
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const cellText = (row) => (row.children[colIndex] ? row.children[colIndex].textContent.trim() : '');
+
+            const allNumeric = rows.every(function (row) {
+                const t = cellText(row).replace(/[^0-9.\-]/g, '');
+                return t !== '' && !isNaN(parseFloat(t));
+            });
+
+            rows.sort(function (a, b) {
+                let va = cellText(a), vb = cellText(b);
+                if (allNumeric) {
+                    va = parseFloat(va.replace(/[^0-9.\-]/g, ''));
+                    vb = parseFloat(vb.replace(/[^0-9.\-]/g, ''));
+                    return currentDir === 'asc' ? va - vb : vb - va;
+                }
+                return currentDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+            });
+
+            rows.forEach(function (row) { tbody.appendChild(row); });
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('table.table').forEach(makeSortable);
+});
+
+// ---- Feedback modal: live word count + photo count limit -----------------
+document.addEventListener('DOMContentLoaded', function () {
+    const message = document.getElementById('feedbackMessage');
+    const wordCountEl = document.getElementById('feedbackWordCount');
+    const images = document.getElementById('feedbackImages');
+    const imageCountEl = document.getElementById('feedbackImageCount');
+    const submitBtn = document.getElementById('feedbackSubmitBtn');
+    if (!message) return; // feedback modal isn't on this page render (shouldn't happen - it's in the footer - but guard anyway)
+
+    const MAX_WORDS = 500;
+    const MAX_IMAGES = 5;
+
+    message.addEventListener('input', function () {
+        const words = message.value.trim().split(/\s+/).filter(Boolean);
+        wordCountEl.textContent = words.length;
+        const overLimit = words.length > MAX_WORDS;
+        wordCountEl.style.color = overLimit ? 'var(--danger)' : '';
+        submitBtn.disabled = overLimit;
+    });
+
+    images.addEventListener('change', function () {
+        if (images.files.length > MAX_IMAGES) {
+            imageCountEl.textContent = `Please select at most ${MAX_IMAGES} photos - you picked ${images.files.length}.`;
+            imageCountEl.style.color = 'var(--danger)';
+            images.value = ''; // clear the selection so a stale over-limit selection can't be submitted
+        } else if (images.files.length > 0) {
+            imageCountEl.textContent = `${images.files.length} photo(s) selected.`;
+            imageCountEl.style.color = '';
+        } else {
+            imageCountEl.textContent = '';
+        }
+    });
+});
