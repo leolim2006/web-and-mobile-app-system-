@@ -952,4 +952,145 @@
   <data name="A short summary" xml:space="preserve">
     <value>简短摘要</value>
   </data>
+  <data name="Administrative Report" xml:space="preserve">
+    <value>行政报告</value>
+  </data>
+  <data name="Generated:" xml:space="preserve">
+    <value>生成时间：</value>
+  </data>
+  <data name="Prepared by:" xml:space="preserve">
+    <value>编制人：</value>
+  </data>
+  <data name="CONFIDENTIAL - For internal management review" xml:space="preserve">
+    <value>机密 - 供内部管理层审阅</value>
+  </data>
+  <data name="Sport Facility Hub Administrative Report" xml:space="preserve">
+    <value>Sport Facility Hub 行政报告</value>
+  </data>
+  <data name="Executive Summary" xml:space="preserve">
+    <value>执行摘要</value>
+  </data>
+  <data name="Total Facilities" xml:space="preserve">
+    <value>设施总数</value>
+  </data>
+  <data name="Total Members" xml:space="preserve">
+    <value>会员总数</value>
+  </data>
+  <data name="Total Bookings" xml:space="preserve">
+    <value>预订总数</value>
+  </data>
+  <data name="Bookings This Month" xml:space="preserve">
+    <value>本月预订</value>
+  </data>
+  <data name="Revenue This Month" xml:space="preserve">
+    <value>本月收入</value>
+  </data>
+  <data name="Feedback Received" xml:space="preserve">
+    <value>收到的反馈</value>
+  </data>
+  <data name="Facility Popularity" xml:space="preserve">
+    <value>设施受欢迎程度</value>
+  </data>
+  <data name="Bookings by Category" xml:space="preserve">
+    <value>按类别预订</value>
+  </data>
+  <data name="Hot Members" xml:space="preserve">
+    <value>活跃会员</value>
+  </data>
+  <data name="Most bookings made" xml:space="preserve">
+    <value>预订次数最多</value>
+  </data>
+  <data name="Recent Payments" xml:space="preserve">
+    <value>最近付款</value>
+  </data>
+  <data name="Recent Changes" xml:space="preserve">
+    <value>最近变更</value>
+  </data>
+  <data name="Recent Feedback" xml:space="preserve">
+    <value>最近反馈</value>
+  </data>
+  <data name="No feedback submitted yet." xml:space="preserve">
+    <value>尚未提交反馈。</value>
+  </data>
+  <data name="Anonymous" xml:space="preserve">
+    <value>匿名</value>
+  </data>
+  <data name="photo(s) attached - view in the app" xml:space="preserve">
+    <value>张照片已附上 - 请在应用程序中查看</value>
+  </data>
+  <data name="Sport Facility Hub - Confidential" xml:space="preserve">
+    <value>Sport Facility Hub - 机密</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>第</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>页，共</value>
+  </data>
+  <data name="No bookings yet." xml:space="preserve">
+    <value>尚无预订。</value>
+  </data>
+  <data name="No payments yet" xml:space="preserve">
+    <value>尚无付款</value>
+  </data>
+  <data name="Nothing recent." xml:space="preserve">
+    <value>暂无最近记录。</value>
+  </data>
+  <data name="Submitted By" xml:space="preserve">
+    <value>提交人</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>生成于</value>
+  </data>
+  <data name="Generate Report (PDF)" xml:space="preserve">
+    <value>生成报告（PDF）</value>
+  </data>
+  <data name="Email Report" xml:space="preserve">
+    <value>邮件发送报告</value>
+  </data>
+  <data name="Send PDF report to" xml:space="preserve">
+    <value>将PDF报告发送至</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Enter an email address to send the report to." xml:space="preserve">
+    <value>请输入接收报告的邮箱地址。</value>
+  </data>
+  <data name="Sport Facility Hub - Admin Report" xml:space="preserve">
+    <value>Sport Facility Hub - 管理员报告</value>
+  </data>
+  <data name="Attached is the admin report generated on" xml:space="preserve">
+    <value>随附的管理员报告生成于</value>
+  </data>
+  <data name="Report emailed to" xml:space="preserve">
+    <value>报告已发送至</value>
+  </data>
+  <data name="Couldn't email the report:" xml:space="preserve">
+    <value>报告发送失败：</value>
+  </data>
+  <data name="No bookings match these filters" xml:space="preserve">
+    <value>没有符合筛选条件的预订</value>
+  </data>
+  <data name="Try a different category, status, or search term." xml:space="preserve">
+    <value>请尝试其他类别、状态或搜索词。</value>
+  </data>
+  <data name="No members found" xml:space="preserve">
+    <value>未找到会员</value>
+  </data>
+  <data name="Try a different role filter or search term." xml:space="preserve">
+    <value>请尝试其他角色筛选或搜索词。</value>
+  </data>
+  <data name="No facilities in this category" xml:space="preserve">
+    <value>此类别中没有设施</value>
+  </data>
+  <data name="Add one with the button above." xml:space="preserve">
+    <value>使用上方按钮添加一个。</value>
+  </data>
+  <data name="No payments yet." xml:space="preserve">
+    <value>尚无付款。</value>
+  </data>
+  <data name="Pay your first month to unlock bookings." xml:space="preserve">
+    <value>支付首月费用以解锁预订功能。</value>
+  </data>
 </root>

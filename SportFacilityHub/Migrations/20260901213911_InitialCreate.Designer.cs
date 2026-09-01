@@ -12,7 +12,7 @@ using SportFacilityHub.Data;
 namespace SportFacilityHub.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260830230535_InitialCreate")]
+    [Migration("20260901213911_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

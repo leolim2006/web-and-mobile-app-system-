@@ -952,4 +952,145 @@
   <data name="A short summary" xml:space="preserve">
     <value>Ringkasan pendek</value>
   </data>
+  <data name="Administrative Report" xml:space="preserve">
+    <value>Laporan Pentadbiran</value>
+  </data>
+  <data name="Generated:" xml:space="preserve">
+    <value>Dijana:</value>
+  </data>
+  <data name="Prepared by:" xml:space="preserve">
+    <value>Disediakan oleh:</value>
+  </data>
+  <data name="CONFIDENTIAL - For internal management review" xml:space="preserve">
+    <value>SULIT - Untuk semakan pengurusan dalaman</value>
+  </data>
+  <data name="Sport Facility Hub Administrative Report" xml:space="preserve">
+    <value>Laporan Pentadbiran Sport Facility Hub</value>
+  </data>
+  <data name="Executive Summary" xml:space="preserve">
+    <value>Ringkasan Eksekutif</value>
+  </data>
+  <data name="Total Facilities" xml:space="preserve">
+    <value>Jumlah Kemudahan</value>
+  </data>
+  <data name="Total Members" xml:space="preserve">
+    <value>Jumlah Ahli</value>
+  </data>
+  <data name="Total Bookings" xml:space="preserve">
+    <value>Jumlah Tempahan</value>
+  </data>
+  <data name="Bookings This Month" xml:space="preserve">
+    <value>Tempahan Bulan Ini</value>
+  </data>
+  <data name="Revenue This Month" xml:space="preserve">
+    <value>Hasil Bulan Ini</value>
+  </data>
+  <data name="Feedback Received" xml:space="preserve">
+    <value>Maklum Balas Diterima</value>
+  </data>
+  <data name="Facility Popularity" xml:space="preserve">
+    <value>Populariti Kemudahan</value>
+  </data>
+  <data name="Bookings by Category" xml:space="preserve">
+    <value>Tempahan mengikut Kategori</value>
+  </data>
+  <data name="Hot Members" xml:space="preserve">
+    <value>Ahli Aktif</value>
+  </data>
+  <data name="Most bookings made" xml:space="preserve">
+    <value>Tempahan terbanyak dibuat</value>
+  </data>
+  <data name="Recent Payments" xml:space="preserve">
+    <value>Pembayaran Terkini</value>
+  </data>
+  <data name="Recent Changes" xml:space="preserve">
+    <value>Perubahan Terkini</value>
+  </data>
+  <data name="Recent Feedback" xml:space="preserve">
+    <value>Maklum Balas Terkini</value>
+  </data>
+  <data name="No feedback submitted yet." xml:space="preserve">
+    <value>Belum ada maklum balas dihantar.</value>
+  </data>
+  <data name="Anonymous" xml:space="preserve">
+    <value>Tanpa Nama</value>
+  </data>
+  <data name="photo(s) attached - view in the app" xml:space="preserve">
+    <value>foto dilampirkan - lihat dalam aplikasi</value>
+  </data>
+  <data name="Sport Facility Hub - Confidential" xml:space="preserve">
+    <value>Sport Facility Hub - Sulit</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Muka Surat</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>daripada</value>
+  </data>
+  <data name="No bookings yet." xml:space="preserve">
+    <value>Belum ada tempahan.</value>
+  </data>
+  <data name="No payments yet" xml:space="preserve">
+    <value>Belum ada pembayaran</value>
+  </data>
+  <data name="Nothing recent." xml:space="preserve">
+    <value>Tiada apa-apa terkini.</value>
+  </data>
+  <data name="Submitted By" xml:space="preserve">
+    <value>Dihantar Oleh</value>
+  </data>
+  <data name="Generated" xml:space="preserve">
+    <value>Dijana</value>
+  </data>
+  <data name="Generate Report (PDF)" xml:space="preserve">
+    <value>Jana Laporan (PDF)</value>
+  </data>
+  <data name="Email Report" xml:space="preserve">
+    <value>E-mel Laporan</value>
+  </data>
+  <data name="Send PDF report to" xml:space="preserve">
+    <value>Hantar laporan PDF kepada</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Hantar</value>
+  </data>
+  <data name="Enter an email address to send the report to." xml:space="preserve">
+    <value>Masukkan alamat e-mel untuk menghantar laporan.</value>
+  </data>
+  <data name="Sport Facility Hub - Admin Report" xml:space="preserve">
+    <value>Sport Facility Hub - Laporan Admin</value>
+  </data>
+  <data name="Attached is the admin report generated on" xml:space="preserve">
+    <value>Disertakan laporan admin yang dijana pada</value>
+  </data>
+  <data name="Report emailed to" xml:space="preserve">
+    <value>Laporan telah di-e-mel kepada</value>
+  </data>
+  <data name="Couldn't email the report:" xml:space="preserve">
+    <value>Tidak dapat menghantar laporan melalui e-mel:</value>
+  </data>
+  <data name="No bookings match these filters" xml:space="preserve">
+    <value>Tiada tempahan sepadan dengan penapis ini</value>
+  </data>
+  <data name="Try a different category, status, or search term." xml:space="preserve">
+    <value>Cuba kategori, status, atau kata carian yang lain.</value>
+  </data>
+  <data name="No members found" xml:space="preserve">
+    <value>Tiada ahli dijumpai</value>
+  </data>
+  <data name="Try a different role filter or search term." xml:space="preserve">
+    <value>Cuba penapis peranan atau kata carian yang lain.</value>
+  </data>
+  <data name="No facilities in this category" xml:space="preserve">
+    <value>Tiada kemudahan dalam kategori ini</value>
+  </data>
+  <data name="Add one with the button above." xml:space="preserve">
+    <value>Tambah satu dengan butang di atas.</value>
+  </data>
+  <data name="No payments yet." xml:space="preserve">
+    <value>Belum ada pembayaran.</value>
+  </data>
+  <data name="Pay your first month to unlock bookings." xml:space="preserve">
+    <value>Bayar bulan pertama anda untuk membuka kunci tempahan.</value>
+  </data>
 </root>

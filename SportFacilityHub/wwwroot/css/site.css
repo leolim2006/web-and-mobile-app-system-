@@ -90,6 +90,15 @@ body {
 .app-navbar .navbar-brand, .app-navbar .navbar-text {
     color: var(--sidebar-text) !important;
 }
+/* The navbar's background is always dark (matches the sidebar) regardless
+   of the site's light/dark theme - but Bootstrap's .text-muted utility
+   still follows the THEME's own muted colour, which in light mode is a
+   dark grey meant for light backgrounds. Against this always-dark navbar
+   that becomes nearly invisible (exactly the earlier footer bug, same
+   fix: pin it to the sidebar's own muted colour instead). */
+.app-navbar .text-muted {
+    color: var(--sidebar-text-muted) !important;
+}
 
 .app-navbar .nav-link {
     color: var(--sidebar-text) !important;
@@ -350,7 +359,7 @@ input[type="file"]::-webkit-file-upload-button:hover {
 
 @media (max-width: 768px) {
     .auth-brand-panel { display: none; }
-    .auth-form-panel { padding: 1.5rem; }
+    .auth-form-panel { padding: 1.5rem; padding-top: 4.5rem; }
 }
 
 /* ============================================================================

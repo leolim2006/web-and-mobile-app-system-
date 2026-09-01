@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -65,11 +66,13 @@ namespace SportFacilityHub.Services
 
         private readonly ApplicationDbContext _db;
         private readonly IWebHostEnvironment _env;
+        private readonly IStringLocalizer<SportFacilityHub.SharedResource> _t;
 
-        public ReportService(ApplicationDbContext db, IWebHostEnvironment env)
+        public ReportService(ApplicationDbContext db, IWebHostEnvironment env, IStringLocalizer<SportFacilityHub.SharedResource> localizer)
         {
             _db = db;
             _env = env;
+            _t = localizer;
         }
 
         public async Task<ReportData> GetReportDataAsync()
@@ -197,6 +200,10 @@ namespace SportFacilityHub.Services
         }
 
         // ---- PDF: a formatted report, not a printout of the web page ------------------------
+        // Uses the SAME IStringLocalizer as the web page, so the PDF (and
+        // the emailed copy of it) comes out in whatever language the admin
+        // had selected at the moment they clicked Generate/Email - no
+        // separate "PDF language" setting needed.
         public byte[] GeneratePdf(ReportData data, string preparedBy = null)
         {
             var pieChartBytes = DrawCategoryPieChart(data.CategoryDistribution);
@@ -223,13 +230,13 @@ namespace SportFacilityHub.Services
                         {
                             col.Item().PaddingTop(140).AlignCenter().Text("Sport Facility Hub").FontSize(26).Bold().FontColor(BrandColor);
                         }
-                        col.Item().AlignCenter().Text("Administrative Report").FontSize(16).FontColor(Colors.Grey.Darken1);
-                        col.Item().PaddingTop(40).AlignCenter().Text($"Generated: {data.GeneratedAt:dd MMMM yyyy, h:mm tt}").FontSize(10).FontColor(Colors.Grey.Medium);
+                        col.Item().AlignCenter().Text(_t["Administrative Report"].Value).FontSize(16).FontColor(Colors.Grey.Darken1);
+                        col.Item().PaddingTop(40).AlignCenter().Text($"{_t["Generated:"].Value} {data.GeneratedAt:dd MMMM yyyy, h:mm tt}").FontSize(10).FontColor(Colors.Grey.Medium);
                         if (!string.IsNullOrEmpty(preparedBy))
-                            col.Item().AlignCenter().Text($"Prepared by: {preparedBy}").FontSize(10).FontColor(Colors.Grey.Medium);
-                        col.Item().PaddingTop(4).AlignCenter().Text("CONFIDENTIAL - For internal management review").FontSize(9).Italic().FontColor(Colors.Grey.Medium);
+                            col.Item().AlignCenter().Text($"{_t["Prepared by:"].Value} {preparedBy}").FontSize(10).FontColor(Colors.Grey.Medium);
+                        col.Item().PaddingTop(4).AlignCenter().Text(_t["CONFIDENTIAL - For internal management review"].Value).FontSize(9).Italic().FontColor(Colors.Grey.Medium);
                     });
-                    page.Footer().AlignCenter().Text("Sport Facility Hub Administrative Report").FontSize(8).FontColor(Colors.Grey.Medium);
+                    page.Footer().AlignCenter().Text(_t["Sport Facility Hub Administrative Report"].Value).FontSize(8).FontColor(Colors.Grey.Medium);
                 });
 
                 // ---- Content pages --------------------------------------------------------------
@@ -256,35 +263,35 @@ namespace SportFacilityHub.Services
                         // ---- Executive summary --------------------------------------------------
                         col.Item().Column(section =>
                         {
-                            SectionHeading(section, "Executive Summary");
+                            SectionHeading(section, _t["Executive Summary"].Value);
                             section.Item().Row(row =>
                             {
-                                SummaryCard(row, "Total Facilities", data.Summary.TotalFacilities.ToString());
-                                SummaryCard(row, "Total Members", data.Summary.TotalMembers.ToString());
-                                SummaryCard(row, "Total Bookings", data.Summary.TotalBookings.ToString());
+                                SummaryCard(row, _t["Total Facilities"].Value, data.Summary.TotalFacilities.ToString());
+                                SummaryCard(row, _t["Total Members"].Value, data.Summary.TotalMembers.ToString());
+                                SummaryCard(row, _t["Total Bookings"].Value, data.Summary.TotalBookings.ToString());
                             });
                             section.Item().PaddingTop(6).Row(row =>
                             {
-                                SummaryCard(row, "Bookings This Month", data.Summary.BookingsThisMonth.ToString());
-                                SummaryCard(row, "Revenue This Month", $"RM{data.Summary.RevenueThisMonth:0.00}");
-                                SummaryCard(row, "Feedback Received", data.Summary.FeedbackCount.ToString());
+                                SummaryCard(row, _t["Bookings This Month"].Value, data.Summary.BookingsThisMonth.ToString());
+                                SummaryCard(row, _t["Revenue This Month"].Value, $"RM{data.Summary.RevenueThisMonth:0.00}");
+                                SummaryCard(row, _t["Feedback Received"].Value, data.Summary.FeedbackCount.ToString());
                             });
                         });
 
                         // ---- Facility popularity --------------------------------------------------
                         col.Item().Column(section =>
                         {
-                            SectionHeading(section, "Facility Popularity");
+                            SectionHeading(section, _t["Facility Popularity"].Value);
                             section.Item().Table(table =>
                             {
                                 table.ColumnsDefinition(c => { c.RelativeColumn(3); c.RelativeColumn(2); c.RelativeColumn(2); });
-                                TableHeaderRow(table, "Facility", "Category", "Bookings");
+                                TableHeaderRow(table, _t["Facilities"].Value, _t["Category"].Value, _t["Bookings"].Value);
                                 var alt = false;
                                 foreach (var f in data.FacilityPopularity)
                                 {
                                     var bg = alt ? Colors.Grey.Lighten4 : Colors.White; alt = !alt;
                                     table.Cell().Background(bg).Padding(4).Text(f.Name);
-                                    table.Cell().Background(bg).Padding(4).Text(f.Category);
+                                    table.Cell().Background(bg).Padding(4).Text(_t[f.Category].Value);
                                     table.Cell().Background(bg).Padding(4).Text(f.BookingCount.ToString());
                                 }
                             });
@@ -295,20 +302,20 @@ namespace SportFacilityHub.Services
                         {
                             row.RelativeItem().Column(section =>
                             {
-                                SectionHeading(section, "Bookings by Category");
+                                SectionHeading(section, _t["Bookings by Category"].Value);
                                 section.Item().Image(pieChartBytes).FitWidth();
                                 foreach (var s in data.CategoryDistribution)
-                                    section.Item().Text($"● {s.Category}: {s.Count}").FontSize(8.5f);
+                                    section.Item().Text($"\u25cf {_t[s.Category].Value}: {s.Count}").FontSize(8.5f);
                             });
                             row.ConstantItem(20);
                             row.RelativeItem().Column(section =>
                             {
-                                SectionHeading(section, "Hot Members");
-                                section.Item().Text("Most bookings made").FontSize(8).Italic().FontColor(Colors.Grey.Medium);
+                                SectionHeading(section, _t["Hot Members"].Value);
+                                section.Item().Text(_t["Most bookings made"].Value).FontSize(8).Italic().FontColor(Colors.Grey.Medium);
                                 section.Item().Table(table =>
                                 {
                                     table.ColumnsDefinition(c => { c.RelativeColumn(3); c.RelativeColumn(1); });
-                                    TableHeaderRow(table, "Member", "Bookings");
+                                    TableHeaderRow(table, _t["Member"].Value, _t["Bookings"].Value);
                                     var alt = false;
                                     foreach (var u in data.HotUsers)
                                     {
@@ -323,18 +330,18 @@ namespace SportFacilityHub.Services
                         // ---- Recent payments --------------------------------------------------
                         col.Item().Column(section =>
                         {
-                            SectionHeading(section, "Recent Payments");
+                            SectionHeading(section, _t["Recent Payments"].Value);
                             section.Item().Table(table =>
                             {
                                 table.ColumnsDefinition(c => { c.RelativeColumn(2); c.RelativeColumn(3); c.RelativeColumn(2); c.RelativeColumn(2); });
-                                TableHeaderRow(table, "Date", "Member", "Method", "Amount");
+                                TableHeaderRow(table, _t["Date"].Value, _t["Member"].Value, _t["Method"].Value, _t["Amount"].Value);
                                 var alt = false;
                                 foreach (var p in data.RecentPayments)
                                 {
                                     var bg = alt ? Colors.Grey.Lighten4 : Colors.White; alt = !alt;
                                     table.Cell().Background(bg).Padding(4).Text(p.CreatedAt.ToString("dd MMM yyyy"));
                                     table.Cell().Background(bg).Padding(4).Text(p.User?.Name ?? "-");
-                                    table.Cell().Background(bg).Padding(4).Text(p.Method);
+                                    table.Cell().Background(bg).Padding(4).Text(_t[p.Method].Value);
                                     table.Cell().Background(bg).Padding(4).Text($"RM{p.Amount:0.00}");
                                 }
                             });
@@ -343,13 +350,13 @@ namespace SportFacilityHub.Services
                         // ---- Recent changes --------------------------------------------------
                         col.Item().Column(section =>
                         {
-                            SectionHeading(section, "Recent Changes");
+                            SectionHeading(section, _t["Recent Changes"].Value);
                             foreach (var a in data.RecentChanges)
                             {
                                 section.Item().Row(row =>
                                 {
                                     row.ConstantItem(85).Text(a.When.ToString("dd MMM, HH:mm")).FontSize(8).FontColor(Colors.Grey.Medium);
-                                    row.ConstantItem(70).Text(a.Type).FontSize(8).Bold();
+                                    row.ConstantItem(70).Text(_t[a.Type].Value).FontSize(8).Bold();
                                     row.RelativeItem().Text(a.Description).FontSize(8.5f);
                                 });
                             }
@@ -358,16 +365,16 @@ namespace SportFacilityHub.Services
                         // ---- Recent feedback --------------------------------------------------
                         col.Item().Column(section =>
                         {
-                            SectionHeading(section, "Recent Feedback");
+                            SectionHeading(section, _t["Recent Feedback"].Value);
                             if (!data.RecentFeedback.Any())
-                                section.Item().Text("No feedback submitted yet.").FontColor(Colors.Grey.Medium);
+                                section.Item().Text(_t["No feedback submitted yet."].Value).FontColor(Colors.Grey.Medium);
                             foreach (var f in data.RecentFeedback)
                             {
                                 section.Item().PaddingTop(4).Text($"\"{f.Title}\"").Bold().FontSize(9.5f);
-                                section.Item().Text($"{(f.SubmittedByUser?.Name ?? "Anonymous")} - {f.CreatedAt:dd MMM yyyy, h:mm tt}").FontSize(8).FontColor(Colors.Grey.Medium);
+                                section.Item().Text($"{(f.SubmittedByUser?.Name ?? _t["Anonymous"].Value)} - {f.CreatedAt:dd MMM yyyy, h:mm tt}").FontSize(8).FontColor(Colors.Grey.Medium);
                                 section.Item().Text(f.Message).FontSize(8.5f);
                                 if (f.Images.Any())
-                                    section.Item().Text($"({f.Images.Count} photo(s) attached - view in the app)").FontSize(8).Italic().FontColor(Colors.Grey.Medium);
+                                    section.Item().Text($"({f.Images.Count} {_t["photo(s) attached - view in the app"].Value})").FontSize(8).Italic().FontColor(Colors.Grey.Medium);
                             }
                         });
                     });
@@ -377,13 +384,13 @@ namespace SportFacilityHub.Services
                         col.Item().Height(0.5f).Background(Colors.Grey.Lighten2);
                         col.Item().PaddingTop(4).Row(row =>
                         {
-                            row.RelativeItem().Text("Sport Facility Hub - Confidential").FontSize(7.5f).FontColor(Colors.Grey.Medium);
+                            row.RelativeItem().Text(_t["Sport Facility Hub - Confidential"].Value).FontSize(7.5f).FontColor(Colors.Grey.Medium);
                             row.RelativeItem().AlignRight().Text(x =>
                             {
                                 x.DefaultTextStyle(y => y.FontSize(7.5f).FontColor(Colors.Grey.Medium));
-                                x.Span("Page ");
+                                x.Span(_t["Page"].Value + " ");
                                 x.CurrentPageNumber();
-                                x.Span(" of ");
+                                x.Span(" " + _t["of"].Value + " ");
                                 x.TotalPages();
                             });
                         });
@@ -394,13 +401,13 @@ namespace SportFacilityHub.Services
             return document.GeneratePdf();
         }
 
-        private static void SectionHeading(QuestPDF.Fluent.ColumnDescriptor section, string title)
+        private void SectionHeading(QuestPDF.Fluent.ColumnDescriptor section, string title)
         {
             section.Item().Text(title).FontSize(13).Bold().FontColor(Colors.Grey.Darken3);
             section.Item().PaddingTop(1).PaddingBottom(4).Height(1).Background(Colors.Grey.Lighten2);
         }
 
-        private static void TableHeaderRow(QuestPDF.Fluent.TableDescriptor table, params string[] headers)
+        private void TableHeaderRow(QuestPDF.Fluent.TableDescriptor table, params string[] headers)
         {
             table.Header(h =>
             {
@@ -409,7 +416,7 @@ namespace SportFacilityHub.Services
             });
         }
 
-        private static void SummaryCard(QuestPDF.Fluent.RowDescriptor row, string label, string value)
+        private void SummaryCard(QuestPDF.Fluent.RowDescriptor row, string label, string value)
         {
             row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(8).Column(card =>
             {

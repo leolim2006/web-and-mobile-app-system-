@@ -1,6 +1,9 @@
 // ---- Toast auto-dismiss ---------------------------------------------------
 // Mirrors widgets.py's Toast/ToastManager: small notices that fade
 // themselves out after a delay instead of sitting as permanent banners.
+// Hand-written (no Bootstrap JS) - Bootstrap's CSS still styles the .toast
+// classes visually, this just handles the auto-dismiss timer and the close
+// button click, which used to be bootstrap.Toast's job.
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.toast').forEach(function (el) {
         new bootstrap.Toast(el).show();

@@ -4,31 +4,31 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
-        <h2 class="mb-0">Report</h2>
-        <p class="text-muted small mb-0">Generated @Model.GeneratedAt.ToString("dd MMM yyyy, h:mm tt")</p>
+        <h2 class="mb-0">@Localizer["Report"]</h2>
+        <p class="text-muted small mb-0">@Localizer["Generated"] @Model.GeneratedAt.ToString("dd MMM yyyy, h:mm tt")</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
-        <a class="btn btn-primary" asp-action="GeneratePdf">📄 Generate Report (PDF)</a>
-        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#emailReportModal">✉️ Email Report</button>
+        <a class="btn btn-primary" asp-action="GeneratePdf">📄 @Localizer["Generate Report (PDF)"]</a>
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#emailReportModal">✉️ @Localizer["Email Report"]</button>
     </div>
 </div>
 
 <div class="row g-3 mb-3">
     <div class="col-lg-7">
         <div class="card p-3 h-100">
-            <h5>Facility Popularity</h5>
+            <h5>@Localizer["Facility Popularity"]</h5>
             @if (!Model.FacilityPopularity.Any())
             {
-                <p class="text-muted small mb-0">No bookings yet.</p>
+                <p class="text-muted small mb-0">@Localizer["No bookings yet."]</p>
             }
             else
             {
                 <table class="table table-hover align-middle">
-                    <thead><tr><th>Facility</th><th>Category</th><th>Bookings</th></tr></thead>
+                    <thead><tr><th>@Localizer["Facilities"]</th><th>@Localizer["Category"]</th><th>@Localizer["Bookings"]</th></tr></thead>
                     <tbody>
                     @foreach (var f in Model.FacilityPopularity)
                     {
-                        <tr><td>@f.Name</td><td>@f.Category</td><td>@f.BookingCount</td></tr>
+                        <tr><td>@f.Name</td><td>@Localizer[f.Category]</td><td>@f.BookingCount</td></tr>
                     }
                     </tbody>
                 </table>
@@ -37,12 +37,12 @@
     </div>
     <div class="col-lg-5">
         <div class="card p-3 h-100 text-center">
-            <h5>Bookings by Category</h5>
+            <h5>@Localizer["Bookings by Category"]</h5>
             <img src="@Url.Action("PieChart")" alt="Bookings by category" style="max-width:100%;margin:0 auto;" />
             <div class="d-flex justify-content-center gap-3 flex-wrap mt-2">
                 @foreach (var s in Model.CategoryDistribution)
                 {
-                    <span class="small text-muted">@s.Category: @s.Count</span>
+                    <span class="small text-muted">@Localizer[s.Category]: @s.Count</span>
                 }
             </div>
         </div>
@@ -52,16 +52,16 @@
 <div class="row g-3 mb-3">
     <div class="col-lg-5">
         <div class="card p-3 h-100">
-            <h5>🔥 Hot Members</h5>
-            <p class="text-muted small">Most bookings made.</p>
+            <h5>🔥 @Localizer["Hot Members"]</h5>
+            <p class="text-muted small">@Localizer["Most bookings made"].</p>
             @if (!Model.HotUsers.Any())
             {
-                <p class="text-muted small mb-0">No bookings yet.</p>
+                <p class="text-muted small mb-0">@Localizer["No bookings yet."]</p>
             }
             else
             {
                 <table class="table table-hover align-middle">
-                    <thead><tr><th>Member</th><th>Bookings</th></tr></thead>
+                    <thead><tr><th>@Localizer["Member"]</th><th>@Localizer["Bookings"]</th></tr></thead>
                     <tbody>
                     @foreach (var u in Model.HotUsers)
                     {
@@ -74,22 +74,22 @@
     </div>
     <div class="col-lg-7">
         <div class="card p-3 h-100">
-            <h5>Recent Payments</h5>
+            <h5>@Localizer["Recent Payments"]</h5>
             @if (!Model.RecentPayments.Any())
             {
-                <p class="text-muted small mb-0">No payments yet.</p>
+                <p class="text-muted small mb-0">@Localizer["No payments yet."]</p>
             }
             else
             {
                 <table class="table table-hover align-middle">
-                    <thead><tr><th>Date</th><th>Member</th><th>Method</th><th>Amount</th></tr></thead>
+                    <thead><tr><th>@Localizer["Date"]</th><th>@Localizer["Member"]</th><th>@Localizer["Method"]</th><th>@Localizer["Amount"]</th></tr></thead>
                     <tbody>
                     @foreach (var p in Model.RecentPayments)
                     {
                         <tr>
                             <td>@p.CreatedAt.ToString("dd MMM yyyy")</td>
                             <td>@(p.User?.Name ?? "-")</td>
-                            <td>@p.Method</td>
+                            <td>@Localizer[p.Method]</td>
                             <td>RM@(p.Amount.ToString("0.00"))</td>
                         </tr>
                     }
@@ -103,10 +103,10 @@
 <div class="row g-3 mb-3">
     <div class="col-lg-6">
         <div class="card p-3 h-100">
-            <h5>Recent Changes</h5>
+            <h5>@Localizer["Recent Changes"]</h5>
             @if (!Model.RecentChanges.Any())
             {
-                <p class="text-muted small mb-0">Nothing recent.</p>
+                <p class="text-muted small mb-0">@Localizer["Nothing recent."]</p>
             }
             else
             {
@@ -114,7 +114,7 @@
                     @foreach (var a in Model.RecentChanges)
                     {
                         <li class="list-group-item bg-transparent">
-                            <span class="badge" style="background:@(a.Type == "Booking" ? "#5b5fef" : "#eb7c20");">@a.Type</span>
+                            <span class="badge" style="background:@(a.Type == "Booking" ? "#5b5fef" : "#eb7c20");">@Localizer[a.Type]</span>
                             <span class="small">@a.Description</span>
                             <div class="text-muted small">@a.When.ToString("dd MMM yyyy HH:mm")</div>
                         </li>
@@ -125,10 +125,10 @@
     </div>
     <div class="col-lg-6">
         <div class="card p-3 h-100">
-            <h5>💬 Recent Feedback</h5>
+            <h5>💬 @Localizer["Recent Feedback"]</h5>
             @if (!Model.RecentFeedback.Any())
             {
-                <p class="text-muted small mb-0">No feedback submitted yet.</p>
+                <p class="text-muted small mb-0">@Localizer["No feedback submitted yet."]</p>
             }
             else
             {
@@ -138,9 +138,9 @@
                         <li class="list-group-item bg-transparent d-flex justify-content-between align-items-start gap-2">
                             <div>
                                 <div class="fw-bold small">@f.Title</div>
-                                <div class="text-muted small">@(f.SubmittedByUser?.Name ?? "Anonymous") &middot; @f.CreatedAt.ToString("dd MMM yyyy")</div>
+                                <div class="text-muted small">@(f.SubmittedByUser?.Name ?? Localizer["Anonymous"].Value) &middot; @f.CreatedAt.ToString("dd MMM yyyy")</div>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" data-bs-toggle="modal" data-bs-target="#feedbackDetail@(f.Id)">View</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" data-bs-toggle="modal" data-bs-target="#feedbackDetail@(f.Id)">@Localizer["View"]</button>
                         </li>
 
                         <div class="modal fade" id="feedbackDetail@(f.Id)" tabindex="-1" aria-hidden="true">
@@ -152,9 +152,9 @@
                                     </div>
                                     <div class="modal-body">
                                         <dl class="row mb-3">
-                                            <dt class="col-sm-4">Submitted By</dt><dd class="col-sm-8">@(f.SubmittedByUser?.Name ?? "Anonymous")</dd>
-                                            <dt class="col-sm-4">Date</dt><dd class="col-sm-8">@f.CreatedAt.ToString("dd MMM yyyy")</dd>
-                                            <dt class="col-sm-4">Time</dt><dd class="col-sm-8">@f.CreatedAt.ToString("h:mm:ss tt")</dd>
+                                            <dt class="col-sm-4">@Localizer["Submitted By"]</dt><dd class="col-sm-8">@(f.SubmittedByUser?.Name ?? Localizer["Anonymous"].Value)</dd>
+                                            <dt class="col-sm-4">@Localizer["Date"]</dt><dd class="col-sm-8">@f.CreatedAt.ToString("dd MMM yyyy")</dd>
+                                            <dt class="col-sm-4">@Localizer["Time"]</dt><dd class="col-sm-8">@f.CreatedAt.ToString("h:mm:ss tt")</dd>
                                         </dl>
                                         <p>@f.Message</p>
                                         @if (f.Images.Any())
@@ -168,7 +168,7 @@
                                         }
                                     </div>
                                     <div class="modal-footer">
-                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Close"]</button>
                                     </div>
                                 </div>
                             </div>
@@ -185,16 +185,16 @@
         <div class="modal-content">
             <form asp-action="EmailReport" method="post">
                 <div class="modal-header">
-                    <h5 class="modal-title">Email Report</h5>
+                    <h5 class="modal-title">@Localizer["Email Report"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="form-label">Send PDF report to</label>
+                    <label class="form-label">@Localizer["Send PDF report to"]</label>
                     <input type="email" name="toEmail" class="form-control" placeholder="you@example.com" required />
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Send</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">@Localizer["Send"]</button>
                 </div>
             </form>
         </div>
