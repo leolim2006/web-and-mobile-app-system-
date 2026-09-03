@@ -251,14 +251,22 @@ namespace SportFacilityHub.Controllers
             if (!ModelState.IsValid) return View(model);
 
             var result = await _memberAuth.ForgotPasswordAsync(model.UsernameOrEmail);
-            // Always proceed to the reset screen with a generic message,
-            // regardless of whether an account was actually found.
-            TempData["Success"] = "If that account exists, a reset link has been emailed to it.";
+
+            // The person asked for this to be explicit rather than the usual
+            // "if that account exists..." vagueness - tell them plainly so
+            // they know to register instead of waiting on an email/code
+            // that's never coming.
+            if (result.User == null)
+            {
+                ModelState.AddModelError(string.Empty, "That account doesn't exist. Please create a new account instead.");
+                return View(model);
+            }
+
+            TempData["Success"] = "A reset link has been emailed to your account.";
             if (result.DevCode != null)
                 TempData["DevCode"] = result.DevCode;
 
-            var usernameForNextStep = result.User?.Username ?? model.UsernameOrEmail;
-            return RedirectToAction(nameof(ResetPassword), new { username = usernameForNextStep });
+            return RedirectToAction(nameof(ResetPassword), new { username = result.User.Username });
         }
 
         // Reached either manually or by clicking "Reset My Password" in the

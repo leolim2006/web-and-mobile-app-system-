@@ -102,18 +102,45 @@ body {
 
 .app-navbar .nav-link {
     color: var(--sidebar-text) !important;
-    border-left: 3px solid transparent;
-    padding-left: .75rem !important;
-    transition: background-color .15s ease;
+    border-bottom: 3px solid transparent;
+    padding: .55rem .7rem !important;
+    margin: 0 .1rem;
+    font-size: .93rem;
+    white-space: nowrap;
+    border-radius: 6px 6px 0 0;
+    transition: background-color .15s ease, border-color .15s ease;
 }
 .app-navbar .nav-link:hover {
     background-color: var(--sidebar-bg-hover);
 }
 .app-navbar .nav-link.active {
     background-color: var(--sidebar-bg-active);
-    border-left-color: var(--sidebar-accent);
+    border-bottom-color: var(--sidebar-accent);
     color: var(--sidebar-text-active) !important;
     font-weight: 600;
+}
+.app-navbar .navbar-nav {
+    row-gap: .25rem;
+}
+.app-navbar .navbar-text {
+    font-size: .85rem;
+    white-space: nowrap;
+}
+
+/* Below the collapse breakpoint, stack the whole right-hand cluster
+   (language, theme, user info, logout) vertically and let it take the
+   full width - much neater than everything squashed onto one cramped row
+   on a phone. */
+@media (max-width: 1199.98px) {
+    .app-navbar .navbar-nav .nav-link { border-bottom: none; border-left: 3px solid transparent; border-radius: 0; }
+    .app-navbar .navbar-nav .nav-link.active { border-left-color: var(--sidebar-accent); border-bottom: none; }
+    .app-navbar > .container-fluid > .collapse > .d-flex {
+        flex-wrap: wrap;
+        width: 100%;
+        margin-top: .5rem;
+        padding-top: .5rem;
+        border-top: 1px solid var(--sidebar-bg-active);
+    }
 }
 
 .card, .table, .modal-content {

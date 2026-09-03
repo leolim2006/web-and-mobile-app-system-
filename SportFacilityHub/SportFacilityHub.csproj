@@ -24,7 +24,7 @@
          half of id_scanner.py. Pure managed, no native/system library needed. -->
     <PackageReference Include="ZXing.Net" Version="0.16.11" />
     <PackageReference Include="ZXing.Net.Bindings.SkiaSharp" Version="0.16.24" />
-    <PackageReference Include="SkiaSharp" Version="4.151.1" />
+    <PackageReference Include="SkiaSharp" Version="4.151.2" />
 
     <!-- OCR - direct equivalent of the pytesseract half of id_scanner.py.
          Needs the eng.traineddata language file at runtime; see README. -->
