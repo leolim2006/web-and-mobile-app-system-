@@ -12,8 +12,13 @@ using SportFacilityHub.Data;
 namespace SportFacilityHub.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
+<<<<<<<< HEAD:SportFacilityHub/Migrations/20260903052834_InCreate.Designer.cs
+    [Migration("20260903052834_InCreate")]
+    partial class InCreate
+========
     [Migration("20260901213911_InitialCreate")]
     partial class InitialCreate
+>>>>>>>> 901580f6af62adf5fdc4feb69ee570bc52e0db7c:SportFacilityHub/Migrations/20260901213911_InitialCreate.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
